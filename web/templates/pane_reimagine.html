@@ -3,35 +3,45 @@
     <span class="step-badge">1</span>
     <h3>上传图片</h3>
     <form hx-post="/api/htmx/reimagine" hx-target="#rOutput" hx-encoding="multipart/form-data" hx-trigger="submit" hx-indicator="#rSpin">
-      <label for="rFile" class="upload-mini" style="border:1px dashed var(--border);border-radius:var(--radius-sm);padding:12px;text-align:center;margin-bottom:6px;cursor:pointer">
-        点击上传图片 (PNG/JPG/WebP)
+      <label for="rFile" class="upload-mini">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--accent)"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+        <span style="font-weight:600;font-size:12.5px;color:var(--text-primary)">点击上传图片 (PNG/JPG/WebP)</span>
       </label>
       <input type="file" id="rFile" name="screenshot" accept="image/png,image/jpeg,image/webp" style="display:none"
              hx-post="/api/htmx/upload" hx-target="#rUploadResult" hx-encoding="multipart/form-data">
-      <div id="rUploadResult"></div>
+      <div id="rUploadResult" style="margin-bottom:8px"></div>
 
-      <select name="provider" class="custom-select" style="margin-bottom:6px;width:100%">
+      <div class="v54-strip-label"><span>Vision 模型</span></div>
+      <div class="v54-pill-strip">
+        <button type="button" class="v54-strip-pill is-active" onclick="selectStripOption(this,'select[name=provider]','openai')">OpenAI GPT-4o</button>
+        <button type="button" class="v54-strip-pill" onclick="selectStripOption(this,'select[name=provider]','anthropic')">Claude Sonnet 4</button>
+        <button type="button" class="v54-strip-pill" onclick="selectStripOption(this,'select[name=provider]','gemini')">Gemini 2.0 Flash</button>
+      </div>
+
+      <select name="provider" class="custom-select" style="margin-bottom:8px;width:100%">
         <option value="openai">OpenAI (gpt-4o)</option>
         <option value="anthropic">Anthropic (claude-sonnet-4)</option>
         <option value="gemini">Google Gemini (gemini-2.0-flash)</option>
       </select>
 
-      <select name="layout_hint" class="custom-select" style="margin-bottom:6px;width:100%">
-        <option value="">布局: 默认自适应</option>
-      </select>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px">
+        <select name="layout_hint" class="custom-select" style="width:100%">
+          <option value="">布局: 默认自适应</option>
+        </select>
 
-      <select name="color_hint" class="custom-select" style="margin-bottom:6px;width:100%">
-        <option value="">配色: 默认自适应</option>
-      </select>
+        <select name="color_hint" class="custom-select" style="width:100%">
+          <option value="">配色: 默认自适应</option>
+        </select>
+      </div>
 
-      <select name="font_hint" class="custom-select" style="margin-bottom:6px;width:100%">
+      <select name="font_hint" class="custom-select" style="margin-bottom:10px;width:100%">
         <option value="">字体: 默认自适应</option>
       </select>
 
       <!-- Custom Config File Upload -->
-      <div style="margin-bottom:8px">
-        <label for="cfgFile" class="upload-mini btn-edit-icon" style="border:1px dashed var(--border);border-radius:var(--radius-sm);padding:8px;text-align:center;cursor:pointer;display:flex;justify-content:center;align-items:center;gap:6px;font-size:11px;color:var(--text-secondary)">
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+      <div style="margin-bottom:12px">
+        <label for="cfgFile" class="upload-mini btn-edit-icon" style="padding:10px !important;flex-direction:row;margin-bottom:0;font-size:12px">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
           <span data-i18n-key="upload-custom-config">上传自定义配置 (JSON)</span>
         </label>
         <input type="file" id="cfgFile" accept=".json" style="display:none" onchange="loadCustomConfig(this)">
@@ -42,7 +52,7 @@
       <input type="hidden" name="custom_font_import" id="custom_font_import" value="">
       <input type="hidden" name="custom_font_family" id="custom_font_family" value="">
 
-      <div style="display:flex;gap:6px">
+      <div style="display:flex;align-items:center;gap:10px">
         <button type="submit" class="btn-primary">复刻为 HTML</button>
         <span id="rSpin" class="htmx-indicator" style="font-size:12px;color:var(--text-dim)">LLM Vision 调用中...</span>
       </div>
@@ -53,12 +63,12 @@
   <div class="flow-step-card">
     <span class="step-badge">2</span>
     <h3>用法说明</h3>
-    <div style="font-size:12px;color:var(--text-secondary);line-height:1.6">
+    <div style="font-size:12.5px;color:var(--text-secondary);line-height:1.65">
       <p style="margin-bottom:8px"><strong>原理:</strong> 截图 ➜ Base64 → LLM Vision API (GPT-4o / Claude / Gemini) → 纯 HTML+CSS 复刻</p>
-      <p style="margin-bottom:8px"><strong>API Key:</strong> 在 <code style="background:var(--bg-inset);padding:1px 6px;border-radius:3px">OPENAI_API_KEY</code> / <code style="background:var(--bg-inset);padding:1px 6px;border-radius:3px">ANTHROPIC_API_KEY</code> / <code style="background:var(--bg-inset);padding:1px 6px;border-radius:3px">GEMINI_API_KEY</code> 环境变量中设置</p>
+      <p style="margin-bottom:8px"><strong>API Key:</strong> 在 <code style="background:var(--bg-inset);padding:2px 6px;border-radius:5px;border:1px solid var(--border)">OPENAI_API_KEY</code> / <code style="background:var(--bg-inset);padding:2px 6px;border-radius:5px;border:1px solid var(--border)">ANTHROPIC_API_KEY</code> / <code style="background:var(--bg-inset);padding:2px 6px;border-radius:5px;border:1px solid var(--border)">GEMINI_API_KEY</code> 环境变量中设置</p>
       <p style="margin-bottom:8px"><strong>layout-hint / color-hint / font-hint:</strong> 可选, 强引导 LLM 走 via54Design 的对应 layout/color/font 风格</p>
       <p style="margin-bottom:8px"><strong>参考:</strong> 借鉴 <a href="https://github.com/abi/screenshot-to-code" style="color:var(--accent)" target="_blank">abi/screenshot-to-code (73k⭐)</a>, 但保持 via54Design 单二进制零依赖路线</p>
-      <p><strong>CLI 等价:</strong> <code style="background:var(--bg-inset);padding:1px 6px;border-radius:3px;font-size:11px">via54 reimagine --screenshot shot.png --provider openai</code></p>
+      <p><strong>CLI 等价:</strong> <code style="background:var(--bg-inset);padding:2px 6px;border-radius:5px;border:1px solid var(--border);font-size:11.5px">via54 reimagine --screenshot shot.png --provider openai</code></p>
     </div>
   </div>
 </div>
@@ -116,7 +126,7 @@
         if (data.active && data.active.font) {
           fontSelect.value = data.active.font;
         }
-        
+
         // After presets are loaded, load system fonts and custom configs
         fetchLocalFonts(fontSelect, data.active ? data.active.font : null);
       }
@@ -137,12 +147,12 @@
             group.appendChild(opt);
           });
           select.appendChild(group);
-          
+
           if (activeFont && fonts.includes(activeFont)) {
             select.value = activeFont;
           }
         }
-        
+
         // Finally restore custom configs
         restoreCustomConfigs();
       })
@@ -178,7 +188,7 @@
       const cachedData = localStorage.getItem('via54_custom_design_config');
       if (cachedData) {
         const data = JSON.parse(cachedData);
-        
+
         // If chosen color is custom, populate its variables
         if (colorSelect && colorSelect.value.startsWith('custom-color-')) {
           const cid = colorSelect.value.replace('custom-color-', '');
