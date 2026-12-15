@@ -222,9 +222,10 @@
 
 /* Brand Lockup Visibility (v5.0 A1 Contract) */
 .logo-light { display: inline-flex; align-items: center; }
-.logo-dark { display: none; align-items: center; }
-[data-theme="dark"] .logo-light { display: none; }
-[data-theme="dark"] .logo-dark { display: inline-flex; }
+.logo-dark { display: none !important; align-items: center; }
+[data-theme="dark"] .logo-light { display: none !important; }
+[data-theme="dark"] .logo-dark { display: inline-flex !important; }
+[data-theme="dark"] .sidebar-brand-lockup img.logo-dark { display: block !important; }
 
 /* Base Reset & Typography */
 *, *::before, *::after {
@@ -671,7 +672,8 @@ code, pre, kbd, samp { font-family: var(--v54-font-mono); }
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 12px;
+  flex-wrap: wrap;
+  gap: 8px 12px;
   padding: 10px 0;
   border-bottom: 1px solid var(--v54-border);
 }
@@ -681,12 +683,23 @@ code, pre, kbd, samp { font-family: var(--v54-font-mono); }
   font-size: 13px;
   font-weight: 500;
   color: var(--v54-text-secondary);
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .control-right {
   display: flex;
   align-items: center;
   gap: 8px;
+  min-width: 0;
+  flex: 1 1 180px;
+  justify-content: flex-end;
+}
+
+.control-right .custom-select,
+.control-right select {
+  max-width: 100%;
+  min-width: 0;
 }
 
 /* Form Inputs & Custom Select */
@@ -784,13 +797,13 @@ input:checked + .slider:before {
 .lovart-tabs {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 4px;
   padding: 4px;
-  border-radius: var(--v54-radius-pill);
+  border-radius: var(--v54-radius-card);
   background: var(--v54-seg-bg);
   border: 1px solid var(--v54-border);
-  overflow-x: auto;
-  scrollbar-width: none;
+  overflow-x: visible;
   margin-bottom: 4px;
 }
 .lovart-tabs::-webkit-scrollbar { display: none; }
@@ -799,11 +812,11 @@ input:checked + .slider:before {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  padding: 7px 14px;
+  gap: 5px;
+  padding: 6px 10px;
   border-radius: var(--v54-radius-pill);
   color: var(--v54-text-secondary);
-  font-size: 12.5px;
+  font-size: 11.5px;
   font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
