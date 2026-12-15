@@ -2,18 +2,27 @@
   <div class="flow-step-card">
     <span class="step-badge">1</span>
     <h3>直接提交到 Forge</h3>
-    <div style="margin-bottom:8px" hx-get="/api/htmx/forge-status" hx-trigger="load, every 10s" hx-target="#fStatus"></div>
-    <div id="fStatus"></div>
+    <div style="margin-bottom:10px" hx-get="/api/htmx/forge-status" hx-trigger="load, every 10s" hx-target="#fStatus"></div>
+    <div id="fStatus" style="margin-bottom:10px"></div>
     <form hx-post="/api/htmx/regen" hx-target="#fOutput" hx-indicator="#fSpin">
-      <textarea name="prompt" rows="4" placeholder="输入提示词..." style="margin-bottom:6px"></textarea>
-      <textarea name="negative" rows="2" placeholder="负面提示词（可选）" style="margin-bottom:6px;font-size:11px"></textarea>
-      <select name="workflow" class="custom-select" style="margin-bottom:6px;width:100%">
+      <textarea name="prompt" rows="4" placeholder="输入提示词..." style="margin-bottom:8px"></textarea>
+      <textarea name="negative" rows="2" placeholder="负面提示词（可选）" style="margin-bottom:10px;font-size:12px"></textarea>
+
+      <div class="v54-strip-label"><span>工作流预设</span></div>
+      <div class="v54-pill-strip">
+        <button type="button" class="v54-strip-pill is-active" onclick="selectStripOption(this,'select[name=workflow]','sdxl_txt2img')">SDXL 文生图</button>
+        <button type="button" class="v54-strip-pill" onclick="selectStripOption(this,'select[name=workflow]','flux_dev_txt2img')">Flux Dev</button>
+        <button type="button" class="v54-strip-pill" onclick="selectStripOption(this,'select[name=workflow]','sdxl_img2img')">SDXL 图生图</button>
+        <button type="button" class="v54-strip-pill" onclick="selectStripOption(this,'select[name=workflow]','animatediff_txt2vid')">AnimateDiff</button>
+      </div>
+
+      <select name="workflow" class="custom-select" style="margin-bottom:14px;width:100%">
         <option value="sdxl_txt2img">SDXL 文生图</option>
         <option value="flux_dev_txt2img">Flux Dev 文生图</option>
         <option value="sdxl_img2img">SDXL 图生图</option>
         <option value="animatediff_txt2vid">AnimateDiff 文生视频</option>
       </select>
-      <div style="display:flex;gap:6px">
+      <div style="display:flex;align-items:center;gap:10px">
         <button type="submit" class="btn-primary">提交生成</button>
         <span id="fSpin" class="htmx-indicator" style="font-size:12px;color:var(--text-dim)">提交中...</span>
       </div>
