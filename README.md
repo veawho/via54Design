@@ -713,3 +713,10 @@ via54Design v0.8.0 跟踪 4 个高星视频生成项目, 计划 v0.9.0 集成 di
 - [krillinai/KrillinAI](https://github.com/krillinai/KrillinAI) (10.4K) - AI video translation & dubbing
 
 详见 [integrations/README.md](integrations/README.md) 和 [REFERENCES.md](REFERENCES.md).
+
+---
+
+## 🌐 Architecture & Technical Comparison | via54Lab Portal
+
+- **Canonical Blog Comparison / 深度对比与架构解析**：[via54MedSlide & via54Design vs Gamma, Tome & Canva AI: Compile-Grade 0px Typography & Pure Go Speed](https://via54.net/index/blog/medslide-design-vs-gamma-tome-canva.html)
+- **via54Lab Studio Portal & Enterprise Solutions / 实验室总入口与企业级方案**：[via54.net/index/](https://via54.net/index/) · [Enterprise Solutions](https://via54.net/index/solutions.html)
