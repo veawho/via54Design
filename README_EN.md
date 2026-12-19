@@ -1,3 +1,15 @@
+<!-- via54Lab-brand-header:start -->
+<div align="center">
+  <img src="./assets/via54-icon-128.png" alt="via54Design" width="64" height="64" />
+  <br/>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/via54lab-lockup-horizontal-dark.svg" />
+    <img src="./assets/via54lab-lockup-horizontal.svg" alt="via54Lab" height="28" />
+  </picture>
+  <p><strong>via54Design</strong> · <a href="https://via54.net/index/">via54Lab · Scalable Automation Lab</a></p>
+</div>
+<!-- via54Lab-brand-header:end -->
+
 # via54Design
 
 > **🌐 Language**: [🇨🇳 中文](./README.md) | [🇺🇸 English](#) (current)
