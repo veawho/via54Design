@@ -1,14 +1,13 @@
 <!-- via54Lab-brand-header:start -->
 <div align="center">
-  <img src="./assets/via54-icon-128.png" width="84" height="84" alt="via54Design icon" />
-  <br />
+  <img src="./assets/via54-icon-128.png" alt="via54Design" width="64" height="64" />
+  <br/>
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/via54lab-lockup-horizontal-dark.svg" />
-    <img src="./assets/via54lab-lockup-horizontal.svg" height="34" alt="via54Lab · Scalable Automation Lab" />
+    <img src="./assets/via54lab-lockup-horizontal.svg" alt="via54Lab" height="28" />
   </picture>
-  <p><sub>Part of the <b>via54Lab · Scalable Automation Lab</b> Ecosystem · <a href="https://github.com/veawho">Explore All Tools</a></sub></p>
+  <p><strong>via54Design</strong> · <a href="https://via54.net/index/">via54Lab · Scalable Automation Lab</a></p>
 </div>
-
 <!-- via54Lab-brand-header:end -->
 
 #### 致敬Aaron Swartz & Tim Berners-Lee
