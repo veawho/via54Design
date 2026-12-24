@@ -27,28 +27,6 @@ jobs:
           go-version: ${{ matrix.go }}
           cache: true
 
-      - name: Install Linux deps (Node.js + ffmpeg for export tests)
-        if: runner.os == 'Linux'
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y nodejs npm ffmpeg
-          npm install -g playwright
-          npx playwright install --with-deps chromium
-
-      - name: Install macOS deps
-        if: runner.os == 'macOS'
-        run: |
-          brew install node ffmpeg
-          npm install -g playwright
-          npx playwright install --with-deps chromium
-
-      - name: Install Windows deps
-        if: runner.os == 'Windows'
-        run: |
-          choco install -y nodejs ffmpeg
-          npm install -g playwright
-          npx playwright install chromium
-
       - name: Download Go module dependencies
         run: go mod download
 
