@@ -76,3 +76,6 @@ _scripts/subtitles/
 depth_test/
 *.exe.bak
 
+# Rust / WASM build artifacts
+hack/wasm/target/
+
