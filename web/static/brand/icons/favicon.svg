@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="bg_via54Design" x1="140" y1="90" x2="884" y2="934" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#A78BFA"/>
+      <stop offset="52%" stop-color="#7C3AED"/>
+      <stop offset="100%" stop-color="#4C1D95"/>
+    </linearGradient>
+    <radialGradient id="gl_via54Design" cx="30%" cy="18%" r="72%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.34"/>
+      <stop offset="55%" stop-color="#FFFFFF" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="sq_via54Design">
+      <rect x="64" y="64" width="896" height="896" rx="224" ry="224"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#sq_via54Design)">
+    <rect x="64" y="64" width="896" height="896" fill="url(#bg_via54Design)"/>
+    <rect x="64" y="64" width="896" height="896" fill="url(#gl_via54Design)"/>
+    <ellipse cx="512" cy="108" rx="460" ry="180" fill="#FFFFFF" fill-opacity="0.10"/>
+    
+      <path d="M778 886 C834 886 886 834 886 778 L886 834 C886 864 864 886 834 886 Z"
+            fill="#DDD6FE" fill-opacity="0.52"/>
+      <circle cx="818" cy="818" r="22" fill="#DDD6FE" fill-opacity="0.36"/>
+  </g>
+  <rect x="68" y="68" width="888" height="888" rx="220" ry="220" fill="none" stroke="#FFFFFF" stroke-opacity="0.24" stroke-width="8"/>
+  <g transform="translate(178 178) scale(1.3046875)">
+      <path d="M126 382C150 264 218 156 378 134C364 274 282 356 126 382Z" fill="#FFFFFF"/>
+      <line x1="138" y1="370" x2="286" y2="222" stroke="#5B21B6" stroke-width="26" stroke-linecap="round"/>
+      <circle cx="290" cy="218" r="22" fill="#5B21B6"/></g>
+</svg>

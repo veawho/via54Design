@@ -74,6 +74,7 @@
 </div>
 
 <script>
+  window.__v54T = window.__v54T || function(zh, en) { return window.__i18nLang === 'en' ? en : zh; };
 (function() {
   const lang = localStorage.getItem('via54_lang') || 'zh';
 
@@ -98,9 +99,9 @@
       const fontSelect = document.querySelector('select[name="font_hint"]');
 
       if (data.layouts && layoutSelect) {
-        layoutSelect.innerHTML = '<option value="">布局: 默认自适应</option>';
+        layoutSelect.innerHTML = '<option value="">' + __v54T('布局: 默认自适应', 'Layout: Auto') + '</option>';
         data.layouts.forEach(l => {
-          const opt = new Option('布局: ' + getPresetName(l), l.ID || l.id);
+          const opt = new Option(__v54T('布局: ', 'Layout: ') + getPresetName(l), l.ID || l.id);
           layoutSelect.add(opt);
         });
         if (data.active && data.active.layout) {
@@ -108,9 +109,9 @@
         }
       }
       if (data.color_schemes && colorSelect) {
-        colorSelect.innerHTML = '<option value="">配色: 默认自适应</option>';
+        colorSelect.innerHTML = '<option value="">' + __v54T('配色: 默认自适应', 'Palette: Auto') + '</option>';
         data.color_schemes.forEach(c => {
-          const opt = new Option('配色: ' + getPresetName(c), c.ID || c.id);
+          const opt = new Option(__v54T('配色: ', 'Palette: ') + getPresetName(c), c.ID || c.id);
           colorSelect.add(opt);
         });
         if (data.active && data.active.color) {
@@ -118,9 +119,9 @@
         }
       }
       if (data.typography && fontSelect) {
-        fontSelect.innerHTML = '<option value="">字体: 默认自适应</option>';
+        fontSelect.innerHTML = '<option value="">' + __v54T('字体: 默认自适应', 'Font: Auto') + '</option>';
         data.typography.forEach(f => {
-          const opt = new Option('字体: ' + getPresetName(f), f.ID || f.id);
+          const opt = new Option(__v54T('字体: ', 'Font: ') + getPresetName(f), f.ID || f.id);
           fontSelect.add(opt);
         });
         if (data.active && data.active.font) {
@@ -139,11 +140,11 @@
       .then(fonts => {
         if (select && fonts && fonts.length > 0) {
           const group = document.createElement('optgroup');
-          group.label = "本地系统字体";
+          group.label = __v54T("本地系统字体", "Local Fonts");
           fonts.forEach(f => {
             const opt = document.createElement('option');
             opt.value = f;
-            opt.textContent = `字体: ${f}`;
+            opt.textContent = __v54T('字体: ', 'Font: ') + f;
             group.appendChild(opt);
           });
           select.appendChild(group);
@@ -274,7 +275,7 @@ function applyCustomConfigToReimagine(data) {
     data.layouts.forEach(l => {
       const opt = document.createElement('option');
       opt.value = `custom-layout-${l.id}`;
-      opt.textContent = `布局: ${l.name} [自定义]`;
+      opt.textContent = __v54T('布局: ', 'Layout: ') + l.name + __v54T(' [自定义]', ' [Custom]');
       layoutSelect.appendChild(opt);
     });
   }
@@ -282,7 +283,7 @@ function applyCustomConfigToReimagine(data) {
     data.colors.forEach(c => {
       const opt = document.createElement('option');
       opt.value = `custom-color-${c.id}`;
-      opt.textContent = `配色: ${c.name} [自定义]`;
+      opt.textContent = __v54T('配色: ', 'Palette: ') + c.name + __v54T(' [自定义]', ' [Custom]');
       colorSelect.appendChild(opt);
     });
   }
@@ -290,7 +291,7 @@ function applyCustomConfigToReimagine(data) {
     data.fonts.forEach(f => {
       const opt = document.createElement('option');
       opt.value = `custom-font-${f.id}`;
-      opt.textContent = `字体: ${f.name} [自定义]`;
+      opt.textContent = __v54T('字体: ', 'Font: ') + f.name + __v54T(' [自定义]', ' [Custom]');
       fontSelect.appendChild(opt);
     });
   }

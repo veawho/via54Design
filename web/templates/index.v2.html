@@ -192,11 +192,12 @@ body{font-family:var(--font-sans);background:var(--bg);color:var(--text-primary)
 <header class="v54-shell-header">
   <div class="v54-shell-brand">via54<em>Design</em> · Studio v2</div>
   <button type="button" class="v54-theme-pill" id="v54ThemeBtn" onclick="toggleV2Theme()">◐ 切换明暗</button>
+  <button type="button" class="v54-theme-pill" id="v54LangBtn" onclick="cycleV2Lang()">EN</button>
 </header>
 
 <!-- HERO -->
 <section class="hero-section">
-  <div class="hero-role">你是用 <em>via54Design</em> 做设计的</div>
+  <div class="hero-role" data-i18n-key="hero-role" data-i18n-html="1"></div>
   <p class="hero-tagline">结构化设计引擎 · Prompt 生成 · 模板组合 · 质量门禁 · Forge 集成</p>
   <div class="hero-tags">
     <span class="hero-tag">🎬 动画/视频</span>
@@ -407,9 +408,855 @@ function toggleV2Theme() {
 }
 
 /* ── I18N ── */
-const i18n = { cn: {off:"未连接"}, en: {off:"Offline"} }
-let lang = "cn"
-function t(k){return i18n[lang][k]||k}
+const V2_I18N = {
+  zh: {
+ "Design": "Design",
+ "tagline": "将人类的创意灵感种子，编译为工业级 AI 设计与叙事脚手架",
+ "connecting": "连接引擎中...",
+ "init": "正在初始化设计系统环境...",
+ "做设计": "做设计",
+ "写提示词": "写提示词",
+ "做演示": "做演示",
+ "做视频": "做视频",
+ "提交 Forge": "提交 Forge",
+ "图片复刻": "图片复刻",
+ "引擎": "引擎",
+ "模板": "模板",
+ "二进制": "二进制",
+ "未连接": "未连接",
+ "已连接": "已连接",
+ "🎨 生成 HTML 设计": "生成 HTML 设计",
+ "标题（可选）": "标题（可选）",
+ "网页模式（自适应）": "网页模式（自适应）",
+ "演示文稿（16:9 锁定）": "演示文稿（16:9 锁定）",
+ "🎨 生成 HTML": "生成 HTML",
+ "📄 文档 → PPT 框架": "文档 → PPT 框架",
+ "点击上传文档": "点击上传文档",
+ "故事种子（可选）": "故事种子（可选）",
+ "📊 生成框架": "生成框架",
+ "📝 生成提示词": "生成提示词",
+ "场景描述（英文或中文，如: 一个科技风的网页布局）": "场景描述（英文或中文，如: 一个科技风的网页布局）",
+ "目标平台": "目标平台",
+ "生成格式": "生成格式",
+ "📊 生成演讲文稿": "生成演讲文稿",
+ "演讲主题/大纲": "演讲主题/大纲",
+ "演示比例": "演示比例",
+ "配色方案": "配色方案",
+ "字体方案": "字体方案",
+ "📊 生成演示": "生成演示",
+ "🎬 叙事到视频编译": "叙事到视频编译",
+ "叙事文本/视频脚本": "叙事文本/视频脚本",
+ "视频时长": "视频时长",
+ "风格模板": "风格模板",
+ "🎬 生成视频": "生成视频",
+ "⚡ 提交工作流到 Forge": "提交工作流到 Forge",
+ "提示词": "提示词",
+ "反向提示词": "反向提示词",
+ "⚡ 提交任务": "提交任务",
+ "📸 上传图片": "上传图片",
+ "点击上传图片 (PNG/JPG/WebP)": "点击上传图片 (PNG/JPG/WebP)",
+ "复刻为 HTML": "复刻为 HTML",
+ "用法说明": "用法说明",
+ "原理:": "原理:",
+ "截图 → Base64 → LLM Vision API": "截图 → Base64 → LLM Vision API",
+ "加载中...": "加载中...",
+ "via54Design — 极客结构化设计与叙事引擎": "via54Design — 极客结构化设计与叙事引擎",
+ "连接引擎中...": "连接引擎中...",
+ "正在初始化设计系统环境...": "正在初始化设计系统环境...",
+ "实时交互预览": "实时交互预览",
+ "编辑文本": "编辑文本",
+ "导出 HTML": "导出 HTML",
+ "重置": "重置",
+ "将人类的创意灵感种子，编译为工业级 AI 设计与叙事脚手架": "将人类的创意灵感种子，编译为工业级 AI 设计与叙事脚手架",
+ "生成 HTML 设计": "生成 HTML 设计",
+ "生成 HTML": "生成 HTML",
+ "文档 → PPT 框架": "文档 → PPT 框架",
+ "生成框架": "生成框架",
+ "生成提示词": "生成提示词",
+ "生成演讲文稿": "生成演讲文稿",
+ "生成演示": "生成演示",
+ "叙事到视频编译": "叙事到视频编译",
+ "生成视频": "生成视频",
+ "提交工作流到 Forge": "提交工作流到 Forge",
+ "提交任务": "提交任务",
+ "上传图片": "上传图片",
+ "网页设计": "网页设计",
+ "演示文稿": "演示文稿",
+ "空间3D": "空间3D",
+ "提示词引擎": "提示词引擎",
+ "视频叙事": "视频叙事",
+ "工作流引擎": "工作流引擎",
+ "辅助工具": "辅助工具",
+ "当前激活模板": "当前激活模板",
+ "自适应响应设计": "自适应响应设计",
+ "激活": "激活",
+ "画布模式": "画布模式",
+ "16:9 演示文稿": "16:9 演示文稿",
+ "自适应网页": "自适应网页",
+ "详情": "详情",
+ "样式": "样式",
+ "内容": "内容",
+ "设置": "设置",
+ "设计标题": "设计标题",
+ "配色主题": "配色主题",
+ "编译并保存修改": "编译并保存修改",
+ "正在编译设计管线...": "正在编译设计管线...",
+ "文档大纲转换": "文档大纲转换",
+ "📄 文档转 PPT 框架大纲": "📄 文档转 PPT 框架大纲",
+ "点击上传文档 (.docx, .txt, .pdf)": "点击上传文档 (.docx, .txt, .pdf)",
+ "故事种子说明（可选）": "故事种子说明（可选）",
+ "📊 生成大纲": "📊 生成大纲",
+ "正在解析文档语义结构...": "正在解析文档语义结构...",
+ "布局: 默认自适应": "布局: 默认自适应",
+ "布局: Aurum Minimalist": "布局: Aurum Minimalist",
+ "布局: Bento Grid 2x2": "布局: Bento Grid 2x2",
+ "布局: Gallery Waterfall": "布局: Gallery Waterfall",
+ "配色: 默认自适应": "配色: 默认自适应",
+ "配色: Obsidian Gold": "配色: Obsidian Gold",
+ "配色: Terminal Blue": "配色: Terminal Blue",
+ "配色: Ink Wash": "配色: Ink Wash",
+ "配色: Cyber Neon": "配色: Cyber Neon",
+ "字体: 默认自适应": "字体: 默认自适应",
+ "字体: Outfit (Sans)": "字体: Outfit (Sans)",
+ "字体: Cormorant (Serif)": "字体: Cormorant (Serif)",
+ "字体: JetBrains Mono": "字体: JetBrains Mono",
+ "via54Design — 设计引擎": "via54Design — Design Engine",
+ "◐ 切换明暗": "◐ Toggle Theme",
+ "你是用": "你是用",
+ "做设计的": "做设计的",
+ "结构化设计引擎 · Prompt 生成 · 模板组合 · 质量门禁 · Forge 集成": "Structured design engine · Prompt generation · Template composition · Quality gates · Forge integration",
+ "🎬 动画/视频": "🎬 动画/视频",
+ "📄 演示文稿": "📄 演示文稿",
+ "🎨 提示词工程": "🎨 提示词工程",
+ "🖼️ 设计模板": "🖼️ 设计模板",
+ "不适用 Web App": "Not for Web Apps",
+ "不适用 CMS": "Not for CMS",
+ "不适用 后端系统": "Not for Backends",
+ "⏻ 引擎就绪": "⏻ Engine Ready",
+ "核心原则 · 事实验证先于假设": "Core principle · Verify facts before assuming",
+ "HTML / 幻灯片": "HTML / 幻灯片",
+ "文本 / 图片 → Prompt": "文本 / 图片 → Prompt",
+ "故事板 → 脚本": "故事板 → 脚本",
+ "Prompt → 出图": "Prompt → 出图",
+ "描述场景": "描述场景",
+ "网页": "网页",
+ "选择风格": "选择风格",
+ "Sans (科技)": "Sans (科技)",
+ "生成": "生成",
+ "标题": "标题",
+ "📄 从文档生成": "📄 从文档生成",
+ "📁 上传 Word/PPT/TXT/MD/图片": "📁 上传 Word/PPT/TXT/MD/图片",
+ "或输入一句话故事种子...": "或输入一句话故事种子...",
+ "📖 生成叙事框架": "📖 生成叙事框架",
+ "📊 生成 PPT 框架": "📊 生成 PPT 框架",
+ "输入场景 / 上传图片": "输入场景 / 上传图片",
+ "📁 或上传图片分析": "📁 或上传图片分析",
+ "生成 & 调试": "生成 & 调试",
+ "✨ 生成提示词": "✨ 生成提示词",
+ "检测中...": "检测中...",
+ "⚡ 提交生成": "⚡ 提交生成",
+ "上传故事板": "上传故事板",
+ "🎬 上传故事板图片（可多选）": "🎬 上传故事板图片（可多选）",
+ "三幕结构": "三幕结构",
+ "英雄之旅": "英雄之旅",
+ "时长(s)": "时长(s)",
+ "生成视频脚本": "生成视频脚本",
+ "🎬 生成脚本": "🎬 生成脚本",
+ "负面提示词": "负面提示词",
+ "参数": "参数",
+ "结果": "结果",
+ "等待提交...": "等待提交...",
+ "⚠️ 引擎未响应": "⚠️ 引擎未响应",
+ "⏳ 生成中...": "⏳ 生成中...",
+ "请上传文件或输入故事种子": "请上传文件或输入故事种子",
+ "请输入故事种子": "请输入故事种子",
+ "✅ 已连接": "✅ 已连接",
+ "❌ 未连接": "❌ 未连接",
+ "请先生成提示词": "请先生成提示词",
+ "⏳ 提交中...": "⏳ 提交中...",
+ "⚠️ Forge 未运行。提示词已就绪可手动提交": "⚠️ Forge 未运行。提示词已就绪可手动提交",
+ "✅ 已提交到 Forge!": "✅ 已提交到 Forge!",
+ "⏳ 分析中...": "⏳ 分析中...",
+ "分析中...": "分析中...",
+ "文件": "文件",
+ "📖 基于叙事种子生成的演示框架": "📖 基于叙事种子生成的演示框架",
+ "请上传文件或输入描述": "请上传文件或输入描述",
+ "请先上传故事板图片": "请先上传故事板图片",
+ "分析图片并构建叙事...": "分析图片并构建叙事...",
+ "❌ 未运行": "❌ 未运行",
+ "请先输入提示词": "请先输入提示词",
+ "文档 / 叙事 → PPT": "文档 / 叙事 → PPT",
+ "输入内容": "输入内容",
+ "📄 上传 Word/PPT/TXT/MD/图片": "📄 上传 Word/PPT/TXT/MD/图片",
+ "或直接输入一句话故事种子...": "或直接输入一句话故事种子...",
+ "生成 PPT 框架": "生成 PPT 框架",
+ "一句话生成 (LLM)": "一句话生成 (LLM)",
+ "一张图生成 (图片分析)": "一张图生成 (图片分析)",
+ "一个文档生成 (文件分析)": "一个文档生成 (文件分析)",
+ "设计方案 (Active Template)": "设计方案 (Active Template)",
+ "作者 (Author)": "作者 (Author)",
+ "设计描述/一句话引导 (Narrative Seed)": "设计描述/一句话引导 (Narrative Seed)",
+ "输入您的网页描述，例如: 曜金极简豪宅设计画册页面...": "输入您的网页描述，例如: 曜金极简豪宅设计画册页面...",
+ "调试模式 (Debug Mode)": "调试模式 (Debug Mode)",
+ "代码混淆 (Minify HTML)": "代码混淆 (Minify HTML)",
+ "开始生成 HTML": "开始生成 HTML",
+ "一张图生成 — 网页图片复刻": "一张图生成 — 网页图片复刻",
+ "点击上传网页截图参考图 (PNG/JPG)": "点击上传网页截图参考图 (PNG/JPG)",
+ "⚡ 开始分析并复刻": "⚡ 开始分析并复刻",
+ "一个文档生成 — 网页大纲分析生成": "一个文档生成 — 网页大纲分析生成",
+ "上传参考文档 (.docx, .pdf, .txt, .pptx)": "上传参考文档 (.docx, .pdf, .txt, .pptx)",
+ "页面标题": "页面标题",
+ "📊 解析文档并设计网页": "📊 解析文档并设计网页",
+ "⏳ 正在解析并生成设计流水线...": "⏳ 正在解析并生成设计流水线...",
+ "布局:": "布局:",
+ "配色:": "配色:",
+ "字体:": "字体:",
+ "加载系统预置失败:": "加载系统预置失败:",
+ "本地系统字体": "本地系统字体",
+ "读取系统字体失败:": "读取系统字体失败:",
+ "直接提交到 Forge": "直接提交到 Forge",
+ "输入提示词...": "输入提示词...",
+ "负面提示词（可选）": "负面提示词（可选）",
+ "工作流预设": "工作流预设",
+ "SDXL 文生图": "SDXL 文生图",
+ "SDXL 图生图": "SDXL 图生图",
+ "Flux Dev 文生图": "Flux Dev 文生图",
+ "AnimateDiff 文生视频": "AnimateDiff 文生视频",
+ "提交生成": "提交生成",
+ "提交中...": "提交中...",
+ "一句话生成 — 叙事种子生成 PPT": "一句话生成 — 叙事种子生成 PPT",
+ "在此输入演示文稿的标题或叙事主题，例如: 智能驾驶汽车的下一代感知系统演进...": "在此输入演示文稿的标题或叙事主题，例如: 智能驾驶汽车的下一代感知系统演进...",
+ "叙事结构模型": "叙事结构模型",
+ "三幕剧": "三幕剧",
+ "认知弧": "认知弧",
+ "问题解决": "问题解决",
+ "三幕剧 — 产品发布三段论": "三幕剧 — 产品发布三段论",
+ "英雄之旅 — 品牌创立故事": "英雄之旅 — 品牌创立故事",
+ "认知弧 — 专业科普与研究教程": "认知弧 — 专业科普与研究教程",
+ "问题解决 — 商业销售与路演": "问题解决 — 商业销售与路演",
+ "秒": "秒",
+ "⚡ 开始设计幻灯片": "⚡ 开始设计幻灯片",
+ "一张图生成 — 网页配图提取主题生成 PPT": "一张图生成 — 网页配图提取主题生成 PPT",
+ "点击上传主题参考配图 (PNG/JPG)": "点击上传主题参考配图 (PNG/JPG)",
+ "🖼️ 分析图片并生成 PPT": "🖼️ 分析图片并生成 PPT",
+ "一个文档生成 — 参考文档转 PPT": "一个文档生成 — 参考文档转 PPT",
+ "点击选择本地文档 (.docx, .txt, .pdf)": "点击选择本地文档 (.docx, .txt, .pdf)",
+ "补充背景/故事种子引导描述（可选）": "补充背景/故事种子引导描述（可选）",
+ "📊 解析文档并生成 PPT": "📊 解析文档并生成 PPT",
+ "⏳ 正在解析并生成幻灯片...": "⏳ 正在解析并生成幻灯片...",
+ "文生图提示词": "文生图提示词",
+ "图生图提示词": "图生图提示词",
+ "工作流提示词": "工作流提示词",
+ "文生图提示词编译": "文生图提示词编译",
+ "在此描述生图场景，例如: 曜金科技极简会客厅，带有落地窗，日落余晖...": "在此描述生图场景，例如: 曜金科技极简会客厅，带有落地窗，日落余晖...",
+ "目标平台 (Target Platform)": "目标平台 (Target Platform)",
+ "⚡ 编译提示词": "⚡ 编译提示词",
+ "生成中...": "生成中...",
+ "图生图提示词编译": "图生图提示词编译",
+ "点击上传图生图参考图": "点击上传图生图参考图",
+ "💡 说明：上传参考图片后，系统将自动基于 Vision-LLM 模型对图片内容与构图风格进行深度语义提炼，输出可在生图平台直接使用的反推提示词。": "💡 说明：上传参考图片后，系统将自动基于 Vision-LLM 模型对图片内容与构图风格进行深度语义提炼，输出可在生图平台直接使用的反推提示词。",
+ "工作流提示词编译 (Forge Engine)": "工作流提示词编译 (Forge Engine)",
+ "在此输入工作流调试提示词或 ComfyUI JSON 指令...": "在此输入工作流调试提示词或 ComfyUI JSON 指令...",
+ "AnimateDiff 动态微短视频工作流": "AnimateDiff 动态微短视频工作流",
+ "SDXL 官方高精原画生成工作流": "SDXL 官方高精原画生成工作流",
+ "Tripo3D 物体模型高保真重建工作流": "Tripo3D 物体模型高保真重建工作流",
+ "🚀 提交到工作流": "🚀 提交到工作流",
+ "Vision 模型": "Vision 模型",
+ "上传自定义配置 (JSON)": "上传自定义配置 (JSON)",
+ "LLM Vision 调用中...": "LLM Vision 调用中...",
+ "截图 ➜ Base64 → LLM Vision API (GPT-4o / Claude / Gemini) → 纯 HTML+CSS 复刻": "截图 ➜ Base64 → LLM Vision API (GPT-4o / Claude / Gemini) → 纯 HTML+CSS 复刻",
+ "在": "在",
+ "环境变量中设置": "环境变量中设置",
+ "可选, 强引导 LLM 走 via54Design 的对应 layout/color/font 风格": "可选, 强引导 LLM 走 via54Design 的对应 layout/color/font 风格",
+ "参考:": "参考:",
+ "借鉴": "借鉴",
+ ", 但保持 via54Design 单二进制零依赖路线": ", 但保持 via54Design 单二进制零依赖路线",
+ "CLI 等价:": "CLI 等价:",
+ "JSON 格式不正确，需包含 layouts, colors 或 fonts 定义！": "JSON 格式不正确，需包含 layouts, colors 或 fonts 定义！",
+ "自定义样式配置上传并加载成功！": "自定义样式配置上传并加载成功！",
+ "解析 JSON 失败:": "解析 JSON 失败:",
+ "一句话生成 — 文本大纲设计空间3D结构": "一句话生成 — 文本大纲设计空间3D结构",
+ "在此输入空间设计主题描述，例如: 曜金极简未来派玻璃别墅，悬挑阳台，大理石立柱...": "在此输入空间设计主题描述，例如: 曜金极简未来派玻璃别墅，悬挑阳台，大理石立柱...",
+ "空间建筑风格": "空间建筑风格",
+ "未来主义风格 (Futuristic)": "未来主义风格 (Futuristic)",
+ "粗野主义风格 (Brutalism)": "粗野主义风格 (Brutalism)",
+ "赛博朋克风格 (Cyberpunk)": "赛博朋克风格 (Cyberpunk)",
+ "现代极简风格 (Minimalist)": "现代极简风格 (Minimalist)",
+ "尺寸(m)": "尺寸(m)",
+ "⚡ 开始设计空间": "⚡ 开始设计空间",
+ "一张图生成 — 渲染概念图转换 3D 空间": "一张图生成 — 渲染概念图转换 3D 空间",
+ "点击上传 3D 渲染图或概念手稿": "点击上传 3D 渲染图或概念手稿",
+ "📐 提取图片并设计 3D 空间": "📐 提取图片并设计 3D 空间",
+ "一个文档生成 — 空间设计说明文档转 3D 布局": "一个文档生成 — 空间设计说明文档转 3D 布局",
+ "上传参考说明文档 (.docx, .pdf, .txt)": "上传参考说明文档 (.docx, .pdf, .txt)",
+ "补充背景/大纲种子描述（可选）": "补充背景/大纲种子描述（可选）",
+ "📊 解析说明书并设计空间": "📊 解析说明书并设计空间",
+ "⏳ 正在解析并设计 3D 空间架构...": "⏳ 正在解析并设计 3D 空间架构...",
+ "3D 空间工作流引擎 (Forge Engine)": "3D 空间工作流引擎 (Forge Engine)",
+ "在此输入 3D Mesh / 渲染提示词，或者直接复制生成出来的空间元素...": "在此输入 3D Mesh / 渲染提示词，或者直接复制生成出来的空间元素...",
+ "Tripo3D 重建": "Tripo3D 重建",
+ "SV3D 环绕": "SV3D 环绕",
+ "Stable Video 3D 环绕轨道渲染工作流": "Stable Video 3D 环绕轨道渲染工作流",
+ "🚀 提交到 3D 工作流": "🚀 提交到 3D 工作流",
+ "CSS 样式背景生成器": "CSS 样式背景生成器",
+ "曜金网格": "曜金网格",
+ "包豪斯圆点": "包豪斯圆点",
+ "流光渐变": "流光渐变",
+ "奢华条纹": "奢华条纹",
+ "曜金网格 Grid": "曜金网格 Grid",
+ "包豪斯圆点 Dot": "包豪斯圆点 Dot",
+ "流光渐变 Mesh": "流光渐变 Mesh",
+ "奢华金条纹 Stripe": "奢华金条纹 Stripe",
+ "生成背景": "生成背景",
+ "网页设计规范审计": "网页设计规范审计",
+ "粘贴 HTML 代码到此处进行规范性审查，留空则默认审计上一阶段生成的 output.html...": "粘贴 HTML 代码到此处进行规范性审查，留空则默认审计上一阶段生成的 output.html...",
+ "开始审计": "开始审计",
+ "审计中...": "审计中...",
+ "系统内置预置名录": "系统内置预置名录",
+ "查看全部预置名录 (Layout/Color/Font)": "查看全部预置名录 (Layout/Color/Font)",
+ "读取中...": "读取中...",
+ "AI 智能设计问答": "AI 智能设计问答",
+ "例如: 帮我设计一个包豪斯风格的色彩搭配...": "例如: 帮我设计一个包豪斯风格的色彩搭配...",
+ "发送提问": "发送提问",
+ "思考中...": "思考中...",
+ "手写文字/Logo 矢量化 (Image to SVG)": "手写文字/Logo 矢量化 (Image to SVG)",
+ "点击上传手写文字或 Logo 图片": "点击上传手写文字或 Logo 图片",
+ "矢量化为 SVG": "矢量化为 SVG",
+ "矢量化转换中...": "矢量化转换中...",
+ "一句话生成 — 故事大纲生成视频分镜": "一句话生成 — 故事大纲生成视频分镜",
+ "在此输入视频叙事描述、核心概念或创意种子提示词，例如: 未来派赛博朋克风大楼设计产品介绍...": "在此输入视频叙事描述、核心概念或创意种子提示词，例如: 未来派赛博朋克风大楼设计产品介绍...",
+ "叙事模型": "叙事模型",
+ "三幕剧架构": "三幕剧架构",
+ "英雄之旅架构": "英雄之旅架构",
+ "认知弧学习模型": "认知弧学习模型",
+ "问题解决营销模型": "问题解决营销模型",
+ "⚡ 开始分析并生成分镜": "⚡ 开始分析并生成分镜",
+ "一张图生成 — 故事板配图分析分镜": "一张图生成 — 故事板配图分析分镜",
+ "点击多选上传故事板配图 (PNG/JPG)": "点击多选上传故事板配图 (PNG/JPG)",
+ "🎬 提取故事板分镜": "🎬 提取故事板分镜",
+ "一个文档生成 — 脚本参考文档转视频分镜": "一个文档生成 — 脚本参考文档转视频分镜",
+ "上传分镜参考文档 (.docx, .pdf, .txt, .pptx)": "上传分镜参考文档 (.docx, .pdf, .txt, .pptx)",
+ "补充背景/脚本种子描述引导（可选）": "补充背景/脚本种子描述引导（可选）",
+ "📊 解析文档并设计分镜": "📊 解析文档并设计分镜",
+ "⏳ 正在解析并生成分镜...": "⏳ 正在解析并生成分镜...",
+ "视频工作流引擎 (Forge Engine)": "视频工作流引擎 (Forge Engine)",
+ "在此从上方分镜卡片复制生图提示词，或者直接输入视频跑图指令...": "在此从上方分镜卡片复制生图提示词，或者直接输入视频跑图指令...",
+ "SDXL 原画": "SDXL 原画",
+ "🚀 提交到视频工作流": "🚀 提交到视频工作流",
+ "Phase 4 · 生成 — 三路并行": "Phase 4 · 生成 — 三路并行",
+ "三套设计逻辑 + Prompt/叙事生成，一次性产出多种方向。": "三套设计逻辑 + Prompt/叙事生成，一次性产出多种方向。",
+ "🎲 逻辑一 · 秒数轮盘": "🎲 逻辑一 · 秒数轮盘",
+ "🎲 读取时间秒数，随机从 20 种风格库抽号...": "🎲 读取时间秒数，随机从 20 种风格库抽号...",
+ "🎲 重新抽号": "🎲 重新抽号",
+ "🏆 逻辑二 · 现实参照": "🏆 逻辑二 · 现实参照",
+ "🏆 寻找最佳现实参照案例...": "🏆 寻找最佳现实参照案例...",
+ "🧠 逻辑三 · 最佳设计师": "🧠 逻辑三 · 最佳设计师",
+ "🧠 假如预算不限，最适合这个项目的工作室...": "🧠 假如预算不限，最适合这个项目的工作室...",
+ "📝 Prompt 工程": "📝 Prompt 工程",
+ "场景描述": "场景描述",
+ "平台": "平台",
+ "尺寸": "尺寸",
+ "✨ 生成 Prompt": "✨ 生成 Prompt",
+ "📦 构建工作流": "📦 构建工作流",
+ "📖 叙事引擎": "📖 叙事引擎",
+ "一句话故事种子": "一句话故事种子",
+ "问题→方案": "问题→方案",
+ "📖 生成故事": "📖 生成故事",
+ "🖼️ 图片→提示词": "🖼️ 图片→提示词",
+ "点击上传图片": "点击上传图片",
+ "补充描述（可选）": "补充描述（可选）",
+ "🔍 分析": "🔍 分析",
+ "🎯 生成提示词": "🎯 生成提示词",
+ "进入深化 →": "进入深化 →",
+ "Phase 5 · 深化 — 设计 / 视频 / 文档 / 提交": "Phase 5 · 深化 — 设计 / 视频 / 文档 / 提交",
+ "从 Phase 4 的产出中选择方向，深化为具体作品，或提交到后端生成。": "从 Phase 4 的产出中选择方向，深化为具体作品，或提交到后端生成。",
+ "🎨 设计生成": "🎨 设计生成",
+ "布局": "布局",
+ "模式": "模式",
+ "🎬 故事板→视频": "🎬 故事板→视频",
+ "上传故事板图片（多张 Ctrl+选）": "上传故事板图片（多张 Ctrl+选）",
+ "模型": "模型",
+ "三幕": "三幕",
+ "🎬 生成视频脚本": "🎬 生成视频脚本",
+ "📄 文件→PPT": "📄 文件→PPT",
+ "上传 Word/PPT/TXT/MD/图片": "上传 Word/PPT/TXT/MD/图片",
+ "补充说明（可选）": "补充说明（可选）",
+ "📊 分析并生成 PPT 框架": "📊 分析并生成 PPT 框架",
+ "🎨 生成完整演示": "🎨 生成完整演示",
+ "⚡ 提交 Forge 再生成": "⚡ 提交 Forge 再生成",
+ "提示词（从 Phase 4 产出复制）": "提示词（从 Phase 4 产出复制）",
+ "工作流": "工作流",
+ "← 返回生成": "← 返回生成",
+ "进入验证 →": "进入验证 →",
+ "hero-role": "你是用 <em>via54Design</em> 做设计的"
+},
+  en: {
+ "Design": "Design",
+ "tagline": "Compile creative seeds into production-grade AI design & narrative storyboards",
+ "connecting": "Connecting to engine...",
+ "init": "Initializing design system environment...",
+ "做设计": "Design",
+ "写提示词": "Prompt",
+ "做演示": "Present",
+ "做视频": "Video",
+ "提交 Forge": "Forge",
+ "图片复刻": "Reimagine",
+ "引擎": "Engine",
+ "模板": "Templates",
+ "二进制": "Binary",
+ "未连接": "Offline",
+ "已连接": "Online",
+ "🎨 生成 HTML 设计": "Generate HTML Design",
+ "标题（可选）": "Title (Optional)",
+ "网页模式（自适应）": "Web Mode (Responsive)",
+ "演示文稿（16:9 锁定）": "Presentation (16:9 Widescreen)",
+ "🎨 生成 HTML": "Generate HTML",
+ "📄 文档 → PPT 框架": "Doc to PPT Outline",
+ "点击上传文档": "Click to Upload Document",
+ "故事种子（可选）": "Story Seed (Optional)",
+ "📊 生成框架": "Generate Outline",
+ "📝 生成提示词": "Generate Prompt",
+ "场景描述（英文或中文，如: 一个科技风的网页布局）": "Scene description (e.g., a futuristic sci-fi webpage layout)",
+ "目标平台": "Target Platform",
+ "生成格式": "Output Format",
+ "📊 生成演讲文稿": "Generate Slide Presentation",
+ "演讲主题/大纲": "Presentation topic or outline text",
+ "演示比例": "Slide Aspect Ratio",
+ "配色方案": "Color Scheme",
+ "字体方案": "Font Scheme",
+ "📊 生成演示": "Generate Slides",
+ "🎬 叙事到视频编译": "Narrative to Video Compiler",
+ "叙事文本/视频脚本": "Narrative script / teleprompter text",
+ "视频时长": "Video Duration (seconds)",
+ "风格模板": "Visual Style Template",
+ "🎬 生成视频": "Compile Video",
+ "⚡ 提交工作流到 Forge": "Submit Workflow to Forge",
+ "提示词": "Positive Prompt",
+ "反向提示词": "Negative Prompt",
+ "⚡ 提交任务": "Submit Task",
+ "📸 上传图片": "Upload Image",
+ "点击上传图片 (PNG/JPG/WebP)": "Click to Upload Image (PNG/JPG/WebP)",
+ "复刻为 HTML": "Reimagine to HTML",
+ "用法说明": "Usage Instructions",
+ "原理:": "How it works:",
+ "截图 → Base64 → LLM Vision API": "Screenshot → Base64 → LLM Vision API",
+ "加载中...": "Loading...",
+ "via54Design — 极客结构化设计与叙事引擎": "via54Design — Geek-Grade Structured Design & Narrative Engine",
+ "连接引擎中...": "Connecting to engine...",
+ "正在初始化设计系统环境...": "Initializing design system environment...",
+ "实时交互预览": "Live Interactive Preview",
+ "编辑文本": "Edit Text",
+ "导出 HTML": "Export HTML",
+ "重置": "Reset",
+ "将人类的创意灵感种子，编译为工业级 AI 设计与叙事脚手架": "Compile human creative seeds into production-grade AI design & narrative scaffolding",
+ "生成 HTML 设计": "Generate HTML Design",
+ "生成 HTML": "Generate HTML",
+ "文档 → PPT 框架": "Doc → PPT Outline",
+ "生成框架": "Generate Outline",
+ "生成提示词": "Generate Prompt",
+ "生成演讲文稿": "Generate Slide Deck",
+ "生成演示": "Generate Slides",
+ "叙事到视频编译": "Narrative to Video Compiler",
+ "生成视频": "Generate Video",
+ "提交工作流到 Forge": "Submit Workflow to Forge",
+ "提交任务": "Submit Task",
+ "上传图片": "Upload Image",
+ "网页设计": "Web Design",
+ "演示文稿": "Presentation",
+ "空间3D": "Spatial 3D",
+ "提示词引擎": "Prompt Engine",
+ "视频叙事": "Video Narrative",
+ "工作流引擎": "Workflow Engine",
+ "辅助工具": "Utilities",
+ "当前激活模板": "Active Template",
+ "自适应响应设计": "Responsive Adaptive Design",
+ "激活": "Active",
+ "画布模式": "Canvas Mode",
+ "16:9 演示文稿": "16:9 Presentation",
+ "自适应网页": "Responsive Web",
+ "详情": "Details",
+ "样式": "Styles",
+ "内容": "Content",
+ "设置": "Settings",
+ "设计标题": "Design Title",
+ "配色主题": "Color Theme",
+ "编译并保存修改": "Compile & Save Changes",
+ "正在编译设计管线...": "Compiling design pipeline...",
+ "文档大纲转换": "Document Outline Conversion",
+ "📄 文档转 PPT 框架大纲": "📄 Document to PPT Outline",
+ "点击上传文档 (.docx, .txt, .pdf)": "Click to upload document (.docx, .txt, .pdf)",
+ "故事种子说明（可选）": "Story seed notes (optional)",
+ "📊 生成大纲": "📊 Generate Outline",
+ "正在解析文档语义结构...": "Parsing document semantics...",
+ "布局: 默认自适应": "Layout: Auto Adaptive",
+ "布局: Aurum Minimalist": "Layout: Aurum Minimalist",
+ "布局: Bento Grid 2x2": "Layout: Bento Grid 2x2",
+ "布局: Gallery Waterfall": "Layout: Gallery Waterfall",
+ "配色: 默认自适应": "Color: Auto Adaptive",
+ "配色: Obsidian Gold": "Color: Obsidian Gold",
+ "配色: Terminal Blue": "Color: Terminal Blue",
+ "配色: Ink Wash": "Color: Ink Wash",
+ "配色: Cyber Neon": "Color: Cyber Neon",
+ "字体: 默认自适应": "Font: Auto Adaptive",
+ "字体: Outfit (Sans)": "Font: Outfit (Sans)",
+ "字体: Cormorant (Serif)": "Font: Cormorant (Serif)",
+ "字体: JetBrains Mono": "Font: JetBrains Mono",
+ "via54Design — 设计引擎": "via54Design — Design Engine",
+ "◐ 切换明暗": "◐ Toggle Theme",
+ "你是用": "You build with",
+ "做设计的": "to design",
+ "结构化设计引擎 · Prompt 生成 · 模板组合 · 质量门禁 · Forge 集成": "Structured design engine · Prompt generation · Template composition · Quality gates · Forge integration",
+ "🎬 动画/视频": "🎬 Motion / Video",
+ "📄 演示文稿": "📄 Presentation",
+ "🎨 提示词工程": "🎨 Prompt Engineering",
+ "🖼️ 设计模板": "🖼️ Design Templates",
+ "不适用 Web App": "Not for Web Apps",
+ "不适用 CMS": "Not for CMS",
+ "不适用 后端系统": "Not for Backends",
+ "⏻ 引擎就绪": "⏻ Engine Ready",
+ "核心原则 · 事实验证先于假设": "Core principle · Verify facts before assuming",
+ "HTML / 幻灯片": "HTML / Slides",
+ "文本 / 图片 → Prompt": "Text / Image → Prompt",
+ "故事板 → 脚本": "Storyboard → Script",
+ "Prompt → 出图": "Prompt → Image",
+ "描述场景": "Describe the scene",
+ "网页": "Web Page",
+ "选择风格": "Choose a style",
+ "Sans (科技)": "Sans (Tech)",
+ "生成": "Generate",
+ "标题": "Title",
+ "📄 从文档生成": "📄 From Document",
+ "📁 上传 Word/PPT/TXT/MD/图片": "📁 Upload Word/PPT/TXT/MD/Image",
+ "或输入一句话故事种子...": "Or type a one-line story seed...",
+ "📖 生成叙事框架": "📖 Generate Narrative Outline",
+ "📊 生成 PPT 框架": "📊 Generate PPT Outline",
+ "输入场景 / 上传图片": "Enter a scene / upload an image",
+ "📁 或上传图片分析": "📁 Or upload an image to analyze",
+ "生成 & 调试": "Generate & Debug",
+ "✨ 生成提示词": "✨ Generate Prompt",
+ "检测中...": "Checking...",
+ "⚡ 提交生成": "⚡ Submit",
+ "上传故事板": "Upload Storyboard",
+ "🎬 上传故事板图片（可多选）": "🎬 Upload storyboard images (multi-select)",
+ "三幕结构": "Three-Act Structure",
+ "英雄之旅": "Hero's Journey",
+ "时长(s)": "Duration (s)",
+ "生成视频脚本": "Generate Video Script",
+ "🎬 生成脚本": "🎬 Generate Script",
+ "负面提示词": "Negative Prompt",
+ "参数": "Parameters",
+ "结果": "Result",
+ "等待提交...": "Pending submission...",
+ "⚠️ 引擎未响应": "⚠️ Engine not responding",
+ "⏳ 生成中...": "⏳ Generating...",
+ "请上传文件或输入故事种子": "Please upload a file or enter a story seed",
+ "请输入故事种子": "Please enter a story seed",
+ "✅ 已连接": "✅ Connected",
+ "❌ 未连接": "❌ Not connected",
+ "请先生成提示词": "Please generate a prompt first",
+ "⏳ 提交中...": "⏳ Submitting...",
+ "⚠️ Forge 未运行。提示词已就绪可手动提交": "⚠️ Forge is not running. Prompt is ready for manual submission",
+ "✅ 已提交到 Forge!": "✅ Submitted to Forge!",
+ "⏳ 分析中...": "⏳ Analyzing...",
+ "分析中...": "Analyzing...",
+ "文件": "File",
+ "📖 基于叙事种子生成的演示框架": "📖 Presentation outline generated from the narrative seed",
+ "请上传文件或输入描述": "Please upload a file or enter a description",
+ "请先上传故事板图片": "Please upload storyboard images first",
+ "分析图片并构建叙事...": "Analyzing images and building the narrative...",
+ "❌ 未运行": "❌ Not running",
+ "请先输入提示词": "Please enter a prompt first",
+ "文档 / 叙事 → PPT": "Document / Narrative → PPT",
+ "输入内容": "Input content",
+ "📄 上传 Word/PPT/TXT/MD/图片": "📄 Upload Word/PPT/TXT/MD/Image",
+ "或直接输入一句话故事种子...": "Or type a one-line story seed directly...",
+ "生成 PPT 框架": "Generate PPT Outline",
+ "一句话生成 (LLM)": "From one line (LLM)",
+ "一张图生成 (图片分析)": "From an image (image analysis)",
+ "一个文档生成 (文件分析)": "From a document (file analysis)",
+ "设计方案 (Active Template)": "Design Scheme (Active Template)",
+ "作者 (Author)": "Author",
+ "设计描述/一句话引导 (Narrative Seed)": "Design description / one-line guidance (Narrative Seed)",
+ "输入您的网页描述，例如: 曜金极简豪宅设计画册页面...": "Describe your webpage, e.g. a minimalist obsidian-gold luxury residence portfolio page...",
+ "调试模式 (Debug Mode)": "Debug Mode",
+ "代码混淆 (Minify HTML)": "Minify HTML",
+ "开始生成 HTML": "Start Generating HTML",
+ "一张图生成 — 网页图片复刻": "From an image — Webpage replication",
+ "点击上传网页截图参考图 (PNG/JPG)": "Click to upload a webpage screenshot (PNG/JPG)",
+ "⚡ 开始分析并复刻": "⚡ Analyze & Replicate",
+ "一个文档生成 — 网页大纲分析生成": "From a document — Webpage outline generation",
+ "上传参考文档 (.docx, .pdf, .txt, .pptx)": "Upload a reference document (.docx, .pdf, .txt, .pptx)",
+ "页面标题": "Page Title",
+ "📊 解析文档并设计网页": "📊 Parse document and design the webpage",
+ "⏳ 正在解析并生成设计流水线...": "⏳ Parsing and generating the design pipeline...",
+ "布局:": "Layout: ",
+ "配色:": "Color: ",
+ "字体:": "Font: ",
+ "加载系统预置失败:": "Failed to load system presets: ",
+ "本地系统字体": "Local system fonts",
+ "读取系统字体失败:": "Failed to read system fonts: ",
+ "直接提交到 Forge": "Submit directly to Forge",
+ "输入提示词...": "Enter a prompt...",
+ "负面提示词（可选）": "Negative prompt (optional)",
+ "工作流预设": "Workflow Preset",
+ "SDXL 文生图": "SDXL Text-to-Image",
+ "SDXL 图生图": "SDXL Image-to-Image",
+ "Flux Dev 文生图": "Flux Dev Text-to-Image",
+ "AnimateDiff 文生视频": "AnimateDiff Text-to-Video",
+ "提交生成": "Submit",
+ "提交中...": "Submitting...",
+ "一句话生成 — 叙事种子生成 PPT": "From one line — Narrative seed to PPT",
+ "在此输入演示文稿的标题或叙事主题，例如: 智能驾驶汽车的下一代感知系统演进...": "Enter the presentation title or narrative theme, e.g. the evolution of next-gen perception systems for autonomous vehicles...",
+ "叙事结构模型": "Narrative Structure Model",
+ "三幕剧": "Three-Act Play",
+ "认知弧": "Cognitive Arc",
+ "问题解决": "Problem Solving",
+ "三幕剧 — 产品发布三段论": "Three-Act Play — three-step product launch",
+ "英雄之旅 — 品牌创立故事": "Hero's Journey — brand origin story",
+ "认知弧 — 专业科普与研究教程": "Cognitive Arc — expert explainers and research tutorials",
+ "问题解决 — 商业销售与路演": "Problem Solving — B2B sales and pitches",
+ "秒": "s",
+ "⚡ 开始设计幻灯片": "⚡ Start Designing Slides",
+ "一张图生成 — 网页配图提取主题生成 PPT": "From an image — Extract themes from visuals to build a PPT",
+ "点击上传主题参考配图 (PNG/JPG)": "Click to upload a theme reference image (PNG/JPG)",
+ "🖼️ 分析图片并生成 PPT": "🖼️ Analyze image and generate PPT",
+ "一个文档生成 — 参考文档转 PPT": "From a document — Reference document to PPT",
+ "点击选择本地文档 (.docx, .txt, .pdf)": "Click to select a local document (.docx, .txt, .pdf)",
+ "补充背景/故事种子引导描述（可选）": "Additional background / story seed guidance (optional)",
+ "📊 解析文档并生成 PPT": "📊 Parse document and generate PPT",
+ "⏳ 正在解析并生成幻灯片...": "⏳ Parsing and generating slides...",
+ "文生图提示词": "Text-to-Image Prompt",
+ "图生图提示词": "Image-to-Image Prompt",
+ "工作流提示词": "Workflow Prompt",
+ "文生图提示词编译": "Text-to-Image Prompt Compiler",
+ "在此描述生图场景，例如: 曜金科技极简会客厅，带有落地窗，日落余晖...": "Describe the image scene, e.g. a minimalist obsidian-gold tech lounge with floor-to-ceiling windows at sunset...",
+ "目标平台 (Target Platform)": "Target Platform",
+ "⚡ 编译提示词": "⚡ Compile Prompt",
+ "生成中...": "Generating...",
+ "图生图提示词编译": "Image-to-Image Prompt Compiler",
+ "点击上传图生图参考图": "Click to upload an image-to-image reference",
+ "💡 说明：上传参考图片后，系统将自动基于 Vision-LLM 模型对图片内容与构图风格进行深度语义提炼，输出可在生图平台直接使用的反推提示词。": "💡 Note: after uploading a reference image, the system uses a Vision-LLM to deeply extract the semantic content and composition style, and returns reverse-engineered prompts ready for your image platform.",
+ "工作流提示词编译 (Forge Engine)": "Workflow Prompt Compiler (Forge Engine)",
+ "在此输入工作流调试提示词或 ComfyUI JSON 指令...": "Enter a workflow debug prompt or ComfyUI JSON instruction...",
+ "AnimateDiff 动态微短视频工作流": "AnimateDiff short motion video workflow",
+ "SDXL 官方高精原画生成工作流": "Official SDXL high-fidelity artwork workflow",
+ "Tripo3D 物体模型高保真重建工作流": "Tripo3D high-fidelity object reconstruction workflow",
+ "🚀 提交到工作流": "🚀 Submit to Workflow",
+ "Vision 模型": "Vision Model",
+ "上传自定义配置 (JSON)": "Upload custom config (JSON)",
+ "LLM Vision 调用中...": "Calling LLM Vision...",
+ "截图 ➜ Base64 → LLM Vision API (GPT-4o / Claude / Gemini) → 纯 HTML+CSS 复刻": "Screenshot ➜ Base64 → LLM Vision API (GPT-4o / Claude / Gemini) → pure HTML+CSS replication",
+ "在": "Set it in the",
+ "环境变量中设置": "environment variable",
+ "可选, 强引导 LLM 走 via54Design 的对应 layout/color/font 风格": "Optional; strongly steers the LLM toward the matching via54Design layout/color/font style",
+ "参考:": "Reference:",
+ "借鉴": "inspired by",
+ ", 但保持 via54Design 单二进制零依赖路线": ", while keeping via54Design's single-binary, zero-dependency approach",
+ "CLI 等价:": "CLI equivalent:",
+ "JSON 格式不正确，需包含 layouts, colors 或 fonts 定义！": "Invalid JSON: must contain layouts, colors or fonts definitions!",
+ "自定义样式配置上传并加载成功！": "Custom style config uploaded and loaded successfully!",
+ "解析 JSON 失败:": "Failed to parse JSON: ",
+ "一句话生成 — 文本大纲设计空间3D结构": "From one line — Text outline to 3D spatial structure",
+ "在此输入空间设计主题描述，例如: 曜金极简未来派玻璃别墅，悬挑阳台，大理石立柱...": "Describe the spatial design theme, e.g. an obsidian-gold minimalist futuristic glass villa with cantilevered balconies and marble columns...",
+ "空间建筑风格": "Architectural Style",
+ "未来主义风格 (Futuristic)": "Futuristic",
+ "粗野主义风格 (Brutalism)": "Brutalism",
+ "赛博朋克风格 (Cyberpunk)": "Cyberpunk",
+ "现代极简风格 (Minimalist)": "Minimalist",
+ "尺寸(m)": "Size (m)",
+ "⚡ 开始设计空间": "⚡ Start Designing Space",
+ "一张图生成 — 渲染概念图转换 3D 空间": "From an image — Convert a render concept into a 3D space",
+ "点击上传 3D 渲染图或概念手稿": "Click to upload a 3D render or concept sketch",
+ "📐 提取图片并设计 3D 空间": "📐 Extract from image and design 3D space",
+ "一个文档生成 — 空间设计说明文档转 3D 布局": "From a document — Spatial design brief to 3D layout",
+ "上传参考说明文档 (.docx, .pdf, .txt)": "Upload a reference brief (.docx, .pdf, .txt)",
+ "补充背景/大纲种子描述（可选）": "Additional background / outline seed (optional)",
+ "📊 解析说明书并设计空间": "📊 Parse brief and design the space",
+ "⏳ 正在解析并设计 3D 空间架构...": "⏳ Parsing and designing the 3D spatial structure...",
+ "3D 空间工作流引擎 (Forge Engine)": "3D Spatial Workflow Engine (Forge Engine)",
+ "在此输入 3D Mesh / 渲染提示词，或者直接复制生成出来的空间元素...": "Enter a 3D mesh / render prompt, or paste the generated spatial elements...",
+ "Tripo3D 重建": "Tripo3D Reconstruction",
+ "SV3D 环绕": "SV3D Orbit",
+ "Stable Video 3D 环绕轨道渲染工作流": "Stable Video 3D orbital rendering workflow",
+ "🚀 提交到 3D 工作流": "🚀 Submit to 3D Workflow",
+ "CSS 样式背景生成器": "CSS Style Background Generator",
+ "曜金网格": "Obsidian Gold Grid",
+ "包豪斯圆点": "Bauhaus Dots",
+ "流光渐变": "Flowing Gradient",
+ "奢华条纹": "Luxury Stripes",
+ "曜金网格 Grid": "Obsidian Gold Grid",
+ "包豪斯圆点 Dot": "Bauhaus Dots",
+ "流光渐变 Mesh": "Flowing Gradient Mesh",
+ "奢华金条纹 Stripe": "Luxury Gold Stripe",
+ "生成背景": "Generate Background",
+ "网页设计规范审计": "Web Design Standards Audit",
+ "粘贴 HTML 代码到此处进行规范性审查，留空则默认审计上一阶段生成的 output.html...": "Paste HTML code here for a standards audit; leave empty to audit output.html from the previous stage...",
+ "开始审计": "Start Audit",
+ "审计中...": "Auditing...",
+ "系统内置预置名录": "Built-in System Presets",
+ "查看全部预置名录 (Layout/Color/Font)": "View all presets (Layout/Color/Font)",
+ "读取中...": "Loading...",
+ "AI 智能设计问答": "AI Design Q&A",
+ "例如: 帮我设计一个包豪斯风格的色彩搭配...": "e.g. Design a Bauhaus-style color palette for me...",
+ "发送提问": "Send Question",
+ "思考中...": "Thinking...",
+ "手写文字/Logo 矢量化 (Image to SVG)": "Handwriting / Logo Vectorization (Image to SVG)",
+ "点击上传手写文字或 Logo 图片": "Click to upload handwriting or a logo image",
+ "矢量化为 SVG": "Vectorize to SVG",
+ "矢量化转换中...": "Vectorizing...",
+ "一句话生成 — 故事大纲生成视频分镜": "From one line — Story outline to video storyboard",
+ "在此输入视频叙事描述、核心概念或创意种子提示词，例如: 未来派赛博朋克风大楼设计产品介绍...": "Enter a video narrative, core concept or creative seed prompt, e.g. a product intro for a futuristic cyberpunk tower design...",
+ "叙事模型": "Narrative Model",
+ "三幕剧架构": "Three-Act Structure",
+ "英雄之旅架构": "Hero's Journey Structure",
+ "认知弧学习模型": "Cognitive Arc Learning Model",
+ "问题解决营销模型": "Problem-Solving Marketing Model",
+ "⚡ 开始分析并生成分镜": "⚡ Analyze & Generate Storyboard",
+ "一张图生成 — 故事板配图分析分镜": "From an image — Analyze storyboard visuals into shots",
+ "点击多选上传故事板配图 (PNG/JPG)": "Click to upload storyboard images, multi-select (PNG/JPG)",
+ "🎬 提取故事板分镜": "🎬 Extract Storyboard Shots",
+ "一个文档生成 — 脚本参考文档转视频分镜": "From a document — Script reference to video storyboard",
+ "上传分镜参考文档 (.docx, .pdf, .txt, .pptx)": "Upload a storyboard reference document (.docx, .pdf, .txt, .pptx)",
+ "补充背景/脚本种子描述引导（可选）": "Additional background / script seed guidance (optional)",
+ "📊 解析文档并设计分镜": "📊 Parse document and design storyboard",
+ "⏳ 正在解析并生成分镜...": "⏳ Parsing and generating storyboard...",
+ "视频工作流引擎 (Forge Engine)": "Video Workflow Engine (Forge Engine)",
+ "在此从上方分镜卡片复制生图提示词，或者直接输入视频跑图指令...": "Copy an image prompt from the storyboard cards above, or enter a video generation instruction...",
+ "SDXL 原画": "SDXL Artwork",
+ "🚀 提交到视频工作流": "🚀 Submit to Video Workflow",
+ "Phase 4 · 生成 — 三路并行": "Phase 4 · Generate — Three Parallel Paths",
+ "三套设计逻辑 + Prompt/叙事生成，一次性产出多种方向。": "Three design logics plus prompt/narrative generation, producing several directions at once.",
+ "🎲 逻辑一 · 秒数轮盘": "🎲 Logic 1 · Second Roulette",
+ "🎲 读取时间秒数，随机从 20 种风格库抽号...": "🎲 Read the current seconds and draw a random style from a library of 20...",
+ "🎲 重新抽号": "🎲 Spin Again",
+ "🏆 逻辑二 · 现实参照": "🏆 Logic 2 · Real-World Reference",
+ "🏆 寻找最佳现实参照案例...": "🏆 Find the best real-world references...",
+ "🧠 逻辑三 · 最佳设计师": "🧠 Logic 3 · Best Designer",
+ "🧠 假如预算不限，最适合这个项目的工作室...": "🧠 If budget were unlimited, the studio best suited to this project...",
+ "📝 Prompt 工程": "📝 Prompt Engineering",
+ "场景描述": "Scene description",
+ "平台": "Platform",
+ "尺寸": "Size",
+ "✨ 生成 Prompt": "✨ Generate Prompt",
+ "📦 构建工作流": "📦 Build Workflow",
+ "📖 叙事引擎": "📖 Narrative Engine",
+ "一句话故事种子": "One-line story seed",
+ "问题→方案": "Problem → Solution",
+ "📖 生成故事": "📖 Generate Story",
+ "🖼️ 图片→提示词": "🖼️ Image → Prompt",
+ "点击上传图片": "Click to upload an image",
+ "补充描述（可选）": "Additional description (optional)",
+ "🔍 分析": "🔍 Analyze",
+ "🎯 生成提示词": "🎯 Generate Prompt",
+ "进入深化 →": "Go to Deepening →",
+ "Phase 5 · 深化 — 设计 / 视频 / 文档 / 提交": "Phase 5 · Deepen — Design / Video / Document / Submit",
+ "从 Phase 4 的产出中选择方向，深化为具体作品，或提交到后端生成。": "Pick a direction from Phase 4's output, deepen it into a concrete deliverable, or submit it to the backend for generation.",
+ "🎨 设计生成": "🎨 Design Generation",
+ "布局": "Layout",
+ "模式": "Mode",
+ "🎬 故事板→视频": "🎬 Storyboard → Video",
+ "上传故事板图片（多张 Ctrl+选）": "Upload storyboard images (Ctrl+click for multiple)",
+ "模型": "Model",
+ "三幕": "Three-Act",
+ "🎬 生成视频脚本": "🎬 Generate Video Script",
+ "📄 文件→PPT": "📄 File → PPT",
+ "上传 Word/PPT/TXT/MD/图片": "Upload Word/PPT/TXT/MD/Image",
+ "补充说明（可选）": "Additional notes (optional)",
+ "📊 分析并生成 PPT 框架": "📊 Analyze and generate PPT outline",
+ "🎨 生成完整演示": "🎨 Generate Full Presentation",
+ "⚡ 提交 Forge 再生成": "⚡ Submit to Forge for regeneration",
+ "提示词（从 Phase 4 产出复制）": "Prompt (copy from Phase 4 output)",
+ "工作流": "Workflow",
+ "← 返回生成": "← Back to Generate",
+ "进入验证 →": "Go to Validation →",
+ "hero-role": "You design with <em>via54Design</em>"
+}
+};
+let lang = (function(){ try { return localStorage.getItem('via54_v2_lang') || 'zh'; } catch(e) { return 'zh'; } })();
+function T(zhText, enText) { return lang === 'zh' ? zhText : enText; }
+const i18n = { cn: V2_I18N.zh, en: V2_I18N.en };
+function t(k){ return (V2_I18N[lang] && V2_I18N[lang][k]) || k; }
+
+/* ── 双语渲染运行时（原文缓存，保证中英可双向切换） ── */
+const __v2TextOrig = new WeakMap();
+const __v2AttrOrig = new WeakMap();
+const V2_ATTRS = ['placeholder', 'title', 'aria-label', 'alt', 'value'];
+
+function __v2Has(k) {
+  return (V2_I18N.zh && V2_I18N.zh[k] !== undefined) || (V2_I18N.en && V2_I18N.en[k] !== undefined);
+}
+
+function translateV2() {
+  const dict = V2_I18N[lang] || V2_I18N.zh;
+  window.__i18nLang = lang;
+  document.documentElement.setAttribute('lang', lang === 'zh' ? 'zh-CN' : 'en');
+
+  document.querySelectorAll('[data-i18n-key]').forEach(function(el){
+    const key = el.getAttribute('data-i18n-key');
+    const val = dict[key];
+    if (val === undefined || val === null || val === '') return;
+    if (el.hasAttribute('data-i18n-html')) el.innerHTML = val;
+    else if (el.textContent !== val) el.textContent = val;
+  });
+
+  const walker = document.createTreeWalker(document.documentElement, NodeFilter.SHOW_TEXT, {
+    acceptNode: function(node){
+      const parent = node.parentElement;
+      if (!parent) return NodeFilter.FILTER_REJECT;
+      const tag = parent.tagName.toLowerCase();
+      if (tag === 'script' || tag === 'style' || tag === 'title' || parent.closest('[data-i18n-html]')) return NodeFilter.FILTER_REJECT;
+      return NodeFilter.FILTER_ACCEPT;
+    }
+  }, false);
+  const list = [];
+  let n;
+  while (n = walker.nextNode()) list.push(n);
+  list.forEach(function(node){
+    let orig = __v2TextOrig.get(node);
+    if (orig === undefined) {
+      const txt = (node.nodeValue || '').trim();
+      if (!txt || !__v2Has(txt)) return;
+      orig = txt;
+      __v2TextOrig.set(node, orig);
+    }
+    const val = dict[orig];
+    if (val === undefined || val === null || val === '') return;
+    const cur = node.nodeValue || '';
+    const next = cur.match(/^\s*/)[0] + val + cur.match(/\s*$/)[0];
+    if (node.nodeValue !== next) node.nodeValue = next;
+  });
+
+  document.querySelectorAll('[placeholder],[title],[aria-label],[alt],[value]').forEach(function(el){
+    let store = __v2AttrOrig.get(el);
+    if (!store) { store = {}; __v2AttrOrig.set(el, store); }
+    V2_ATTRS.forEach(function(attr){
+      let raw = store[attr];
+      if (raw === undefined) {
+        const cur = el.getAttribute(attr);
+        if (cur === null || !cur.trim() || !__v2Has(cur)) return;
+        raw = cur; store[attr] = raw;
+      }
+      const val = dict[raw];
+      if (val !== undefined && val !== null && val !== '' && el.getAttribute(attr) !== val) el.setAttribute(attr, val);
+    });
+  });
+
+  // 浏览器标签页标题
+  const titleKey = 'via54Design — 设计引擎';
+  if (V2_I18N.en[titleKey] && lang !== 'zh') document.title = V2_I18N.en[titleKey];
+  else if (lang === 'zh') document.title = titleKey;
+
+  const lb = document.getElementById('v54LangBtn');
+  if (lb) lb.textContent = (lang === 'zh' ? 'EN' : 'CN');
+}
+
+function setV2Lang(l) {
+  lang = l;
+  try { localStorage.setItem('via54_v2_lang', l); } catch(e) {}
+  location.reload();
+}
+function cycleV2Lang() { setV2Lang(lang === 'zh' ? 'en' : 'zh'); }
+
 
 /* ── Status Check ── */
 async function checkStatus(){
@@ -418,10 +1265,10 @@ async function checkStatus(){
   try{
     const r=await fetch("/api/health");const d=await r.json()
     document.getElementById("s0").className="dot ok";document.getElementById("stProv").textContent="✓ "+d.version
-    badge.textContent="⏻ 引擎就绪";badge.style.background="var(--v54-green)"
+    badge.textContent=T("⏻ 引擎就绪", "⏻ Engine Ready");badge.style.background="var(--v54-green)"
   }catch(e){
     document.getElementById("s0").className="dot off";document.getElementById("stProv").textContent=t("off")
-    badge.textContent="⚠️ 引擎未响应";badge.style.background="var(--v54-amber)"
+    badge.textContent=T("⚠️ 引擎未响应", "⚠️ Engine Not Responding");badge.style.background="var(--v54-amber)"
   }
   // Templates
   try{
@@ -437,7 +1284,7 @@ async function checkStatus(){
     const d=await r.json();const n=Array.isArray(d)?d.length:0
     document.getElementById("s2").className="dot ok";document.getElementById("stForge").textContent=n>0?"✓ "+n+" models":"✓ Online"
   }catch(e){
-    document.getElementById("s2").className="dot warn";document.getElementById("stForge").textContent="未连接"
+    document.getElementById("s2").className="dot warn";document.getElementById("stForge").textContent=T("未连接", "Offline")
   }
 }
 checkStatus()
@@ -474,14 +1321,14 @@ document.addEventListener('click',function(e){
 document.getElementById('dGenBtn').addEventListener('click', async function() {
   const title = document.getElementById('dTitle').value || 'via54Design'
   const pres = document.getElementById('dMode').value === 'true'
-  const btn = this; btn.disabled = true; btn.textContent = '⏳ 生成中...'
+  const btn = this; btn.disabled = true; btn.textContent = T('⏳ 生成中...', '⏳ Generating...')
   try {
     const r = await fetch('/api/generate', { method:'POST', headers:{'Content-Type':'application/json'},
       body: JSON.stringify({title, layout:'hero', color:'ink-wash', font:'ming-hei-editorial', presentation:pres}) })
     const d = await r.json()
-    document.getElementById('dOutput').textContent = d.html ? `✅ 已生成 (${d.length} bytes)` : (d.error || 'No output')
+    document.getElementById('dOutput').textContent = d.html ? T(`✅ 已生成 (${d.length} bytes)`, `✅ Generated (${d.length} bytes)`) : (d.error || 'No output')
   } catch(e) { document.getElementById('dOutput').textContent = 'Error: '+e.message }
-  btn.disabled = false; btn.textContent = '🎨 生成 HTML'
+  btn.disabled = false; btn.textContent = T('🎨 生成 HTML', '🎨 Generate HTML')
 })
 
 // ── Design: Document Upload → PPT ──
@@ -499,7 +1346,7 @@ document.getElementById('dFileInput').addEventListener('change', async () => {
 
 document.getElementById('dDocBtn').addEventListener('click', async function() {
   const seed = document.getElementById('dNarrateSeed').value || ''
-  const btn = this; btn.disabled = true; btn.textContent = '⏳ 生成中...'
+  const btn = this; btn.disabled = true; btn.textContent = T('⏳ 生成中...', '⏳ Generating...')
   const out = document.getElementById('dDocOutput')
 
   if(dDocPath){
@@ -510,20 +1357,20 @@ document.getElementById('dDocBtn').addEventListener('click', async function() {
     const r = await fetch('/api/narrate', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({seed, model:'three-act', duration:30, format:'markdown'}) })
     const d = await r.json()
     out.textContent = d.output || d.error
-  } else { out.textContent = '请上传文件或输入故事种子' }
-  btn.disabled = false; btn.textContent = '📊 生成 PPT 框架'
+  } else { out.textContent = T('请上传文件或输入故事种子', 'Please upload a file or enter a story seed') }
+  btn.disabled = false; btn.textContent = T('📊 生成 PPT 框架', '📊 Generate PPT Outline')
 })
 
 document.getElementById('dNarrateBtn').addEventListener('click', async function() {
   const seed = document.getElementById('dNarrateSeed').value
-  if(!seed){ document.getElementById('dDocOutput').textContent = '请输入故事种子'; return }
-  const btn = this; btn.disabled = true; btn.textContent = '⏳ 生成中...'
+  if(!seed){ document.getElementById('dDocOutput').textContent = T('请输入故事种子', 'Please enter a story seed'); return }
+  const btn = this; btn.disabled = true; btn.textContent = T('⏳ 生成中...', '⏳ Generating...')
   try {
     const r = await fetch('/api/narrate', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({seed, model:'three-act', duration:30, format:'markdown'}) })
     const d = await r.json()
     document.getElementById('dDocOutput').textContent = d.output || d.error || 'No output'
   } catch(e) { document.getElementById('dDocOutput').textContent = 'Error: '+e.message }
-  btn.disabled = false; btn.textContent = '📖 生成叙事框架'
+  btn.disabled = false; btn.textContent = T('📖 生成叙事框架', '📖 Generate Story Framework')
 })
 
 // ── Intent: 写提示词 ──
@@ -542,14 +1389,14 @@ document.getElementById('pFileInput').addEventListener('change', async () => {
 document.getElementById('pGenBtn').addEventListener('click', async function() {
   const scene = document.getElementById('pScene').value || 'test scene'
   const platform = document.getElementById('pPlatform').value
-  const btn = this; btn.disabled = true; btn.textContent = '⏳ 生成中...'
+  const btn = this; btn.disabled = true; btn.textContent = T('⏳ 生成中...', '⏳ Generating...')
   try {
     const r = await fetch('/api/prompt', { method:'POST', headers:{'Content-Type':'application/json'},
       body: JSON.stringify({scene, platform, format:'markdown'}) })
     const d = await r.json()
     document.getElementById('pOutput').textContent = d.output || d.error || 'No output'
   } catch(e) { document.getElementById('pOutput').textContent = 'Error: '+e.message }
-  btn.disabled = false; btn.textContent = '✨ 生成提示词'
+  btn.disabled = false; btn.textContent = T('✨ 生成提示词', '✨ Generate Prompt')
 })
 
 // Forge status in prompt tab
@@ -558,25 +1405,25 @@ async function checkPForge() {
     const r = await fetch('http://localhost:7860/sdapi/v1/sd-models', {signal:AbortSignal.timeout(3000)})
     const d = await r.json(); const n = Array.isArray(d) ? d.length : 0
     document.getElementById('pForgeDot').className = 'dot ok'
-    document.getElementById('pForgeText').textContent = n > 0 ? `✅ 已连接 (${n} 模型)` : '✅ 已连接'
+    document.getElementById('pForgeText').textContent = n > 0 ? T(`✅ 已连接 (${n} 模型)`, `✅ Connected (${n} models)`) : T('✅ 已连接', '✅ Connected')
   } catch(e) {
     document.getElementById('pForgeDot').className = 'dot off'
-    document.getElementById('pForgeText').textContent = '❌ 未连接'
+    document.getElementById('pForgeText').textContent = T('❌ 未连接', '❌ Offline')
   }
 }
 checkPForge()
 
 document.getElementById('pForgeBtn').addEventListener('click', async function() {
   const prompt = document.getElementById('pOutput').textContent
-  if (!prompt || prompt.startsWith('Error') || prompt.startsWith('⏳')) { document.getElementById('pForgeOut').textContent = '请先生成提示词'; return }
-  const btn = this; btn.disabled = true; btn.textContent = '⏳ 提交中...'
+  if (!prompt || prompt.startsWith('Error') || prompt.startsWith('⏳')) { document.getElementById('pForgeOut').textContent = T('请先生成提示词', 'Please generate a prompt first'); return }
+  const btn = this; btn.disabled = true; btn.textContent = T('⏳ 提交中...', '⏳ Submitting...')
   try {
     const r = await fetch('/api/regen', { method:'POST', headers:{'Content-Type':'application/json'},
       body: JSON.stringify({prompt, workflow:'sdxl_txt2img'}) })
     const d = await r.json()
-    document.getElementById('pForgeOut').textContent = d.offline_mode ? '⚠️ Forge 未运行。提示词已就绪可手动提交' : (d.submitted ? '✅ 已提交到 Forge!' : JSON.stringify(d))
+    document.getElementById('pForgeOut').textContent = d.offline_mode ? T('⚠️ Forge 未运行。提示词已就绪可手动提交', '⚠️ Forge is not running. The prompt is ready for manual submission') : (d.submitted ? T('✅ 已提交到 Forge!', '✅ Submitted to Forge!') : JSON.stringify(d))
   } catch(e) { document.getElementById('pForgeOut').textContent = 'Error: '+e.message }
-  btn.disabled = false; btn.textContent = '⚡ 提交生成'
+  btn.disabled = false; btn.textContent = T('⚡ 提交生成', '⚡ Submit Generation')
 })
 
 // ── Intent: 做演示 (已合并到设计) ──
@@ -594,8 +1441,8 @@ if (_s2pZone) {
   })
   document.getElementById('s2pGenBtn').addEventListener('click', async function() {
     const desc = document.getElementById('s2pDesc').value || ''
-    const btn = this; btn.disabled = true; btn.textContent = '⏳ 分析中...'
-    const guidance = document.getElementById('s2pGuidance'); guidance.style.display = 'block'; guidance.textContent = '分析中...'
+    const btn = this; btn.disabled = true; btn.textContent = T('⏳ 分析中...', '⏳ Analyzing...')
+    const guidance = document.getElementById('s2pGuidance'); guidance.style.display = 'block'; guidance.textContent = T('分析中...', 'Analyzing...')
     const frames = document.getElementById('s2pFrames'); frames.style.display = 'block'
 
     if (s2pPath) {
@@ -603,18 +1450,18 @@ if (_s2pZone) {
         const r = await fetch('/api/story2ppt', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({path:s2pPath, prompt:desc}) })
         const d = await r.json()
         if (d.error) { guidance.textContent = d.error; return }
-        guidance.textContent = d.user_guidance || `✅ ${d.type||'文件'}，${d.total_slides} 页框架`
+        guidance.textContent = d.user_guidance || T(`✅ ${d.type||'文件'}，${d.total_slides} 页框架`, `✅ ${d.type||'File'} · ${d.total_slides} slides`)
         frames.textContent = (d.slides||[]).map((s,i) => `${i+1}. ${s.title||s.type}`).join('\n')
       } catch(e) { guidance.textContent = 'Error: '+e.message }
     } else if (desc) {
       try {
         const r = await fetch('/api/narrate', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({seed:desc, model:'three-act', duration:30, format:'markdown'}) })
         const d = await r.json()
-        guidance.textContent = '📖 基于叙事种子生成的演示框架'
+        guidance.textContent = T('📖 基于叙事种子生成的演示框架', '📖 Slide outline generated from the narrative seed')
         frames.textContent = d.output || d.error || 'No output'
       } catch(e) { guidance.textContent = 'Error: '+e.message }
-    } else { guidance.textContent = '请上传文件或输入描述'; frames.style.display = 'none' }
-    btn.disabled = false; btn.textContent = '📊 生成框架'
+    } else { guidance.textContent = T('请上传文件或输入描述', 'Please upload a file or enter a description'); frames.style.display = 'none' }
+    btn.disabled = false; btn.textContent = T('📊 生成框架', '📊 Generate Outline')
   })
 }
 
@@ -634,10 +1481,10 @@ document.getElementById('vbFileInput').addEventListener('change', async () => {
 })
 
 document.getElementById('vbGenBtn').addEventListener('click', async function() {
-  if (!vbPaths.length) { document.getElementById('vbOutput').style.display = 'block'; document.getElementById('vbOutput').textContent = '请先上传故事板图片'; return }
+  if (!vbPaths.length) { document.getElementById('vbOutput').style.display = 'block'; document.getElementById('vbOutput').textContent = T('请先上传故事板图片', 'Please upload storyboard images first'); return }
   const model = document.getElementById('vbModel').value; const duration = parseInt(document.getElementById('vbDuration').value) || 30
-  const btn = this; btn.disabled = true; btn.textContent = '⏳ 生成中...'
-  document.getElementById('vbOutput').style.display = 'block'; document.getElementById('vbOutput').textContent = '分析图片并构建叙事...'
+  const btn = this; btn.disabled = true; btn.textContent = T('⏳ 生成中...', '⏳ Generating...')
+  document.getElementById('vbOutput').style.display = 'block'; document.getElementById('vbOutput').textContent = T('分析图片并构建叙事...', 'Analyzing images and building the narrative...')
   try {
     const r = await fetch('/api/storyboard', { method:'POST', headers:{'Content-Type':'application/json'},
       body: JSON.stringify({paths:vbPaths, model, duration, single: vbPaths.length===1}) })
@@ -650,7 +1497,7 @@ document.getElementById('vbGenBtn').addEventListener('click', async function() {
     if (d.video_prompts) { out += '\n\n📝 Prompts:\n'; d.video_prompts.forEach(p => { out += `\nScene ${p.scene} (${p.duration}s): ${p.prompt.substring(0,80)}` }) }
     document.getElementById('vbOutput').textContent = out || JSON.stringify(d, null, 2).substring(0, 1000)
   } catch(e) { document.getElementById('vbOutput').textContent = 'Error: '+e.message }
-  btn.disabled = false; btn.textContent = '🎬 生成脚本'
+  btn.disabled = false; btn.textContent = T('🎬 生成脚本', '🎬 Generate Script')
 })
 
 // ── Intent: 提交 Forge ──
@@ -659,10 +1506,10 @@ async function checkFForge() {
     const r = await fetch('http://localhost:7860/sdapi/v1/sd-models', {signal:AbortSignal.timeout(3000)})
     const d = await r.json(); const n = Array.isArray(d) ? d.length : 0
     document.getElementById('fStatusDot').className = 'dot ok'
-    document.getElementById('fStatusText').textContent = n > 0 ? `✅ 已连接 (${n} 模型)` : '✅ 已连接'
+    document.getElementById('fStatusText').textContent = n > 0 ? T(`✅ 已连接 (${n} 模型)`, `✅ Connected (${n} models)`) : T('✅ 已连接', '✅ Connected')
   } catch(e) {
     document.getElementById('fStatusDot').className = 'dot off'
-    document.getElementById('fStatusText').textContent = '❌ 未运行'
+    document.getElementById('fStatusText').textContent = T('❌ 未运行', '❌ Not running')
   }
 }
 checkFForge()
@@ -671,16 +1518,17 @@ document.getElementById('fSubmitBtn').addEventListener('click', async function()
   const prompt = document.getElementById('fPrompt').value
   const negative = document.getElementById('fNeg').value
   const workflow = document.getElementById('fWorkflow').value
-  if (!prompt) { document.getElementById('fOutput').textContent = '请先输入提示词'; return }
-  const btn = this; btn.disabled = true; btn.textContent = '⏳ 提交中...'
+  if (!prompt) { document.getElementById('fOutput').textContent = T('请先输入提示词', 'Please enter a prompt first'); return }
+  const btn = this; btn.disabled = true; btn.textContent = T('⏳ 提交中...', '⏳ Submitting...')
   try {
     const r = await fetch('/api/regen', { method:'POST', headers:{'Content-Type':'application/json'},
       body: JSON.stringify({prompt, negative, workflow}) })
     const d = await r.json()
-    document.getElementById('fOutput').textContent = d.submitted ? `✅ 已提交到 Forge！\n工作流: ${d.workflow}` : (d.offline_mode ? '⚠️ Forge 未运行。提示词已就绪：\n\n' + prompt : JSON.stringify(d))
+    document.getElementById('fOutput').textContent = d.submitted ? T(`✅ 已提交到 Forge！\nWorkflow: ${d.workflow}`, `✅ Submitted to Forge!\nWorkflow: ${d.workflow}`) : (d.offline_mode ? T('⚠️ Forge 未运行。提示词已就绪：\n\n', '⚠️ Forge is not running. The prompt is ready:\n\n') + prompt : JSON.stringify(d))
   } catch(e) { document.getElementById('fOutput').textContent = 'Error: '+e.message }
-  btn.disabled = false; btn.textContent = '⚡ 提交生成'
+  btn.disabled = false; btn.textContent = T('⚡ 提交生成', '⚡ Submit Generation')
 })
+translateV2();
 </script>
 </body>
 </html>

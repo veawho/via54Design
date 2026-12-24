@@ -1,0 +1,115 @@
+/* via54Lab v5.0 Shared Enterprise Component CSS (M3 Expressive x TDesign x Meta x Liquid Glass) */
+
+.v54-navbar {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  height: var(--v54-navbar-height, 60px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 clamp(16px, 3vw, 32px);
+  background: var(--v54-glass-bg);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border-bottom: 1px solid var(--v54-border);
+}
+
+.v54-navbar-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.v54-navbar-brand img {
+  height: var(--v54-navbar-brand-height, 30px);
+  width: auto;
+  display: block;
+  object-fit: contain;
+}
+
+.v54-navbar-links {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.v54-navbar-links a {
+  padding: 6px 12px;
+  border-radius: var(--v54-radius-pill, 9999px);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--v54-text-secondary);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background var(--v54-dur-fast, 160ms) var(--v54-ease-effect), color var(--v54-dur-fast, 160ms);
+}
+
+.v54-navbar-links a:hover,
+.v54-navbar-links a.active {
+  background: var(--v54-info-soft, rgba(8, 102, 255, 0.1));
+  color: var(--v54-blue-600, #0866ff);
+}
+
+.v54-card {
+  background: var(--v54-surface-1);
+  border: 1px solid var(--v54-border);
+  border-radius: var(--v54-radius-lg, 20px);
+  box-shadow: var(--v54-shadow-sm);
+  transition: transform var(--v54-dur-std, 260ms) var(--v54-ease-spring),
+              box-shadow var(--v54-dur-std, 260ms) var(--v54-ease-effect),
+              border-color var(--v54-dur-fast, 160ms);
+}
+
+.v54-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--v54-shadow-md);
+  border-color: var(--v54-border-strong);
+}
+
+.v54-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: var(--v54-radius-pill, 9999px);
+  font-family: var(--v54-font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  border: 1px solid var(--v54-border);
+  background: var(--v54-surface-1);
+  color: var(--v54-text-primary);
+  cursor: pointer;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: transform var(--v54-dur-fast, 160ms) var(--v54-ease-spring), background var(--v54-dur-fast, 160ms);
+}
+
+.v54-btn-primary {
+  background: linear-gradient(135deg, #1e88ff, #0866ff);
+  color: #ffffff;
+  border-color: transparent;
+  box-shadow: 0 6px 18px rgba(8, 102, 255, 0.28);
+}
+
+.v54-btn:hover {
+  transform: translateY(-1px);
+}
+
+.v54-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: var(--v54-radius-pill, 9999px);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}

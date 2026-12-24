@@ -1,0 +1,1546 @@
+/* ============================================================================
+ * via54Lab OS — Canonical Master CSS Framework (v6.0)
+ * Architecture: Tencent Marvis × macOS Sequoia × iOS 18 Liquid Glass HIG
+ * Brand Pairing: v5.0 A1 Optical Lockups (Light / Dark theme-switched)
+ * Persistence: [data-theme="light"|"dark"] via localStorage['via54_theme']
+ * ============================================================================ */
+
+/* ----------------------------------------------------------------------------
+ * 1. Design Tokens — Light (Default: Marvis Porcelain × macOS Daylight)
+ * ---------------------------------------------------------------------------- */
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* Surfaces & Canvas */
+  --v54-bg: #F5F6F8;
+  --v54-card: #FFFFFF;
+  --v54-card-translucent: rgba(255, 255, 255, 0.86);
+  --v54-subtle: #EEF0F4;
+  --v54-subtle-alpha: rgba(15, 15, 15, 0.035);
+  --v54-subtle-hover: rgba(15, 15, 15, 0.06);
+
+  /* Compatibility Surface Aliases */
+  --v54-surface-0: var(--v54-bg);
+  --v54-surface-1: var(--v54-card);
+  --v54-surface-2: var(--v54-subtle);
+  --v54-bg-canvas: var(--v54-bg);
+  --v54-bg-surface: var(--v54-card);
+  --v54-bg-subtle: var(--v54-subtle);
+
+  /* Liquid Glass Materials */
+  --v54-glass: rgba(255, 255, 255, 0.76);
+  --v54-glass-elevated: rgba(255, 255, 255, 0.84);
+  --v54-glass-blur: blur(24px) saturate(180%);
+  --v54-glass-border: rgba(0, 0, 0, 0.07);
+  --v54-specular-top: inset 0 1px 0 rgba(255, 255, 255, 0.90);
+  --v54-backdrop-scrim: rgba(17, 19, 24, 0.28);
+
+  /* Hairline Borders */
+  --v54-border: rgba(0, 0, 0, 0.07);
+  --v54-border-strong: rgba(0, 0, 0, 0.12);
+
+  /* Typography Ink */
+  --v54-text: #111318;
+  --v54-text-primary: #111318;
+  --v54-text-secondary: #4B5565;
+  --v54-text-muted: #7A8496;
+
+  /* Brand & Apple HIG Accents */
+  --v54-accent: #0866FF;
+  --v54-accent-hover: #0052D9;
+  --v54-accent-secondary: #0EA5E9;
+  --v54-accent-soft: rgba(8, 102, 255, 0.10);
+  --v54-accent-border: rgba(8, 102, 255, 0.24);
+
+  /* Marvis Primary Pill Ink */
+  --v54-pill-ink: #111318;
+  --v54-pill-ink-hover: #262A34;
+  --v54-pill-ink-text: #FFFFFF;
+
+  /* Apple HIG Semantics */
+  --v54-green: #34C759;
+  --v54-green-soft: rgba(52, 199, 89, 0.13);
+  --v54-green-ink: #167934;
+  --v54-amber: #FF9500;
+  --v54-amber-soft: rgba(255, 149, 0, 0.14);
+  --v54-amber-ink: #9A5500;
+  --v54-red: #FF3B30;
+  --v54-red-soft: rgba(255, 59, 48, 0.12);
+  --v54-red-ink: #B42318;
+  --v54-purple: #AF52DE;
+  --v54-purple-soft: rgba(175, 82, 222, 0.12);
+  --v54-purple-ink: #7D2BA8;
+
+  /* Soft Diffused Elevation (No harsh neon glows) */
+  --v54-shadow-xs: 0 1px 3px rgba(0, 0, 0, 0.03);
+  --v54-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
+  --v54-shadow-md: 0 12px 32px rgba(0, 0, 0, 0.06);
+  --v54-shadow-lg: 0 20px 48px rgba(0, 0, 0, 0.09);
+  --v54-shadow-glass: 0 8px 28px rgba(0, 0, 0, 0.06), 0 2px 6px rgba(0, 0, 0, 0.03);
+
+  /* Segmented Control */
+  --v54-seg-bg: rgba(15, 15, 15, 0.055);
+  --v54-seg-thumb: #FFFFFF;
+  --v54-seg-shadow: 0 1px 3px rgba(0, 0, 0, 0.09), 0 1px 1px rgba(0, 0, 0, 0.04);
+
+  /* Terminal Surface (macOS dark console card keeps legible dark surface in light mode) */
+  --v54-term-bg: #16181D;
+  --v54-term-bar: #1F2229;
+  --v54-term-border: rgba(255, 255, 255, 0.08);
+  --v54-term-text: #EAECEF;
+  --v54-term-muted: #8E97A8;
+
+  /* Typography Stacks */
+  --v54-font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "PingFang SC", "Hiragino Sans GB", "Segoe UI", sans-serif;
+  --v54-font-display: var(--v54-font-sans);
+  --v54-font-mono: "SF Mono", "JetBrains Mono", "Cascadia Code", ui-monospace, monospace;
+
+  /* Type Scale */
+  --v54-text-xs: 0.75rem;      /* 12px */
+  --v54-text-sm: 0.8125rem;    /* 13px */
+  --v54-text-base: 0.9375rem;  /* 15px */
+  --v54-text-md: 1.0625rem;    /* 17px */
+  --v54-text-lg: 1.25rem;      /* 20px */
+  --v54-text-xl: 1.5rem;       /* 24px */
+  --v54-text-2xl: 2rem;        /* 32px */
+  --v54-text-hero: clamp(2.125rem, 4vw, 3.25rem);
+
+  /* 8pt Grid Spacing */
+  --v54-space-1: 4px;
+  --v54-space-2: 8px;
+  --v54-space-3: 12px;
+  --v54-space-4: 16px;
+  --v54-space-5: 20px;
+  --v54-space-6: 24px;
+  --v54-space-8: 32px;
+  --v54-space-10: 40px;
+  --v54-space-12: 48px;
+  --v54-space-16: 64px;
+
+  /* Concentric Radii: shell 24 -> card 16-20 -> controls 10-12 -> pill 9999 */
+  --v54-radius-shell: 24px;
+  --v54-radius-modal: 24px;
+  --v54-radius-card-lg: 20px;
+  --v54-radius-card: 16px;
+  --v54-radius-control: 12px;
+  --v54-radius-input: 10px;
+  --v54-radius-sm: 8px;
+  --v54-radius-pill: 9999px;
+
+  /* Layout & Touch Contracts */
+  --v54-container-max: 1280px;
+  --v54-navbar-height: 60px;
+  --v54-navbar-brand-height: 28px;
+  --v54-sidebar-width: 260px;
+  --v54-inspector-width: 300px;
+  --v54-touch-min: 44px;
+
+  /* HIG Motion & Springs */
+  --v54-ease-apple: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --v54-ease-spring: cubic-bezier(0.22, 1.18, 0.36, 1);
+  --v54-ease-out: cubic-bezier(0.2, 0.9, 0.3, 1);
+  --v54-dur-fast: 150ms;
+  --v54-dur-std: 240ms;
+  --v54-dur-slow: 380ms;
+
+  /* Focus Ring */
+  --v54-focus-ring: 0 0 0 3px rgba(8, 102, 255, 0.28);
+}
+
+/* ----------------------------------------------------------------------------
+ * 2. Design Tokens — Dark (Marvis #1C1C1E/#282828 × macOS Dark Liquid Glass)
+ * ---------------------------------------------------------------------------- */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Surfaces & Canvas */
+  --v54-bg: #111215;
+  --v54-card: #1D1E22;
+  --v54-card-translucent: rgba(38, 39, 44, 0.82);
+  --v54-subtle: #25272D;
+  --v54-subtle-alpha: rgba(255, 255, 255, 0.05);
+  --v54-subtle-hover: rgba(255, 255, 255, 0.085);
+
+  /* Liquid Glass Materials */
+  --v54-glass: rgba(28, 29, 34, 0.76);
+  --v54-glass-elevated: rgba(36, 37, 43, 0.84);
+  --v54-glass-border: rgba(255, 255, 255, 0.09);
+  --v54-specular-top: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  --v54-backdrop-scrim: rgba(0, 0, 0, 0.58);
+
+  /* Hairline Borders */
+  --v54-border: rgba(255, 255, 255, 0.08);
+  --v54-border-strong: rgba(255, 255, 255, 0.14);
+
+  /* Typography Ink */
+  --v54-text: #F5F7FA;
+  --v54-text-primary: #F5F7FA;
+  --v54-text-secondary: #A8B0BE;
+  --v54-text-muted: #768092;
+
+  /* Brand & Apple HIG Accents */
+  --v54-accent: #0A84FF;
+  --v54-accent-hover: #409CFF;
+  --v54-accent-secondary: #38BDF8;
+  --v54-accent-soft: rgba(10, 132, 255, 0.16);
+  --v54-accent-border: rgba(10, 132, 255, 0.34);
+
+  /* Marvis Primary Pill Ink */
+  --v54-pill-ink: #F5F7FA;
+  --v54-pill-ink-hover: #FFFFFF;
+  --v54-pill-ink-text: #111215;
+
+  /* Apple HIG Semantics (Dark Tuned) */
+  --v54-green: #30D158;
+  --v54-green-soft: rgba(48, 209, 88, 0.16);
+  --v54-green-ink: #6CE48A;
+  --v54-amber: #FF9F0A;
+  --v54-amber-soft: rgba(255, 159, 10, 0.17);
+  --v54-amber-ink: #FFC057;
+  --v54-red: #FF453A;
+  --v54-red-soft: rgba(255, 69, 58, 0.16);
+  --v54-red-ink: #FF827A;
+  --v54-purple: #BF5AF2;
+  --v54-purple-soft: rgba(191, 90, 242, 0.16);
+  --v54-purple-ink: #DA98FB;
+
+  /* Soft Diffused Elevation */
+  --v54-shadow-xs: 0 1px 4px rgba(0, 0, 0, 0.24);
+  --v54-shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.30);
+  --v54-shadow-md: 0 12px 34px rgba(0, 0, 0, 0.44);
+  --v54-shadow-lg: 0 24px 56px rgba(0, 0, 0, 0.58);
+  --v54-shadow-glass: 0 12px 36px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.04);
+
+  /* Segmented Control */
+  --v54-seg-bg: rgba(255, 255, 255, 0.07);
+  --v54-seg-thumb: #2C2E35;
+  --v54-seg-shadow: 0 2px 6px rgba(0, 0, 0, 0.36);
+
+  /* Terminal Surface */
+  --v54-term-bg: #15161A;
+  --v54-term-bar: #1D1F25;
+  --v54-term-border: rgba(255, 255, 255, 0.08);
+  --v54-term-text: #F5F7FA;
+  --v54-term-muted: #768092;
+
+  /* Focus Ring */
+  --v54-focus-ring: 0 0 0 3px rgba(10, 132, 255, 0.36);
+}
+
+/* ----------------------------------------------------------------------------
+ * 3. Base Reset, Typography & Accessibility Preferences
+ * ---------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  font-family: var(--v54-font-sans);
+  font-size: var(--v54-text-base);
+  line-height: 1.55;
+  color: var(--v54-text);
+  background-color: var(--v54-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color var(--v54-dur-std) var(--v54-ease-apple),
+              color var(--v54-dur-std) var(--v54-ease-apple);
+}
+
+code,
+pre,
+kbd,
+samp,
+.v54-mono {
+  font-family: var(--v54-font-mono);
+}
+
+.v54-tabular {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+.v54-container {
+  width: 100%;
+  max-width: var(--v54-container-max);
+  margin-inline: auto;
+  padding-inline: clamp(16px, 3vw, 32px);
+}
+
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: none;
+  box-shadow: var(--v54-focus-ring);
+}
+
+/* Brand Theme Lockup Visibility (v5.0 A1 Contract)
+ * Light mode shows .logo-light, Dark mode shows .logo-dark.
+ */
+.logo-light {
+  display: inline-flex;
+  align-items: center;
+}
+
+.logo-dark {
+  display: none !important;
+  align-items: center;
+}
+
+[data-theme="dark"] .logo-light {
+  display: none !important;
+}
+
+[data-theme="dark"] .logo-dark {
+  display: inline-flex !important;
+}
+
+[data-theme="dark"] img.logo-dark {
+  display: block !important;
+}
+
+/* Reduced Transparency Fallback */
+@media (prefers-reduced-transparency: reduce) {
+  :root,
+  [data-theme="light"] {
+    --v54-glass: #FFFFFF;
+    --v54-glass-elevated: #FFFFFF;
+    --v54-card-translucent: #FFFFFF;
+    --v54-glass-blur: none;
+  }
+
+  [data-theme="dark"] {
+    --v54-glass: #1D1E22;
+    --v54-glass-elevated: #25272D;
+    --v54-card-translucent: #1D1E22;
+    --v54-glass-blur: none;
+  }
+
+  .v54-navbar,
+  .v54-nav-inner,
+  .v54-sidebar,
+  .v54-spotlight,
+  .v54-modal-backdrop,
+  .v54-modal-sheet,
+  .v54-carousel-arrow,
+  .v54-card-glass,
+  .v54-btn-glass,
+  .v54-mobile-nav,
+  .v54-mobile-drawer {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+}
+
+/* Reduced Motion Fallback */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .v54-card-interactive:hover,
+  .v54-btn:hover,
+  .v54-carousel-arrow:hover {
+    transform: none !important;
+  }
+}
+
+/* ----------------------------------------------------------------------------
+ * 4. Floating Liquid Glass Top Navbar & Apple Segmented Controls
+ * ---------------------------------------------------------------------------- */
+.v54-navbar {
+  position: sticky;
+  top: 0;
+  z-index: 80;
+  padding: var(--v54-space-3) clamp(12px, 2.5vw, 24px);
+  pointer-events: none;
+}
+
+.v54-nav-inner {
+  pointer-events: auto;
+  max-width: var(--v54-container-max);
+  min-height: var(--v54-navbar-height);
+  margin-inline: auto;
+  padding: var(--v54-space-2) var(--v54-space-4);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--v54-space-4);
+  border-radius: var(--v54-radius-pill);
+  background: var(--v54-glass);
+  backdrop-filter: var(--v54-glass-blur);
+  -webkit-backdrop-filter: var(--v54-glass-blur);
+  border: 1px solid var(--v54-glass-border);
+  box-shadow: var(--v54-shadow-glass), var(--v54-specular-top);
+}
+
+/* Full-bleed variant for workbench headers */
+.v54-navbar--flush {
+  padding: 0;
+}
+
+.v54-navbar--flush .v54-nav-inner {
+  max-width: 100%;
+  border-radius: 0;
+  border-top: none;
+  border-inline: none;
+  padding-inline: clamp(16px, 3vw, 28px);
+}
+
+.v54-nav-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--v54-space-2);
+  flex-shrink: 0;
+  text-decoration: none;
+  color: var(--v54-text);
+  white-space: nowrap;
+}
+
+.v54-nav-brand img,
+.v54-nav-brand svg {
+  height: var(--v54-navbar-brand-height);
+  width: auto;
+  display: block;
+  object-fit: contain;
+}
+
+.v54-nav-links {
+  display: flex;
+  align-items: center;
+  gap: var(--v54-space-1);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.v54-nav-links::-webkit-scrollbar {
+  display: none;
+}
+
+.v54-nav-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: var(--v54-radius-pill);
+  font-size: var(--v54-text-sm);
+  font-weight: 500;
+  color: var(--v54-text-secondary);
+  text-decoration: none;
+  white-space: nowrap;
+  border: 1px solid transparent;
+  background: transparent;
+  cursor: pointer;
+  transition: background-color var(--v54-dur-fast) var(--v54-ease-apple),
+              color var(--v54-dur-fast) var(--v54-ease-apple),
+              border-color var(--v54-dur-fast) var(--v54-ease-apple);
+}
+
+.v54-nav-pill:hover {
+  background: var(--v54-subtle-alpha);
+  color: var(--v54-text);
+}
+
+.v54-nav-pill.is-active,
+.v54-nav-pill[aria-current="page"] {
+  background: var(--v54-pill-ink);
+  color: var(--v54-pill-ink-text);
+  font-weight: 600;
+}
+
+.v54-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--v54-space-2);
+  flex-shrink: 0;
+}
+
+/* Apple Segmented Control (ZH/EN & Light/Dark) */
+.v54-seg {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  gap: 2px;
+  border-radius: var(--v54-radius-pill);
+  background: var(--v54-seg-bg);
+  border: 1px solid var(--v54-border);
+}
+
+.v54-seg-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 28px;
+  padding: 4px 11px;
+  border: 0;
+  border-radius: var(--v54-radius-pill);
+  background: transparent;
+  color: var(--v54-text-secondary);
+  font-family: inherit;
+  font-size: var(--v54-text-xs);
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color var(--v54-dur-fast) var(--v54-ease-apple),
+              color var(--v54-dur-fast) var(--v54-ease-apple),
+              box-shadow var(--v54-dur-fast) var(--v54-ease-apple);
+}
+
+.v54-seg-btn:hover {
+  color: var(--v54-text);
+}
+
+.v54-seg-btn.is-active,
+.v54-seg-btn[aria-pressed="true"],
+.v54-seg-btn[aria-selected="true"] {
+  background: var(--v54-seg-thumb);
+  color: var(--v54-text);
+  box-shadow: var(--v54-seg-shadow);
+}
+
+/* Mobile Nav Toggle, Drawer & Bottom Tab Bar */
+.v54-nav-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--v54-touch-min);
+  height: var(--v54-touch-min);
+  border-radius: var(--v54-radius-pill);
+  border: 1px solid var(--v54-border);
+  background: var(--v54-subtle);
+  color: var(--v54-text);
+  cursor: pointer;
+}
+
+.v54-mobile-drawer {
+  display: none;
+  position: fixed;
+  inset: calc(var(--v54-navbar-height) + 20px) 16px auto 16px;
+  z-index: 85;
+  padding: var(--v54-space-4);
+  border-radius: var(--v54-radius-shell);
+  background: var(--v54-glass-elevated);
+  backdrop-filter: var(--v54-glass-blur);
+  -webkit-backdrop-filter: var(--v54-glass-blur);
+  border: 1px solid var(--v54-glass-border);
+  box-shadow: var(--v54-shadow-lg), var(--v54-specular-top);
+  flex-direction: column;
+  gap: var(--v54-space-2);
+}
+
+.v54-mobile-drawer.is-open {
+  display: flex;
+}
+
+.v54-mobile-drawer .v54-nav-pill {
+  min-height: var(--v54-touch-min);
+  justify-content: flex-start;
+  padding-inline: var(--v54-space-4);
+  border-radius: var(--v54-radius-control);
+}
+
+.v54-mobile-nav {
+  display: none;
+  position: fixed;
+  inset: auto 12px calc(12px + env(safe-area-inset-bottom, 0px)) 12px;
+  z-index: 80;
+  padding: 6px;
+  border-radius: var(--v54-radius-shell);
+  background: var(--v54-glass-elevated);
+  backdrop-filter: var(--v54-glass-blur);
+  -webkit-backdrop-filter: var(--v54-glass-blur);
+  border: 1px solid var(--v54-glass-border);
+  box-shadow: var(--v54-shadow-lg), var(--v54-specular-top);
+  justify-content: space-around;
+  align-items: center;
+  gap: 4px;
+}
+
+.v54-mobile-nav-item {
+  flex: 1 1 0;
+  min-width: var(--v54-touch-min);
+  min-height: var(--v54-touch-min);
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 6px 8px;
+  border-radius: 18px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--v54-text-secondary);
+  text-decoration: none;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.v54-mobile-nav-item.is-active {
+  background: var(--v54-accent-soft);
+  color: var(--v54-accent);
+}
+
+@media (max-width: 860px) {
+  .v54-nav-links {
+    display: none;
+  }
+
+  .v54-nav-toggle {
+    display: inline-flex;
+  }
+
+  .v54-mobile-nav {
+    display: flex;
+  }
+}
+
+/* ----------------------------------------------------------------------------
+ * 5. Marvis 3-Column / 2-Column Workbench Shell
+ * ---------------------------------------------------------------------------- */
+.v54-app-shell {
+  display: grid;
+  grid-template-columns: var(--v54-sidebar-width) minmax(0, 1fr) var(--v54-inspector-width);
+  gap: var(--v54-space-4);
+  min-height: calc(100dvh - var(--v54-navbar-height) - 24px);
+  padding: var(--v54-space-4);
+  max-width: 1600px;
+  margin-inline: auto;
+}
+
+.v54-app-shell--2col {
+  grid-template-columns: var(--v54-sidebar-width) minmax(0, 1fr);
+}
+
+.v54-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--v54-space-4);
+  padding: var(--v54-space-4);
+  border-radius: var(--v54-radius-shell);
+  background: var(--v54-card-translucent);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid var(--v54-border);
+  box-shadow: var(--v54-shadow-sm), var(--v54-specular-top);
+  align-self: start;
+  position: sticky;
+  top: calc(var(--v54-navbar-height) + var(--v54-space-6));
+  max-height: calc(100dvh - var(--v54-navbar-height) - 48px);
+  overflow-y: auto;
+}
+
+.v54-sidebar-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--v54-space-1);
+}
+
+.v54-sidebar-label {
+  padding: var(--v54-space-1) var(--v54-space-3);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--v54-text-muted);
+}
+
+.v54-sidebar-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--v54-space-2);
+  padding: 9px var(--v54-space-3);
+  border-radius: var(--v54-radius-control);
+  font-size: var(--v54-text-sm);
+  font-weight: 500;
+  color: var(--v54-text-secondary);
+  text-decoration: none;
+  border: 1px solid transparent;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+  width: 100%;
+  transition: background-color var(--v54-dur-fast) var(--v54-ease-apple),
+              color var(--v54-dur-fast) var(--v54-ease-apple);
+}
+
+.v54-sidebar-item:hover {
+  background: var(--v54-subtle-alpha);
+  color: var(--v54-text);
+}
+
+.v54-sidebar-item.is-active {
+  background: var(--v54-subtle);
+  color: var(--v54-text);
+  font-weight: 600;
+  border-color: var(--v54-border);
+  box-shadow: var(--v54-shadow-xs);
+}
+
+.v54-workspace {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--v54-space-4);
+  padding: var(--v54-space-5);
+  border-radius: var(--v54-radius-shell);
+  background: var(--v54-card);
+  border: 1px solid var(--v54-border);
+  box-shadow: var(--v54-shadow-sm);
+}
+
+.v54-workspace-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--v54-space-3);
+  padding-bottom: var(--v54-space-4);
+  border-bottom: 1px solid var(--v54-border);
+}
+
+.v54-inspector {
+  display: flex;
+  flex-direction: column;
+  gap: var(--v54-space-4);
+  padding: var(--v54-space-4);
+  border-radius: var(--v54-radius-shell);
+  background: var(--v54-subtle);
+  border: 1px solid var(--v54-border);
+  align-self: start;
+  position: sticky;
+  top: calc(var(--v54-navbar-height) + var(--v54-space-6));
+}
+
+@media (max-width: 1180px) {
+  .v54-app-shell {
+    grid-template-columns: 228px minmax(0, 1fr);
+  }
+
+  .v54-inspector {
+    grid-column: 1 / -1;
+    position: static;
+  }
+}
+
+@media (max-width: 860px) {
+  .v54-app-shell,
+  .v54-app-shell--2col {
+    grid-template-columns: minmax(0, 1fr);
+    padding: var(--v54-space-3);
+    padding-bottom: 84px;
+  }
+
+  .v54-sidebar {
+    position: static;
+    max-height: none;
+  }
+
+  .v54-sidebar-item {
+    min-height: var(--v54-touch-min);
+  }
+}
+
+/* ----------------------------------------------------------------------------
+ * 6. Elevated Marvis Cards, Buttons, Pills & KPI Telemetry
+ * ---------------------------------------------------------------------------- */
+.v54-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--v54-space-3);
+  padding: var(--v54-space-5);
+  border-radius: var(--v54-radius-card);
+  background: var(--v54-card);
+  border: 1px solid var(--v54-border);
+  box-shadow: var(--v54-shadow-sm);
+}
+
+.v54-card-lg {
+  padding: var(--v54-space-6);
+  border-radius: var(--v54-radius-card-lg);
+}
+
+.v54-card-glass {
+  background: var(--v54-card-translucent);
+  backdrop-filter: blur(20px) saturate(170%);
+  -webkit-backdrop-filter: blur(20px) saturate(170%);
+  box-shadow: var(--v54-shadow-md), var(--v54-specular-top);
+}
+
+.v54-card-interactive {
+  cursor: pointer;
+  text-decoration: none;
+  color: inherit;
+  transition: transform var(--v54-dur-std) var(--v54-ease-spring),
+              box-shadow var(--v54-dur-std) var(--v54-ease-apple),
+              border-color var(--v54-dur-fast) var(--v54-ease-apple);
+}
+
+.v54-card-interactive:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--v54-shadow-md);
+  border-color: var(--v54-border-strong);
+}
+
+.v54-card-interactive:active {
+  transform: translateY(-1px) scale(0.992);
+}
+
+.v54-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--v54-space-3);
+}
+
+.v54-card-title {
+  margin: 0;
+  font-size: var(--v54-text-md);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--v54-text);
+}
+
+.v54-card-desc {
+  margin: 0;
+  font-size: var(--v54-text-sm);
+  color: var(--v54-text-secondary);
+}
+
+.v54-card-footer {
+  margin-top: auto;
+  padding-top: var(--v54-space-3);
+  border-top: 1px solid var(--v54-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--v54-space-2);
+}
+
+/* Apple HIG Buttons */
+.v54-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--v54-space-2);
+  min-height: 38px;
+  padding: 8px 16px;
+  border-radius: var(--v54-radius-control);
+  border: 1px solid var(--v54-border);
+  background: var(--v54-card);
+  color: var(--v54-text);
+  font-family: inherit;
+  font-size: var(--v54-text-sm);
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform var(--v54-dur-fast) var(--v54-ease-spring),
+              background-color var(--v54-dur-fast) var(--v54-ease-apple),
+              border-color var(--v54-dur-fast) var(--v54-ease-apple),
+              box-shadow var(--v54-dur-fast) var(--v54-ease-apple);
+}
+
+.v54-btn:hover {
+  background: var(--v54-subtle);
+  border-color: var(--v54-border-strong);
+  transform: translateY(-1px);
+}
+
+.v54-btn:active {
+  transform: scale(0.98);
+}
+
+.v54-btn-pill {
+  border-radius: var(--v54-radius-pill);
+}
+
+.v54-btn-primary {
+  background: var(--v54-accent);
+  border-color: transparent;
+  color: #FFFFFF;
+  box-shadow: 0 4px 12px rgba(8, 102, 255, 0.22);
+}
+
+.v54-btn-primary:hover {
+  background: var(--v54-accent-hover);
+  border-color: transparent;
+  color: #FFFFFF;
+}
+
+.v54-btn-ink {
+  background: var(--v54-pill-ink);
+  border-color: transparent;
+  color: var(--v54-pill-ink-text);
+  border-radius: var(--v54-radius-pill);
+}
+
+.v54-btn-ink:hover {
+  background: var(--v54-pill-ink-hover);
+  border-color: transparent;
+  color: var(--v54-pill-ink-text);
+}
+
+.v54-btn-ghost {
+  background: transparent;
+  border-color: transparent;
+  color: var(--v54-text-secondary);
+}
+
+.v54-btn-ghost:hover {
+  background: var(--v54-subtle-alpha);
+  border-color: transparent;
+  color: var(--v54-text);
+}
+
+.v54-btn-glass {
+  background: var(--v54-glass);
+  backdrop-filter: var(--v54-glass-blur);
+  -webkit-backdrop-filter: var(--v54-glass-blur);
+  border-color: var(--v54-glass-border);
+  box-shadow: var(--v54-shadow-xs), var(--v54-specular-top);
+}
+
+/* Apple Pills & Status Chips */
+.v54-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: var(--v54-radius-pill);
+  font-size: var(--v54-text-xs);
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+  background: var(--v54-subtle);
+  color: var(--v54-text-secondary);
+  border: 1px solid var(--v54-border);
+}
+
+.v54-pill-ink {
+  background: var(--v54-pill-ink);
+  color: var(--v54-pill-ink-text);
+  border-color: transparent;
+}
+
+.v54-pill-accent {
+  background: var(--v54-accent-soft);
+  color: var(--v54-accent);
+  border-color: var(--v54-accent-border);
+}
+
+.v54-pill-green {
+  background: var(--v54-green-soft);
+  color: var(--v54-green-ink);
+  border-color: transparent;
+}
+
+.v54-pill-amber {
+  background: var(--v54-amber-soft);
+  color: var(--v54-amber-ink);
+  border-color: transparent;
+}
+
+.v54-pill-red {
+  background: var(--v54-red-soft);
+  color: var(--v54-red-ink);
+  border-color: transparent;
+}
+
+.v54-pill-purple {
+  background: var(--v54-purple-soft);
+  color: var(--v54-purple-ink);
+  border-color: transparent;
+}
+
+/* KPI Cells with Tabular Telemetry */
+.v54-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: var(--v54-space-3);
+}
+
+.v54-kpi-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: var(--v54-space-4);
+  border-radius: var(--v54-radius-card);
+  background: var(--v54-subtle);
+  border: 1px solid var(--v54-border);
+}
+
+.v54-kpi-label {
+  font-size: var(--v54-text-xs);
+  font-weight: 600;
+  color: var(--v54-text-muted);
+}
+
+.v54-kpi-value {
+  font-size: var(--v54-text-xl);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  color: var(--v54-text);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+.v54-kpi-delta {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--v54-text-xs);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--v54-text-secondary);
+}
+
+.v54-kpi-delta.is-up { color: var(--v54-green-ink); }
+.v54-kpi-delta.is-down { color: var(--v54-red-ink); }
+
+/* ----------------------------------------------------------------------------
+ * 7. macOS Spotlight Search Bar
+ * ---------------------------------------------------------------------------- */
+.v54-spotlight {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--v54-space-3);
+  width: 100%;
+  max-width: 640px;
+  min-height: 46px;
+  padding: 6px var(--v54-space-4);
+  border-radius: var(--v54-radius-card);
+  background: var(--v54-glass);
+  backdrop-filter: var(--v54-glass-blur);
+  -webkit-backdrop-filter: var(--v54-glass-blur);
+  border: 1px solid var(--v54-border-strong);
+  box-shadow: var(--v54-shadow-md), var(--v54-specular-top);
+  transition: border-color var(--v54-dur-fast) var(--v54-ease-apple),
+              box-shadow var(--v54-dur-fast) var(--v54-ease-apple);
+}
+
+.v54-spotlight:focus-within {
+  border-color: var(--v54-accent);
+  box-shadow: var(--v54-focus-ring), var(--v54-shadow-md);
+}
+
+.v54-spotlight-icon {
+  flex-shrink: 0;
+  color: var(--v54-text-muted);
+  display: inline-flex;
+}
+
+.v54-spotlight-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: var(--v54-text);
+  font-family: inherit;
+  font-size: var(--v54-text-base);
+  line-height: 1.4;
+}
+
+.v54-spotlight-input:focus-visible {
+  box-shadow: none;
+}
+
+.v54-spotlight-input::placeholder {
+  color: var(--v54-text-muted);
+}
+
+.v54-spotlight-kbd {
+  flex-shrink: 0;
+  padding: 3px 8px;
+  border-radius: 7px;
+  background: var(--v54-subtle);
+  border: 1px solid var(--v54-border);
+  font-family: var(--v54-font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--v54-text-muted);
+}
+
+/* ----------------------------------------------------------------------------
+ * 8. macOS Traffic-Light Terminal Block
+ * ---------------------------------------------------------------------------- */
+.v54-terminal {
+  overflow: hidden;
+  border-radius: var(--v54-radius-card);
+  background: var(--v54-term-bg);
+  border: 1px solid var(--v54-term-border);
+  box-shadow: var(--v54-shadow-md);
+  color: var(--v54-term-text);
+}
+
+.v54-terminal-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--v54-space-3);
+  padding: 10px var(--v54-space-4);
+  background: var(--v54-term-bar);
+  border-bottom: 1px solid var(--v54-term-border);
+}
+
+.v54-traffic-lights {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.v54-traffic-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  display: inline-block;
+  box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.22);
+}
+
+.v54-traffic-dot--red { background: #FF5F56; }
+.v54-traffic-dot--amber { background: #FFBD2E; }
+.v54-traffic-dot--green { background: #27C93F; }
+
+.v54-terminal-title {
+  font-family: var(--v54-font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--v54-term-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.v54-terminal-body {
+  margin: 0;
+  padding: var(--v54-space-4);
+  font-family: var(--v54-font-mono);
+  font-size: var(--v54-text-sm);
+  line-height: 1.65;
+  overflow-x: auto;
+  color: var(--v54-term-text);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ----------------------------------------------------------------------------
+ * 9. Interactive Carousel System (Spotlight 1-up & Responsive 3/2/1 Cards)
+ * ---------------------------------------------------------------------------- */
+.v54-carousel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--v54-space-4);
+  --v54-carousel-gap: var(--v54-space-4);
+  --v54-slides-per-view: 1;
+}
+
+.v54-carousel--cards {
+  --v54-slides-per-view: 3;
+}
+
+@media (max-width: 1080px) {
+  .v54-carousel--cards {
+    --v54-slides-per-view: 2;
+  }
+}
+
+@media (max-width: 680px) {
+  .v54-carousel--cards {
+    --v54-slides-per-view: 1;
+  }
+}
+
+.v54-carousel--spotlight {
+  --v54-slides-per-view: 1;
+}
+
+.v54-carousel-viewport {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--v54-radius-card-lg);
+}
+
+.v54-carousel-track {
+  display: flex;
+  gap: var(--v54-carousel-gap);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  padding: 4px 2px 10px;
+}
+
+.v54-carousel-track::-webkit-scrollbar {
+  display: none;
+}
+
+.v54-carousel-slide {
+  flex: 0 0 calc((100% - (var(--v54-carousel-gap) * (var(--v54-slides-per-view) - 1))) / var(--v54-slides-per-view));
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  min-width: 0;
+}
+
+/* Circular Liquid Glass Prev/Next Arrows */
+.v54-carousel-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  width: var(--v54-touch-min);
+  height: var(--v54-touch-min);
+  border-radius: var(--v54-radius-pill);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--v54-glass-elevated);
+  backdrop-filter: var(--v54-glass-blur);
+  -webkit-backdrop-filter: var(--v54-glass-blur);
+  border: 1px solid var(--v54-glass-border);
+  box-shadow: var(--v54-shadow-md), var(--v54-specular-top);
+  color: var(--v54-text);
+  cursor: pointer;
+  transition: transform var(--v54-dur-fast) var(--v54-ease-spring),
+              background-color var(--v54-dur-fast) var(--v54-ease-apple),
+              opacity var(--v54-dur-fast) var(--v54-ease-apple);
+}
+
+.v54-carousel-arrow.is-prev { left: 12px; }
+.v54-carousel-arrow.is-next { right: 12px; }
+
+.v54-carousel-arrow:hover:not(:disabled) {
+  transform: translateY(-50%) scale(1.06);
+  background: var(--v54-card);
+}
+
+.v54-carousel-arrow:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* Carousel Bottom Controls & Dots */
+.v54-carousel-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--v54-space-3);
+}
+
+.v54-carousel-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: var(--v54-radius-pill);
+  background: var(--v54-subtle);
+  border: 1px solid var(--v54-border);
+}
+
+.v54-carousel-dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--v54-radius-pill);
+  background: var(--v54-text-muted);
+  opacity: 0.45;
+  cursor: pointer;
+  transition: width var(--v54-dur-std) var(--v54-ease-spring),
+              opacity var(--v54-dur-fast) var(--v54-ease-apple),
+              background-color var(--v54-dur-fast) var(--v54-ease-apple);
+}
+
+.v54-carousel-dot.is-active {
+  width: 24px;
+  opacity: 1;
+  background: var(--v54-accent);
+}
+
+/* ----------------------------------------------------------------------------
+ * 10. Frosted Liquid Glass Modal (Full-Width / Split View + Diagnosis + Pillars)
+ * ---------------------------------------------------------------------------- */
+.v54-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(12px, 3vw, 28px);
+  background: var(--v54-backdrop-scrim);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.v54-modal-backdrop.is-open {
+  display: flex;
+}
+
+.v54-modal-sheet {
+  width: min(100%, 960px);
+  max-height: min(90dvh, 880px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: var(--v54-radius-modal);
+  background: var(--v54-glass-elevated);
+  backdrop-filter: var(--v54-glass-blur);
+  -webkit-backdrop-filter: var(--v54-glass-blur);
+  border: 1px solid var(--v54-glass-border);
+  box-shadow: var(--v54-shadow-lg), var(--v54-specular-top);
+}
+
+.v54-modal-sheet.is-wide {
+  width: min(100%, 1180px);
+}
+
+.v54-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--v54-space-4);
+  padding: var(--v54-space-4) var(--v54-space-6);
+  border-bottom: 1px solid var(--v54-border);
+}
+
+.v54-modal-title-group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.v54-modal-title {
+  margin: 0;
+  font-size: var(--v54-text-lg);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--v54-text);
+}
+
+.v54-modal-subtitle {
+  margin: 0;
+  font-size: var(--v54-text-xs);
+  color: var(--v54-text-muted);
+}
+
+.v54-modal-toolbar {
+  display: flex;
+  align-items: center;
+  gap: var(--v54-space-2);
+  flex-shrink: 0;
+}
+
+.v54-modal-close {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--v54-radius-pill);
+  border: 1px solid var(--v54-border);
+  background: var(--v54-subtle);
+  color: var(--v54-text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.v54-modal-close:hover {
+  background: var(--v54-subtle-hover);
+}
+
+.v54-modal-body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: var(--v54-space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--v54-space-5);
+}
+
+/* Full-Width vs Split View Toggle */
+.v54-modal-sheet.is-split .v54-modal-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: var(--v54-space-5);
+  align-items: start;
+}
+
+.v54-modal-sheet:not(.is-split) .v54-modal-split {
+  display: flex;
+  flex-direction: column;
+  gap: var(--v54-space-5);
+}
+
+/* HD Diagram Preview Surface */
+.v54-modal-preview {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--v54-radius-card);
+  background: var(--v54-card);
+  border: 1px solid var(--v54-border);
+  box-shadow: var(--v54-shadow-sm);
+}
+
+.v54-modal-preview img,
+.v54-modal-preview svg,
+.v54-modal-preview canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+/* 3-Pillar Cards */
+.v54-pillar-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--v54-space-3);
+}
+
+.v54-pillar-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--v54-space-2);
+  padding: var(--v54-space-4);
+  border-radius: var(--v54-radius-card);
+  background: var(--v54-card);
+  border: 1px solid var(--v54-border);
+  box-shadow: var(--v54-shadow-xs);
+}
+
+/* Diagnosis Cards */
+.v54-diagnosis-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--v54-space-3);
+}
+
+.v54-diagnosis-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--v54-space-2);
+  padding: var(--v54-space-4);
+  border-radius: var(--v54-radius-card);
+  background: var(--v54-subtle);
+  border: 1px solid var(--v54-border);
+}
+
+.v54-diagnosis-card.is-ok { border-left: 3px solid var(--v54-green); }
+.v54-diagnosis-card.is-warn { border-left: 3px solid var(--v54-amber); }
+.v54-diagnosis-card.is-crit { border-left: 3px solid var(--v54-red); }
+
+/* Verification / Action Checklist */
+.v54-checklist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--v54-space-2);
+}
+
+.v54-checklist-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--v54-space-3);
+  padding: var(--v54-space-3) var(--v54-space-4);
+  border-radius: var(--v54-radius-control);
+  background: var(--v54-card);
+  border: 1px solid var(--v54-border);
+  font-size: var(--v54-text-sm);
+}
+
+.v54-checklist-badge {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+  border-radius: var(--v54-radius-pill);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  background: var(--v54-green-soft);
+  color: var(--v54-green-ink);
+}
+
+.v54-checklist-item.is-pending .v54-checklist-badge {
+  background: var(--v54-amber-soft);
+  color: var(--v54-amber-ink);
+}
+
+.v54-modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: var(--v54-space-2);
+  padding: var(--v54-space-4) var(--v54-space-6);
+  border-top: 1px solid var(--v54-border);
+  background: var(--v54-subtle-alpha);
+}
+
+@media (max-width: 860px) {
+  .v54-modal-sheet.is-split .v54-modal-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .v54-pillar-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ----------------------------------------------------------------------------
+ * 11. Mobile 44x44px Touch Target Enforcement
+ * ---------------------------------------------------------------------------- */
+@media (max-width: 768px), (pointer: coarse) {
+  .v54-btn,
+  .v54-nav-pill,
+  .v54-seg-btn,
+  .v54-modal-close,
+  .v54-carousel-arrow,
+  .v54-sidebar-item {
+    min-height: var(--v54-touch-min);
+  }
+
+  .v54-modal-close,
+  .v54-carousel-arrow {
+    min-width: var(--v54-touch-min);
+  }
+
+  .v54-carousel-dot {
+    position: relative;
+  }
+
+  .v54-carousel-dot::after {
+    content: "";
+    position: absolute;
+    inset: -18px -10px;
+  }
+}

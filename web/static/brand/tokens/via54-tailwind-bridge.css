@@ -1,0 +1,119 @@
+/*!
+ * via54Lab UI v6.1 · Tailwind v4 Theme Bridge (for React 19 / Vite apps like via54Nexus)
+ * Maps semantic --v54-* tokens onto light & dark surfaces with automatic switching.
+ */
+
+:root,
+[data-theme="light"] {
+  --nx-bg: var(--v54-bg, #F5F6F8);
+  --nx-sidebar: rgba(255, 255, 255, 0.88);
+  --nx-card: var(--v54-card, #FFFFFF);
+  --nx-subtle: var(--v54-subtle, #EEF0F4);
+  --nx-border: var(--v54-border, rgba(0, 0, 0, 0.08));
+  --nx-border-strong: var(--v54-border-strong, rgba(0, 0, 0, 0.14));
+  --nx-text: var(--v54-text, #111318);
+  --nx-text-secondary: var(--v54-text-secondary, #4B5565);
+  --nx-text-muted: var(--v54-text-muted, #7A8496);
+  --nx-accent: var(--v54-accent, #0866FF);
+  --nx-accent-soft: var(--v54-accent-soft, rgba(8, 102, 255, 0.10));
+}
+
+[data-theme="dark"],
+.dark {
+  --nx-bg: var(--v54-bg, #111215);
+  --nx-sidebar: rgba(22, 24, 29, 0.90);
+  --nx-card: var(--v54-card, #1D1E22);
+  --nx-subtle: var(--v54-subtle, #25272D);
+  --nx-border: var(--v54-border, rgba(255, 255, 255, 0.09));
+  --nx-border-strong: var(--v54-border-strong, rgba(255, 255, 255, 0.16));
+  --nx-text: var(--v54-text, #F5F7FA);
+  --nx-text-secondary: var(--v54-text-secondary, #A8B0BE);
+  --nx-text-muted: var(--v54-text-muted, #768092);
+  --nx-accent: var(--v54-accent, #0A84FF);
+  --nx-accent-soft: var(--v54-accent-soft, rgba(10, 132, 255, 0.18));
+}
+
+html[data-theme="light"] body {
+  background-color: var(--nx-bg) !important;
+  color: var(--nx-text) !important;
+}
+
+/* Clean semantic surface overrides when user switches via54Nexus to Light mode */
+html[data-theme="light"] .bg-slate-950,
+html[data-theme="light"] .bg-slate-950\/80,
+html[data-theme="light"] .bg-slate-950\/90,
+html[data-theme="light"] .bg-\[\#070b14\] {
+  background-color: var(--nx-bg) !important;
+}
+
+html[data-theme="light"] .bg-slate-900,
+html[data-theme="light"] .bg-slate-900\/80,
+html[data-theme="light"] .bg-slate-900\/60,
+html[data-theme="light"] .bg-slate-900\/50,
+html[data-theme="light"] .bg-slate-900\/40,
+html[data-theme="light"] .bg-slate-900\/70,
+html[data-theme="light"] .bg-slate-900\/90 {
+  background-color: var(--nx-card) !important;
+}
+
+html[data-theme="light"] .bg-slate-800,
+html[data-theme="light"] .bg-slate-800\/60,
+html[data-theme="light"] .bg-slate-800\/70,
+html[data-theme="light"] .bg-slate-800\/80,
+html[data-theme="light"] .bg-slate-800\/50,
+html[data-theme="light"] .bg-slate-800\/40 {
+  background-color: var(--nx-subtle) !important;
+}
+
+html[data-theme="light"] .border-slate-800,
+html[data-theme="light"] .border-slate-800\/80,
+html[data-theme="light"] .border-slate-800\/60,
+html[data-theme="light"] .border-slate-700,
+html[data-theme="light"] .border-slate-700\/80,
+html[data-theme="light"] .border-slate-700\/60 {
+  border-color: var(--nx-border) !important;
+}
+
+html[data-theme="light"] .text-white,
+html[data-theme="light"] .text-slate-100,
+html[data-theme="light"] .text-slate-200 {
+  color: var(--nx-text) !important;
+}
+
+html[data-theme="light"] .text-slate-300 {
+  color: var(--nx-text-secondary) !important;
+}
+
+html[data-theme="light"] .text-slate-400,
+html[data-theme="light"] .text-slate-500 {
+  color: var(--nx-text-muted) !important;
+}
+
+html[data-theme="light"] .hover\:bg-slate-800:hover,
+html[data-theme="light"] .hover\:bg-slate-800\/70:hover,
+html[data-theme="light"] .hover\:bg-slate-800\/60:hover,
+html[data-theme="light"] .hover\:bg-slate-700:hover {
+  background-color: rgba(15, 15, 15, 0.06) !important;
+}
+
+/* Preserve white text on saturated primary buttons */
+html[data-theme="light"] button.bg-cyan-500,
+html[data-theme="light"] button.bg-cyan-600,
+html[data-theme="light"] button.bg-blue-600,
+html[data-theme="light"] button.bg-emerald-600,
+html[data-theme="light"] button.bg-red-600,
+html[data-theme="light"] .bg-gradient-to-br.text-white {
+  color: #FFFFFF !important;
+}
+
+html[data-theme="light"] input,
+html[data-theme="light"] select,
+html[data-theme="light"] textarea {
+  color: var(--nx-text);
+  background-color: var(--nx-card);
+  border-color: var(--nx-border-strong);
+}
+
+html[data-theme="light"] ::-webkit-scrollbar-thumb {
+  background: rgba(15, 23, 42, 0.22);
+}
