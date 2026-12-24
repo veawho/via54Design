@@ -1,0 +1,43 @@
+{
+  "schema": "via54lab.desktop-palette/v6.1",
+  "fontFamily": "Microsoft YaHei UI",
+  "monoFamily": "Cascadia Code",
+  "light": {
+    "bg": "#F5F6F8",
+    "card": "#FFFFFF",
+    "subtle": "#EEF0F4",
+    "border": "#E2E5EB",
+    "text": "#111318",
+    "text_secondary": "#4B5565",
+    "text_muted": "#7A8496",
+    "accent": "#0866FF",
+    "accent_hover": "#0052D9",
+    "accent_soft": "#E6F0FF",
+    "success": "#167934",
+    "success_bg": "#E6F8EC",
+    "warning": "#9A5500",
+    "warning_bg": "#FFF3DE",
+    "danger": "#B42318",
+    "danger_bg": "#FEECEB",
+    "button_fg": "#FFFFFF"
+  },
+  "dark": {
+    "bg": "#111215",
+    "card": "#1D1E22",
+    "subtle": "#25272D",
+    "border": "#31343D",
+    "text": "#F5F7FA",
+    "text_secondary": "#A8B0BE",
+    "text_muted": "#768092",
+    "accent": "#0A84FF",
+    "accent_hover": "#409CFF",
+    "accent_soft": "#162A45",
+    "success": "#6CE48A",
+    "success_bg": "#143020",
+    "warning": "#FFC057",
+    "warning_bg": "#3A2B11",
+    "danger": "#FF827A",
+    "danger_bg": "#3B1B1B",
+    "button_fg": "#FFFFFF"
+  }
+}

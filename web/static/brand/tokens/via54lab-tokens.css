@@ -1,0 +1,146 @@
+/* via54Lab v5.0 Enterprise Design System Tokens
+ * Architecture: Google Material 3 Expressive x Tencent TDesign x Meta Blueprint x Apple Liquid Glass
+ * Locked Emblem: S1 Optical Ribbon (54 <-> SA) | Wordmark: L-a Calibrated Segoe Variable | Subtitle: Scalable Automation Lab
+ */
+:root,
+[data-theme="light"] {
+  /* === Core Brand Primitives & 10-Step Tonal Ramp (50 - 950) === */
+  --v54-blue-50:  #eef5ff;
+  --v54-blue-100: #d9e8ff;
+  --v54-blue-200: #b8d4ff;
+  --v54-blue-300: #85b8ff;
+  --v54-blue-400: #4d97ff;
+  --v54-blue-500: #1e88ff;
+  --v54-blue-600: #0866ff; /* Signal Blue Primary */
+  --v54-blue-700: #0047d6;
+  --v54-blue-800: #003ec4;
+  --v54-blue-900: #071842; /* Midnight Navy Ink */
+  --v54-blue-950: #040d24; /* Cosmic Dark Anchor */
+
+  --v54-cyan-50:  #ecfeff;
+  --v54-cyan-200: #a5f3fc;
+  --v54-cyan-400: #38bdf8; /* Electric Cyan Fold */
+  --v54-cyan-500: #0ea5e9;
+  --v54-cyan-600: #0284c7;
+
+  --v54-navy-950: #040d24;
+  --v54-navy-900: #071842;
+  --v54-white: #ffffff;
+
+  /* === Neutral Gray Tonal Scale === */
+  --v54-slate-50:  #f8fafc;
+  --v54-slate-100: #f2f6fd;
+  --v54-slate-200: #e2e8f5;
+  --v54-slate-300: #cbd5e1;
+  --v54-slate-400: #94a3b8;
+  --v54-slate-500: #64748b;
+  --v54-slate-600: #475569;
+  --v54-slate-700: #334155;
+  --v54-slate-800: #1e293b;
+  --v54-slate-900: #0f172a;
+
+  /* === Surface 0..3 Hierarchy (Light Mode) === */
+  --v54-surface-0: #f2f6fd;
+  --v54-surface-1: #ffffff;
+  --v54-surface-2: #f8fafd;
+  --v54-surface-3: #e8f0fc;
+  --v54-bg-canvas: var(--v54-surface-0);
+  --v54-bg-surface: var(--v54-surface-1);
+  --v54-bg-subtle: var(--v54-surface-2);
+
+  /* === Text & Border Semantics (WCAG AA/AAA >= 4.5:1) === */
+  --v54-text-primary: #071842;
+  --v54-text-secondary: #334873;
+  --v54-text-muted: #5b6e91;
+  --v54-border: rgba(7, 24, 66, 0.10);
+  --v54-border-strong: rgba(8, 102, 255, 0.28);
+
+  /* === Semantic Status === */
+  --v54-success: #059669;
+  --v54-success-soft: rgba(16, 185, 129, 0.12);
+  --v54-warning: #d97706;
+  --v54-warning-soft: rgba(245, 158, 11, 0.14);
+  --v54-danger: #dc2626;
+  --v54-danger-soft: rgba(239, 68, 68, 0.12);
+  --v54-info: #0866ff;
+  --v54-info-soft: rgba(8, 102, 255, 0.10);
+
+  /* === Liquid Glass Materials === */
+  --v54-glass-bg: rgba(255, 255, 255, 0.78);
+  --v54-glass-border: rgba(255, 255, 255, 0.72);
+  --v54-glass-shadow: 0 12px 32px rgba(8, 102, 255, 0.08), 0 2px 6px rgba(7, 24, 66, 0.05);
+  --v54-shadow-sm: 0 2px 8px rgba(7, 24, 66, 0.05);
+  --v54-shadow-md: 0 8px 24px rgba(8, 102, 255, 0.09), 0 2px 6px rgba(7, 24, 66, 0.04);
+  --v54-shadow-lg: 0 20px 48px rgba(7, 24, 66, 0.12), 0 4px 12px rgba(8, 102, 255, 0.08);
+
+  /* === Product Suite Family Accents === */
+  --v54-fam-core: #38bdf8;
+  --v54-fam-science: #14b8a6;
+  --v54-fam-creative: #8b5cf6;
+  --v54-fam-agent: #06b6d4;
+  --v54-fam-ops: #f59e0b;
+  --v54-fam-notes: #3b82f6;
+
+  /* === Typography System === */
+  --v54-font-display: "Segoe UI Variable Display", "Inter", "Microsoft YaHei UI", "PingFang SC", sans-serif;
+  --v54-font-sans: "Inter", "Segoe UI", "Microsoft YaHei UI", "PingFang SC", -apple-system, sans-serif;
+  --v54-font-mono: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+
+  --v54-text-display-lg: clamp(2.25rem, 4vw, 3.25rem);
+  --v54-text-headline-lg: 1.75rem;
+  --v54-text-title-md: 1.125rem;
+  --v54-text-body-md: 0.9375rem;
+  --v54-text-label-sm: 0.75rem;
+
+  /* === 8pt Spatial Scale & Shape Radius === */
+  --v54-space-1: 4px;
+  --v54-space-2: 8px;
+  --v54-space-3: 12px;
+  --v54-space-4: 16px;
+  --v54-space-5: 24px;
+  --v54-space-6: 32px;
+  --v54-space-8: 48px;
+  --v54-space-10: 64px;
+
+  --v54-radius-sm: 8px;
+  --v54-radius-md: 14px;
+  --v54-radius-lg: 20px;
+  --v54-radius-xl: 28px;
+  --v54-radius-pill: 9999px;
+
+  /* === Navbar Contract (Fixes Squeeze Bug) === */
+  --v54-navbar-height: 60px;
+  --v54-navbar-brand-height: 30px;
+
+  /* === Expressive Spring Motion === */
+  --v54-ease-spring: cubic-bezier(0.22, 1.24, 0.36, 1);
+  --v54-ease-effect: cubic-bezier(0.2, 0.9, 0.3, 1);
+  --v54-dur-fast: 160ms;
+  --v54-dur-std: 260ms;
+  --v54-dur-slow: 420ms;
+}
+
+[data-theme="dark"] {
+  --v54-surface-0: #040d24;
+  --v54-surface-1: #091536;
+  --v54-surface-2: #0f204b;
+  --v54-surface-3: #162b61;
+  --v54-bg-canvas: var(--v54-surface-0);
+  --v54-bg-surface: var(--v54-surface-1);
+  --v54-bg-subtle: var(--v54-surface-2);
+
+  --v54-text-primary: #f4f8ff;
+  --v54-text-secondary: #cbd9f2;
+  --v54-text-muted: #8ea6d0;
+  --v54-border: rgba(56, 189, 248, 0.16);
+  --v54-border-strong: rgba(56, 189, 248, 0.38);
+
+  --v54-success: #34d399;
+  --v54-warning: #fbbf24;
+  --v54-danger: #f87171;
+  --v54-info: #4da3ff;
+
+  --v54-glass-bg: rgba(9, 21, 54, 0.80);
+  --v54-glass-border: rgba(56, 189, 248, 0.24);
+  --v54-glass-shadow: 0 18px 44px rgba(0, 0, 0, 0.52), 0 0 0 1px rgba(8, 102, 255, 0.22);
+}

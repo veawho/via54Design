@@ -1,0 +1,72 @@
+{
+  "$schema": "https://design-tokens.github.io/community-group/format/",
+  "brand": {
+    "name": "via54Lab",
+    "subtitle": "Scalable Automation Lab",
+    "version": "5.0.0",
+    "coreNumber": "54",
+    "dualRead": "54 <-> SA",
+    "lockedEmblem": "S1 Optical Ribbon (54 <-> SA)",
+    "lockedWordmark": "Segoe UI Variable Display (Cleaned Circular i-Dot, Fixed L-a Spacing)",
+    "lockedMascot": "2D V1 Circle Oracle (C1/C2/C3) + 3D Porcelain Cosmic Oracle",
+    "tagline": "Scalable Automation Lab · Sovereign AI & Productivity Systems",
+    "taglineZh": "工具如水，知识永存；超越平台更迭的个人主权智能系统"
+  },
+  "responsiveLogo": {
+    "tier1Hero": { "asset": "via54lab-lockup-horizontal", "minHeightPx": 64, "hasSubtitle": true },
+    "tier2Navbar": { "asset": "via54lab-lockup-navbar", "heightRangePx": [24, 48], "hasSubtitle": false },
+    "tier3Vertical": { "asset": "via54lab-lockup-vertical", "minHeightPx": 160, "hasSubtitle": true },
+    "tier4Micro": { "asset": "via54lab-mark", "maxHeightPx": 28 }
+  },
+  "color": {
+    "rampBlue": {
+      "50": "#EEF5FF",
+      "100": "#D9E8FF",
+      "200": "#B8D4FF",
+      "300": "#85B8FF",
+      "400": "#4D97FF",
+      "500": "#1E88FF",
+      "600": "#0866FF",
+      "700": "#0047D6",
+      "800": "#003EC4",
+      "900": "#071842",
+      "950": "#040D24"
+    },
+    "surface": {
+      "light": { "0": "#F2F6FD", "1": "#FFFFFF", "2": "#F8FAFD", "3": "#E8F0FC" },
+      "dark": { "0": "#040D24", "1": "#091536", "2": "#0F204B", "3": "#162B61" }
+    },
+    "semantic": {
+      "success": { "$value": "#059669", "dark": "#34D399" },
+      "warning": { "$value": "#D97706", "dark": "#FBBF24" },
+      "danger": { "$value": "#DC2626", "dark": "#F87171" },
+      "info": { "$value": "#0866FF", "dark": "#4DA3FF" }
+    },
+    "family": {
+      "core": { "accent": "#38BDF8", "soft": "#E0F2FE" },
+      "science": { "accent": "#14B8A6", "soft": "#CCFBF1" },
+      "creative": { "accent": "#8B5CF6", "soft": "#EDE9FE" },
+      "agent": { "accent": "#06B6D4", "soft": "#CFFAFE" },
+      "ops": { "accent": "#F59E0B", "soft": "#FEF3C7" },
+      "notes": { "accent": "#3B82F6", "soft": "#EFF6FF" }
+    }
+  },
+  "spacingPt": [4, 8, 12, 16, 24, 32, 48, 64],
+  "shape": {
+    "squircleRatio": 0.223,
+    "safeMarginRatio": 0.0625,
+    "radiusSm": "8px",
+    "radiusMd": "14px",
+    "radiusLg": "20px",
+    "radiusXl": "28px",
+    "radiusPill": "9999px"
+  },
+  "motion": {
+    "spatial": "cubic-bezier(0.22, 1.24, 0.36, 1)",
+    "effects": "cubic-bezier(0.2, 0.9, 0.3, 1)",
+    "fastMs": 160,
+    "standardMs": 260,
+    "emphasizedMs": 420
+  },
+  "bisPillars": ["CIS_MI", "VI_VIS", "BI_BIS", "SI_SIS", "AI_AIS", "EI_EIS", "PI_PIS"]
+}

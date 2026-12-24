@@ -218,6 +218,7 @@
 </div>
 
 <script>
+  window.__v54T = window.__v54T || function(zh, en) { return window.__i18nLang === 'en' ? en : zh; };
 function switchDesignSubTab(tabName) {
   document.querySelectorAll('.lovart-tabs:first-child .lovart-tab').forEach(t => t.classList.remove('active'));
   const activeTab = document.getElementById('subtab-design-' + tabName);
@@ -310,9 +311,9 @@ function switchDesignInnerTab(innerName) {
         }
         [layoutSelect2, layoutSelect3].forEach(sel => {
           if (sel) {
-            sel.innerHTML = '<option value="">布局: 默认自适应</option>';
+            sel.innerHTML = '<option value="">' + __v54T('布局: 默认自适应', 'Layout: Auto') + '</option>';
             data.layouts.forEach(l => {
-              sel.add(new Option('布局: ' + getPresetName(l), l.ID || l.id));
+              sel.add(new Option(__v54T('布局: ', 'Layout: ') + getPresetName(l), l.ID || l.id));
             });
             if (data.active && data.active.layout) sel.value = data.active.layout;
           }
@@ -330,9 +331,9 @@ function switchDesignInnerTab(innerName) {
         }
         [colorSelect2, colorSelect3].forEach(sel => {
           if (sel) {
-            sel.innerHTML = '<option value="">配色: 默认自适应</option>';
+            sel.innerHTML = '<option value="">' + __v54T('配色: 默认自适应', 'Palette: Auto') + '</option>';
             data.color_schemes.forEach(c => {
-              sel.add(new Option('配色: ' + getPresetName(c), c.ID || c.id));
+              sel.add(new Option(__v54T('配色: ', 'Palette: ') + getPresetName(c), c.ID || c.id));
             });
             if (data.active && data.active.color) sel.value = data.active.color;
           }
@@ -349,9 +350,9 @@ function switchDesignInnerTab(innerName) {
         }
         [fontSelect2, fontSelect3].forEach(sel => {
           if (sel) {
-            sel.innerHTML = '<option value="">字体: 默认自适应</option>';
+            sel.innerHTML = '<option value="">' + __v54T('字体: 默认自适应', 'Font: Auto') + '</option>';
             data.typography.forEach(f => {
-              sel.add(new Option('字体: ' + getPresetName(f), f.ID || f.id));
+              sel.add(new Option(__v54T('字体: ', 'Font: ') + getPresetName(f), f.ID || f.id));
             });
             if (data.active && data.active.font) sel.value = data.active.font;
           }
@@ -377,11 +378,11 @@ function switchDesignInnerTab(innerName) {
           selects.forEach(select => {
             if (!select) return;
             const group = document.createElement('optgroup');
-            group.label = "本地系统字体";
+            group.label = __v54T("本地系统字体", "Local Fonts");
             fonts.forEach(f => {
               const opt = document.createElement('option');
               opt.value = f;
-              opt.textContent = select.name.includes('hint') || select.name.includes('doc') ? `字体: ${f}` : f;
+              opt.textContent = select.name.includes('hint') || select.name.includes('doc') ? (__v54T('字体: ', 'Font: ') + f) : f;
               group.appendChild(opt);
             });
             select.appendChild(group);
