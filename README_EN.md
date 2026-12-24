@@ -1,3 +1,15 @@
+<!-- via54Lab-brand-header:start -->
+<div align="center">
+  <img src="./assets/via54-icon-128.png?v=62" alt="via54Design" width="64" height="64" />
+  <br/>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/via54lab-mark-dark.svg?v=71" />
+    <img src="./assets/via54lab-mark.svg?v=71" alt="54" height="36" />
+  </picture>
+  <p><strong>via54Design</strong></p>
+</div>
+<!-- via54Lab-brand-header:end -->
+
 # via54Design
 
 > **🌐 Language**: [🇨🇳 中文](./README.md) | [🇺🇸 English](#) (current)
@@ -167,3 +179,15 @@ This single script verifies code compiler health, runs 20 integration test round
 ## License
 
 Licensed under the [AGPL-3.0 License](LICENSE).
+
+<!-- via54Lab-brand-footer:start -->
+<br/>
+---
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/via54lab-lockup-horizontal-dark.svg?v=71" />
+    <img src="./assets/via54lab-lockup-horizontal.svg?v=71" alt="via54Lab · Scalable Automation Lab" height="30" />
+  </picture>
+  <p><sub><a href="https://via54.net/index/">via54Lab · Scalable Automation Lab</a> · Brand Protocol v7.1 (D4)</sub></p>
+</div>
+<!-- via54Lab-brand-footer:end -->
