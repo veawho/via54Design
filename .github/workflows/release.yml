@@ -114,7 +114,7 @@ jobs:
           echo "=== Package done: $(ls -lh via54-${{ matrix.target }}.zip) ==="
 
       - name: Upload artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: via54-${{ matrix.target }}
           path: dist/via54-${{ matrix.target }}.zip
