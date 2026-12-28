@@ -66,13 +66,13 @@ jobs:
           echo "--- smoke prompt OK ---"
 
       - name: Upload CLI binary
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: via54-${{ runner.os }}
           path: via54-${{ runner.os }}*
 
       - name: Upload MCP binary
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: via54-mcp-${{ runner.os }}
           path: via54-mcp-${{ runner.os }}*
