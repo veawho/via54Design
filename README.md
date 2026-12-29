@@ -421,7 +421,10 @@ disabled_services:
 
 ## 📜 许可
 
-- Go 源码: `LicenseRef-via54Lab-SAL-Copyleft-NoClaudeCode-1.0`
+
+双授权（默认 MIT）：根 `LICENSE` 为 MIT 全文，`LICENSE-SAL` 为 via54Lab SAL 全文，选择规则见 `LICENSING.md`。
+
+- Go 源码: `MIT OR LicenseRef-via54Lab-SAL-Copyleft-NoClaudeCode-1.0`
 - 模板/脚本/文档: `MIT`
 
 ## 🚀 快速开始
@@ -707,9 +710,11 @@ via54Design/
 
 ## 📜 许可
 
-- Go 源码: `LicenseRef-via54Lab-SAL-Copyleft-NoClaudeCode-1.0`
+双授权（默认 MIT）：根 `LICENSE` 为 MIT 全文，`LICENSE-SAL` 为 via54Lab SAL 全文，选择规则见 `LICENSING.md`。
+
+- Go 源码: `MIT OR LicenseRef-via54Lab-SAL-Copyleft-NoClaudeCode-1.0`
 - 模板/脚本/文档: `MIT`
-- 参见: `LICENSE` 和 `ACKNOWLEDGMENTS`
+- 参见: `LICENSE`、`LICENSE-SAL` 和 `ACKNOWLEDGMENTS`
 
 ---
 
@@ -751,5 +756,9 @@ via54Design v0.8.0 跟踪 4 个高星视频生成项目, 计划 v0.9.0 集成 di
 <!-- via54-license-policy -->
 ## License / 许可协议
 
-- **License**: `LicenseRef-via54Lab-SAL-Copyleft-NoClaudeCode-1.0` — **via54Lab 源码可用传染协议 v1.0（禁止 Claude Code / Anthropic）**（详见 [LICENSE](./LICENSE) 与 [NOTICE](./NOTICE)）
-- **Explicit Exclusion**: 本仓库明文禁止 **Anthropic, PBC**、**Claude Code**（CLI / IDE / Cloud / SDK）及任何 Anthropic 爬虫/模型（`ClaudeBot` / `Claude-SearchBot` / `Claude-Web` / `Claude-User` / `anthropic-ai`）读取、索引、修改、提交或用于训练；违者授权立即自动终止。
+本项目采用 **双授权（dual licensing）**，可任选其一：
+
+- **MIT License（默认）**：OSI 认可许可证，全文见 [LICENSE](./LICENSE)。允许商业使用、修改、分发、再许可，仅需保留版权与许可声明；选择本协议不受下方排除条款约束。
+- **via54Lab Source-Available Copyleft License v1.0（Anti-Claude-Code Edition）**：`LicenseRef-via54Lab-SAL-Copyleft-NoClaudeCode-1.0`，全文见 [LICENSE-SAL](./LICENSE-SAL) 与 [NOTICE](./NOTICE)。明文禁止 **Anthropic, PBC**、**Claude Code**（CLI / IDE / Cloud / SDK）及任何 Anthropic 爬虫/模型（`ClaudeBot` / `Claude-SearchBot` / `Claude-Web` / `Claude-User` / `anthropic-ai`）读取、索引、修改、提交或用于训练；违者授权立即自动终止。
+
+除在分发或部署时明确声明采用 SAL 外，默认按 MIT 协议使用。详见 [LICENSING.md](./LICENSING.md)。

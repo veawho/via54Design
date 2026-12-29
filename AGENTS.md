@@ -227,7 +227,7 @@ via54 (Go CLI) ← 结构化执行: 模板组合/叙事/提示词/导出/质量�
 - Go: 标准库优先，少加第三方依赖
 - 错误处理: `fmt.Errorf("xxx: %w", err)` 带上下文
 - 所有 map 遍历必须用 `sortedKeys()` 泛型函数保证确定性
-- `internal/` + `cmd/` Go 源码：**LicenseRef-via54Lab-SAL-Copyleft-NoClaudeCode-1.0**
+- `internal/` + `cmd/` Go 源码：**MIT OR LicenseRef-via54Lab-SAL-Copyleft-NoClaudeCode-1.0**
 - 每个 .go 文件必须有 `SPDX-License-Identifier` 头部
 
 ### 测试要求
@@ -258,9 +258,9 @@ via54 (Go CLI) ← 结构化执行: 模板组合/叙事/提示词/导出/质量�
 
 | 目录 | 许可 | 说明 |
 |------|------|------|
-| `internal/` + `cmd/` | **LicenseRef-via54Lab-SAL-Copyleft-NoClaudeCode-1.0** | Go 源码；SAL 含网络 copyleft 条款，防云服务商闭源提取 |
+| `internal/` + `cmd/` | **MIT OR LicenseRef-via54Lab-SAL-Copyleft-NoClaudeCode-1.0** | Go 源码；默认 MIT，选择 SAL 时含网络 copyleft 条款 |
 | `templates/` + `hack/` + `docs/` | **MIT** | 模板/脚本/文档，宽松 |
-| `go.mod` | `LicenseRef-via54Lab-SAL-Copyleft-NoClaudeCode-1.0` | 模块级单一许可声明（与根 `LICENSE` 一致） |
+| `go.mod` | `MIT OR LicenseRef-via54Lab-SAL-Copyleft-NoClaudeCode-1.0` | 模块级双授权声明（与根 `LICENSE`／`LICENSE-SAL` 一致） |
 
 ---
 

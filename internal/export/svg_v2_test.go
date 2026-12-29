@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: LicenseRef-via54Lab-SAL-Copyleft-NoClaudeCode-1.0
+// SPDX-License-Identifier: MIT OR LicenseRef-via54Lab-SAL-Copyleft-NoClaudeCode-1.0
 
 // via54Design — 验证 §12 SVG 规范 (v0.5.3)
 //

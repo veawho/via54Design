@@ -17,7 +17,7 @@
 > _This document is in English. For Chinese, click above._
 > **Aesthetic Design Template Engine + Narrative Engine + Media Pipeline (Go)**
 
-**License**: [via54Lab Source-Available Network-Copyleft License v1.0 (Anti-Claude-Code Edition)](LICENSE) — SPDX: `LicenseRef-via54Lab-SAL-Copyleft-NoClaudeCode-1.0` (custom source-available license, not OSI-approved)
+**License**: dual-licensed — [MIT](LICENSE) (default) or the [via54Lab SAL](LICENSE-SAL), see [LICENSING.md](LICENSING.md). SPDX: `MIT OR LicenseRef-via54Lab-SAL-Copyleft-NoClaudeCode-1.0`
 [![Go Version](https://img.shields.io/badge/go-1.26+-blue.svg)](go.mod)
 [![Layouts: 10](https://img.shields.io/badge/Layouts-10-purple.svg)](templates/layouts/)
 [![Color Schemes: 37](https://img.shields.io/badge/Color_Schemes-37-orange.svg)](templates/color-schemes/)
@@ -178,7 +178,7 @@ This single script verifies code compiler health, runs 20 integration test round
 
 ## License
 
-Licensed under the [via54Lab Source-Available Network-Copyleft License v1.0 (Anti-Claude-Code Edition)](LICENSE) — SPDX identifier `LicenseRef-via54Lab-SAL-Copyleft-NoClaudeCode-1.0`. This is a custom source-available, network-copyleft license; it is not OSI-approved.
+Dual-licensed — **[MIT](LICENSE)** (default) or the **[via54Lab SAL](LICENSE-SAL)** (SPDX identifier `MIT OR LicenseRef-via54Lab-SAL-Copyleft-NoClaudeCode-1.0`). See [LICENSING.md](LICENSING.md).
 
 <!-- via54Lab-brand-footer:start -->
 <br/>

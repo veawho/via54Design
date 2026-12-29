@@ -1,7 +1,7 @@
 // via54Design — 设计模板引擎 + 叙事引擎
 // Copyright (C) 2026  via54 (veawho)
 //
-// SPDX-License-Identifier: LicenseRef-via54Lab-SAL-Copyleft-NoClaudeCode-1.0
+// SPDX-License-Identifier: MIT OR LicenseRef-via54Lab-SAL-Copyleft-NoClaudeCode-1.0
 
 package pipeline
 

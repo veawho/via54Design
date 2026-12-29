@@ -183,10 +183,10 @@ We follow a 90-day coordinated disclosure policy. See `SECURITY.md`.
 ## 📜 License
 
 By contributing, you agree that your contributions will be licensed under:
-- **LicenseRef-via54Lab-SAL-Copyleft-NoClaudeCode-1.0** (via54Lab Source-Available Network-Copyleft License v1.0, anti-Claude-Code edition) for source code (`.go`, `.yaml`, `.ts`, etc.)
+- **MIT** (default) or **LicenseRef-via54Lab-SAL-Copyleft-NoClaudeCode-1.0** (via54Lab SAL, anti-Claude-Code edition) for source
 - **MIT** for documentation and templates (`docs/`, `templates/`)
 
-This is the project's dual license (see `LICENSE` and `NOTICE`).
+This is the project's dual license (see `LICENSE`, `LICENSE-SAL`, `LICENSING.md` and `NOTICE`).
 
 ---
 

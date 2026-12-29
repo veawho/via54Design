@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: LicenseRef-via54Lab-SAL-Copyleft-NoClaudeCode-1.0
+// SPDX-License-Identifier: MIT OR LicenseRef-via54Lab-SAL-Copyleft-NoClaudeCode-1.0
 // `via54 img` — 通过 mmx (MiniMax) CLI 调用真生图 API
 // mmx 未装时: 输出 prompt 给用户手动贴 web
 package main

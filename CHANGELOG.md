@@ -158,7 +158,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 - Initial AGPL-3.0 + MIT dual license release
-  <sub>许可证已统一：当前授权以根 `LICENSE` 的 `LicenseRef-via54Lab-SAL-Copyleft-NoClaudeCode-1.0` 为准；上条为历史记录，保留不改写。</sub>
+  <sub>许可证现为 MIT / SAL 双授权（默认 MIT）：根 `LICENSE` 为 MIT 全文，SAL 全文见 `LICENSE-SAL`，选择规则见 `LICENSING.md`；上条为历史记录，保留不改写。</sub>
 - 5 platform cross-compilation via Makefile
 - 16 Go packages, 12,282 LOC, 107 YAML templates
 - 13 CLI subcommands (generate, narrate, prompt, list, quality, media, export, pipeline, present, web, forge, comfyui, version)

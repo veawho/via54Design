@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: LicenseRef-via54Lab-SAL-Copyleft-NoClaudeCode-1.0
+// SPDX-License-Identifier: MIT OR LicenseRef-via54Lab-SAL-Copyleft-NoClaudeCode-1.0
 
 // via54Design — Phase D: Prometheus /metrics + pprof 端点
 //

@@ -8,7 +8,7 @@
 // non-severable exclusion clause apply. This is a custom source-available
 // license; it is not an OSI-approved license.
 //
-// SPDX-License-Identifier: LicenseRef-via54Lab-SAL-Copyleft-NoClaudeCode-1.0
+// SPDX-License-Identifier: MIT OR LicenseRef-via54Lab-SAL-Copyleft-NoClaudeCode-1.0
 
 package main
 
