@@ -297,7 +297,7 @@ python test_20_rounds.py   # 全方位压力/冒烟/稳定性/可用性/易用�
 |------|------|------|
 | **代码简洁** | ✅ 良好 | 12,254 行 Go / 58 文件, 0 panic, 179 错误检查 |
 | **架构清晰** | ✅ 良好 | 双二进制 + 12 internal 包, 无环依赖 |
-| **功能完整** | ✅ 良好 | 16 CLI 子命令 + 26 API endpoint + 18 MCP 工具 + 17 平台 |
+| **功能完整** | ✅ 良好 | 16 CLI 子命令 + 26 API endpoint + 6 MCP 工具 + 17 平台 |
 | **产品质量** | ✅ 良好 | SPDX 100% (58/58), 0 FIXME, gofmt 100%, go vet 0 warnings |
 | **构建测试** | ✅ 20/20 | Round 01-20 全通过 (详见 `test_20_rounds.py`) |
 | **确定性输出** | ✅ 通过 | 同一输入 3 次 md5 一致 (prompt/narrate/generate) |

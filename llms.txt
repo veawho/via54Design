@@ -1,0 +1,92 @@
+# via54Design
+
+> via54Design 是 Go 实现的品牌设计引擎（模板编排、设计质量审计、模式提取、位图描摹与叙事脚手架），以单文件二进制 `via54-mcp` 提供 MCP server，通过 stdio 暴露 6 个工具，供 agent 生成与校验设计交付物。
+
+- MCP 传输：stdio（默认）；亦支持 SSE/HTTP 开发模式
+- MCP 入口：`internal/mcp/server.go（stdin 入口 `cmd/mcp-server/main.go`）`
+- 工具总数：6（只读 5 / 非只读 1）
+- 说明：本文所有相对路径均以仓库根为基准；工具名与读写属性直接从源码核对，不采用 README 宣传口径。
+
+## MCP 工具
+
+| 工具 | 用途 | 读写 |
+|---|---|---|
+| `compose_template` | 按 layout/color/font 组合模板生成 HTML（返回文本，不落盘） | 只读 |
+| `quality_check` | 检查 HTML 文件或 HTML 文本的设计质量 | 只读 |
+| `extract_patterns` | 从 HTML 抽取配色/字体/布局/动效模式并输出 YAML 模板（返回文本） | 只读 |
+| `list_templates` | 列出注册表中的模板、布局、配色与字体 ID | 只读 |
+| `trace_image` | 把位图描摹为 SVG；给 `output` 时写入指定文件（`os.Rename` 落盘） | 写 |
+| `narrate` | 按 seed/model/duration 生成叙事脚手架 Markdown | 只读 |
+
+## 安装与启动
+
+### 本地构建与 stdio 启动
+
+```bash
+make build-mcp            # 等价于 go build -o via54-mcp ./cmd/mcp-server/
+./via54-mcp               # 无参数即 stdio 模式
+```
+
+- 模板根由 `internal/util.FindBaseDir()` 解析：优先 `VIA54_BASE_DIR`，否则向上探测 `templates/` 目录。
+- HTTP/SSE 开发模式：`./via54-mcp --http :8080`（SSE 端点为 `/sse`）。
+- MCP 客户端配置示例：
+
+```json
+{"mcpServers":{"via54design":{"command":"/abs/path/via54-mcp","env":{"VIA54_BASE_DIR":"/abs/path/via54Design"}}}}
+```
+
+### Docker
+
+```bash
+docker build -t via54design .
+docker run --rm -i via54design
+```
+
+镜像多阶段构建：`golang:1.26` 编译出 `/app/via54-design-mcp`，并把 `templates/` 复制到 `/app/templates`，`ENV VIA54_BASE_DIR=/app`；以 uid 10001 非 root 运行，`-i` 必须保留。
+
+## 环境变量
+
+| 变量 | 作用 | 必要性 |
+|---|---|---|
+| `VIA54_BASE_DIR` | 模板根目录，决定 `templates/` 解析位置（MCP 工具必需） | 推荐 |
+| `VIA54_LLM_KEY` | `internal/pipeline/pipeline.go` 的 LLM 密钥；6 个 MCP 工具不读取 | 可选 |
+| `VIA54_LLM_MODEL` | pipeline LLM 模型名 | 可选 |
+| `VIA54_LLM_ENDPOINT` | pipeline LLM endpoint | 可选 |
+| `OPENAI_API_KEY` | CLI `ai`/`reimagine` 子命令的 LLM 密钥 | 可选 |
+| `ANTHROPIC_API_KEY` | CLI `ai`/`reimagine` 子命令的 LLM 密钥 | 可选 |
+| `GEMINI_API_KEY` | CLI `ai`/`reimagine` 子命令的 LLM 密钥 | 可选 |
+| `VIA54_LLM_API_KEY` | CLI `ai`/`reimagine` 子命令的通用密钥 | 可选 |
+| `MINIMAX_API_KEY` | CLI 图像生成提供方密钥 | 可选 |
+| `MMX_API_KEY` | mmx CLI 密钥 | 可选 |
+| `REPLICATE_API_KEY` | CLI 图像生成提供方密钥 | 可选 |
+| `DOUBAO_TTS_API_KEY` | `internal/export/tts.go` 语音合成 | 可选 |
+| `PEXELS_API_KEY` | `_scripts/` 素材抓取脚本 | 可选 |
+
+## 关键文档入口
+
+- [`README.md`](README.md) — 中文主文档：能力、CLI 子命令与 API
+- [`README_EN.md`](README_EN.md) — 英文文档
+- [`CHANGELOG.md`](CHANGELOG.md) — 版本变更记录
+- [`AGENTS.md`](AGENTS.md) — 面向 agent 的仓库约定
+- [`CONTRIBUTING.md`](CONTRIBUTING.md) — 贡献流程
+- [`SECURITY.md`](SECURITY.md) — 安全策略
+- [`LICENSE`](LICENSE) — 许可证全文与 SPDX 标识符
+- [`NOTICE`](NOTICE) — 第三方组件与归属声明
+- [`glama.json`](glama.json) — Glama 目录元数据
+- [`Makefile`](Makefile) — 构建目标（`build`、`build-mcp`、`install-mcp`）
+- [`go.mod`](go.mod) — 模块与依赖；首行含 SPDX 注释
+- [`Dockerfile`](Dockerfile) — 多阶段构建与 stdio 入口
+- [`cmd/mcp-server/main.go`](cmd/mcp-server/main.go) — MCP 二进制入口与 `--http` 参数
+- [`internal/mcp/server.go`](internal/mcp/server.go) — 6 个工具注册与 handler 实现
+
+## 已知限制
+
+- README 第 300 行写「18 MCP 工具」，与源码实际注册的 6 个不一致，以本清单为准。
+- 6 个 MCP 工具为本地确定性处理，不读取任何 LLM 密钥；需要 LLM 的能力在 CLI/HTTP 层。
+- `extract_patterns` 的 `name` 仅用于 YAML 输出的模式名，不写文件。
+
+## 许可证
+
+- SPDX 标识符：`LicenseRef-via54Lab-SAL-Copyleft-NoClaudeCode-1.0`
+- 全文：[`LICENSE`](LICENSE)（本仓库根目录；以上述标识符为准）
+- 商用/二次分发前请阅读 `LICENSE` 全文，注意其中对特定 AI 编码助手的使用限制条款。
