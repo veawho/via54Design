@@ -1,20 +1,14 @@
 // via54Design — 设计模板引擎 + 叙事引擎
 // Copyright (C) 2026  via54 (veawho)
 //
-// This program is free software: you can redistribute it and/or modify
-// it under the terms of the GNU Affero General Public License as published by
-// the Free Software Foundation, either version 3 of the License, or
-// (at your option) any later version.
-//
-// This program is distributed in the hope that it will be useful,
-// but WITHOUT ANY WARRANTY; without even the implied warranty of
-// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-// GNU Affero General Public License for more details.
-//
-// You should have received a copy of the GNU Affero General Public License
-// along with this program.  If not, see <https://www.gnu.org/licenses/>.
+// This file is part of via54Design and is licensed under the
+// via54Lab Source-Available Network-Copyleft License v1.0
+// (Anti-Claude-Code Edition). See the LICENSE file in the repository
+// root for the full terms: both the network-copyleft condition and the
+// non-severable exclusion clause apply. This is a custom source-available
+// license; it is not an OSI-approved license.
 
-// SPDX-License-Identifier: AGPL-3.0-only
+// SPDX-License-Identifier: LicenseRef-via54Lab-SAL-Copyleft-NoClaudeCode-1.0
 
 package media
 

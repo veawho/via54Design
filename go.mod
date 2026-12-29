@@ -1,8 +1,6 @@
 module github.com/veawho/via54Design
 
-// SPDX-License-Identifier: AGPL-3.0-only OR MIT
-// Go source (internal/ + cmd/): AGPL-3.0-only
-// Templates/hack/docs: MIT
+// SPDX-License-Identifier: LicenseRef-via54Lab-SAL-Copyleft-NoClaudeCode-1.0
 
 go 1.26.2
 

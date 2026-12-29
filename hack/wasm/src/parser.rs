@@ -1,20 +1,13 @@
 // via54Design — WASM 模板引擎 (Rust)
 // Copyright (C) 2026  via54 (veawho)
 //
-// This program is free software: you can redistribute it and/or modify
-// it under the terms of the GNU Affero General Public License as published by
-// the Free Software Foundation, either version 3 of the License, or
-// (at your option) any later version.
-//
-// This program is distributed in the hope that it will be useful,
-// but WITHOUT ANY WARRANTY; without even the implied warranty of
-// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-// GNU Affero General Public License for more details.
-//
-// You should have received a copy of the GNU Affero General Public License
-// along with this program.  If not, see <https://www.gnu.org/licenses/>.
+// This file is part of via54Design's WASM template engine and is
+// dual-licensed, at your option, under either the MIT License or the
+// GNU Affero General Public License v3.0, as declared by the
+// "MIT OR AGPL-3.0" expression in the crate manifest
+// (hack/wasm/Cargo.toml). See that manifest for the applicable terms.
 
-// SPDX-License-Identifier: AGPL-3.0-only
+// SPDX-License-Identifier: MIT OR AGPL-3.0
 
 use crate::types::{ColorScheme, LayoutTemplate, Typography};
 use serde_yaml;

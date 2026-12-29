@@ -28,7 +28,7 @@
 5. PPTX 导出: 只用 `archive/zip` + `encoding/xml`, 不用 unioffice
 
 ### 目录规则
-- `internal/` + `cmd/`: AGPL-3.0-only
+- `internal/` + `cmd/`: LicenseRef-via54Lab-SAL-Copyleft-NoClaudeCode-1.0
 - `templates/` + `hack/` + `docs/`: MIT
 - 新平台: 只需加 `templates/prompts/<name>.yaml` → 更新 `prompt_cmd.go` → `pipeline.py`
 

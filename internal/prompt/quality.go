@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-only
+// SPDX-License-Identifier: LicenseRef-via54Lab-SAL-Copyleft-NoClaudeCode-1.0
 // 生图质量评估 — 参考: CLIP-AGIQA (⭐9) + layered-stress-loop
 package prompt
 

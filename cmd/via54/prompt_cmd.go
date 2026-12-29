@@ -2,7 +2,7 @@
 //
 // Copyright (C) 2026  via54 (veawho)
 //
-// SPDX-License-Identifier: AGPL-3.0-only
+// SPDX-License-Identifier: LicenseRef-via54Lab-SAL-Copyleft-NoClaudeCode-1.0
 package main
 
 import (

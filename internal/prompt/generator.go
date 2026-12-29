@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-only
+// SPDX-License-Identifier: LicenseRef-via54Lab-SAL-Copyleft-NoClaudeCode-1.0
 // 16维度提示词生成器 — 参考: designer-image (10维度) + CLIP Interrogator
 package prompt
 

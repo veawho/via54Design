@@ -34,7 +34,7 @@ via54（巫师叔叔）Design：AI为你驱动的第二创意大脑。
 | 确定性 | 所有 map 遍历用 `sortedKeys()`, 输出 md5 可复现 |
 | PPTX | `archive/zip` + `encoding/xml`, 不用 unioffice |
 | 测试 | MVP: 3轮×4维 / 边界: 空+无效+超长 / 压力: 200次 |
-| 许可 | `internal/` `cmd/` → AGPL-3.0 / `templates/` `hack/` → MIT |
+| 许可 | `internal/` `cmd/` → LicenseRef-via54Lab-SAL-Copyleft-NoClaudeCode-1.0 / `templates/` `hack/` → MIT |
 | SPDX | 每个 .go 文件必须有 SPDX-License-Identifier 头部 |
 
 ## 常用工作流

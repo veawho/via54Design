@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: LicenseRef-via54Lab-SAL-Copyleft-NoClaudeCode-1.0
+
 // via54Design — Phase D: Prometheus /metrics + pprof 端点
 //
 // 设计: AGENTS.md 规定 Go stdlib 优先 (仅允许 mcp-go + yaml.v3)

@@ -26,7 +26,7 @@
 
 ## 检查清单 (Checklist)
 
-- [ ] 代码符合 [AGPL-3.0](LICENSE) license
+- [ ] 代码符合 [LicenseRef-via54Lab-SAL-Copyleft-NoClaudeCode-1.0](LICENSE) license
 - [ ] 自审过代码 (self-reviewed)
 - [ ] 加了注释 - **中文** (added comments in Chinese)
 - [ ] 更新了文档 - **中英文** (updated docs in CN+EN)

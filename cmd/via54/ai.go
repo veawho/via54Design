@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: LicenseRef-via54Lab-SAL-Copyleft-NoClaudeCode-1.0
+
 // via54Design — 设计模板引擎 + 叙事引擎
 //
 // via54 ai — 统一 LLM 文本生成接口 (在线 API, 零依赖)

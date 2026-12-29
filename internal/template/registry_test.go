@@ -1,5 +1,5 @@
 // via54Design — 模板注册表 + 引擎测试 (补充)
-// SPDX-License-Identifier: AGPL-3.0-only
+// SPDX-License-Identifier: LicenseRef-via54Lab-SAL-Copyleft-NoClaudeCode-1.0
 
 package template
 

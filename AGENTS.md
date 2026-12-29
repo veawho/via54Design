@@ -195,7 +195,7 @@ via54Design/
 ├── AGENTS.md           ← 本文件 (AI工作上下文)
 ├── SOUL.md             Hermes灵魂定义
 ├── Makefile            标准构建自动化
-├── LICENSE             双许可 (MIT OR AGPL-3.0)
+├── LICENSE             SAL 1.0 自定义许可证(见 LICENSE)
 └── README.md           项目文档
 ```
 
@@ -227,7 +227,7 @@ via54 (Go CLI) ← 结构化执行: 模板组合/叙事/提示词/导出/质量�
 - Go: 标准库优先，少加第三方依赖
 - 错误处理: `fmt.Errorf("xxx: %w", err)` 带上下文
 - 所有 map 遍历必须用 `sortedKeys()` 泛型函数保证确定性
-- `internal/` + `cmd/` Go 源码：**AGPL-3.0-only**
+- `internal/` + `cmd/` Go 源码：**LicenseRef-via54Lab-SAL-Copyleft-NoClaudeCode-1.0**
 - 每个 .go 文件必须有 `SPDX-License-Identifier` 头部
 
 ### 测试要求
@@ -258,9 +258,9 @@ via54 (Go CLI) ← 结构化执行: 模板组合/叙事/提示词/导出/质量�
 
 | 目录 | 许可 | 说明 |
 |------|------|------|
-| `internal/` + `cmd/` | **AGPL-3.0-only** | Go 源码，防云服务商闭源提取 |
+| `internal/` + `cmd/` | **LicenseRef-via54Lab-SAL-Copyleft-NoClaudeCode-1.0** | Go 源码；SAL 含网络 copyleft 条款，防云服务商闭源提取 |
 | `templates/` + `hack/` + `docs/` | **MIT** | 模板/脚本/文档，宽松 |
-| `go.mod` | `AGPL-3.0-only OR MIT` | 模块级双重许可声明 |
+| `go.mod` | `LicenseRef-via54Lab-SAL-Copyleft-NoClaudeCode-1.0` | 模块级单一许可声明（与根 `LICENSE` 一致） |
 
 ---
 
@@ -272,7 +272,7 @@ via54 (Go CLI) ← 结构化执行: 模板组合/叙事/提示词/导出/质量�
 - **14平台**: midjourney/flux/dalle3/sd3/stable_diffusion/ideogram/recraft/seedance/gemini/veo/sora/kling/pika/jimeng + 3 video
 - **26维度**: subject~emotion 全字段 + 权重控制
 - **稳定性**: 20轮测试 0 错误, 100% 确定性
-- **SPDX覆盖率**: 58/58 Go 源文件 (100%)
+- **SPDX覆盖率**: 73/73 Go 源文件 (100%)
 
 ---
 

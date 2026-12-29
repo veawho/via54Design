@@ -421,7 +421,7 @@ disabled_services:
 
 ## 📜 许可
 
-- Go 源码: `AGPL-3.0-only`
+- Go 源码: `LicenseRef-via54Lab-SAL-Copyleft-NoClaudeCode-1.0`
 - 模板/脚本/文档: `MIT`
 
 ## 🚀 快速开始
@@ -678,7 +678,7 @@ via54Design/
 ├── scripts/
 │   └── detect_mode.sh  模式自动检测脚本
 ├── Makefile            标准构建自动化
-├── LICENSE             双许可(MIT OR AGPL-3.0)
+├── LICENSE             SAL 1.0 自定义许可证(见 LICENSE)
 └── README.md           项目文档
 ```
 
@@ -707,7 +707,7 @@ via54Design/
 
 ## 📜 许可
 
-- Go 源码: `AGPL-3.0-only`
+- Go 源码: `LicenseRef-via54Lab-SAL-Copyleft-NoClaudeCode-1.0`
 - 模板/脚本/文档: `MIT`
 - 参见: `LICENSE` 和 `ACKNOWLEDGMENTS`
 
