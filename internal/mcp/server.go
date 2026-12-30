@@ -47,9 +47,9 @@ func (s *Server) registerTools() {
 		mcp.WithTitleAnnotation("Compose HTML page from templates"),
 		mcp.WithDescription(`Compose a standalone HTML page from one layout, one color scheme and one font pair of the built-in registry.
 
-Behavior: pure computation over the local YAML templates. The generated HTML is returned as the tool result text and nothing is written to disk, so no file is created or overwritten and repeated calls are safe. 'layout', 'color' and 'font' must be existing template IDs; an unknown ID fails with "Compose failed: ...", which is why list_templates should be called first when an ID is not known. 'title' only sets the page's title text (default 'via54Design').
+Behavior: pure computation over the local YAML templates. The generated HTML is returned as the tool result text and nothing is written to disk, so no file is created or overwritten and repeated calls are safe. 'layout', 'color' and 'font' must be existing template IDs; an unknown ID fails the call, so call list_templates first when an ID is not known. 'title' only sets the page's title text.
 
-Returns: the complete HTML document as text. Save it yourself if you need a file.
+Returns: the complete HTML document as text.
 
 Usage: use this to build a page from scratch. Use extract_patterns when you already have an HTML page and want its design system, quality_check to audit HTML (yours or this tool's output) against the quality gate, and list_templates to discover valid IDs.`),
 		mcp.WithReadOnlyHintAnnotation(true),
@@ -66,11 +66,11 @@ Usage: use this to build a page from scratch. Use extract_patterns when you alre
 		mcp.WithTitleAnnotation("HTML quality gate"),
 		mcp.WithDescription(`Run the local quality gate over an HTML document and return a readable report.
 
-Input resolution: 'html' is either a readable file path or inline HTML. The tool reads the path first and silently falls back to treating the argument as markup when the read fails, so a mistyped path is analysed as HTML instead of raising an error.
+Input resolution: the argument is read as a file path first and only parsed as inline markup when that read fails. The discriminator is the read itself, not the shape of the string, so a one-line fragment whose text happens to match an existing readable filename is analysed as that file - pass a path only when you mean a file, and keep raw markup multi-line or containing '<'.
 
 Behavior: read-only and deterministic - no file is created, modified or deleted, and repeated calls return the same report.
 
-Verdict semantics: FAIL when at least one error-severity issue exists; WARNING when there are more than two warnings and no errors; otherwise PASS. The report lists the verdict, size / CSS-block / line counts, issue totals per severity, and every error and warning with its category and message (info issues are counted but not listed).
+Returns: a Markdown report. Thresholds applied to the counts: FAIL when at least one error-severity issue exists, WARNING when warnings exceed two with no errors, PASS otherwise - WARNING is the only band that depends on a count rather than on presence. The report also carries size / CSS-block / line counts, issue totals per severity, and every error and warning with its category and message (info issues are tallied but not listed).
 
 Usage: use it as the pre-delivery gate after compose_template or after hand-editing HTML. Use extract_patterns to pull a design system out of HTML, compose_template to generate HTML, and list_templates to look up IDs - none of those validate quality.`),
 		mcp.WithReadOnlyHintAnnotation(true),
@@ -82,9 +82,9 @@ Usage: use it as the pre-delivery gate after compose_template or after hand-edit
 
 	s.mcp.AddTool(mcp.NewTool("extract_patterns",
 		mcp.WithTitleAnnotation("Extract design system from HTML"),
-		mcp.WithDescription(`Extract the design system of an HTML document - color palette, typography, layout types and section count, animation complexity, size metrics - and return it as a text report that embeds a ready-to-paste YAML template.
+		mcp.WithDescription(`Extract the design system of an HTML document and return it as a text report that embeds a ready-to-paste YAML template.
 
-Behavior: 'html' is either a readable file path or inline HTML, resolved exactly as in quality_check (path first, inline fallback). Read-only: nothing is written to disk and no template is registered - the YAML only appears inside the report text, so copy it out yourself to keep it. 'name' is only the label used as the YAML template name (default 'unnamed').
+Behavior: 'html' is either a readable file path or inline HTML, resolved exactly as in quality_check (path first, inline fallback). Read-only: nothing is written to disk and no template is registered - the YAML only appears inside the report text, so copy it out yourself to keep it. 'name' only labels the YAML template name and installs nothing: a later compose_template call cannot reference it until that YAML is placed into the registry directory yourself, so the label documents the extraction rather than registering a template.
 
 Returns: up to six dominant palette entries with frequencies, display/body fonts, layout types, section count, animation complexity, line/image/SVG counts, and the full YAML block.
 
@@ -101,7 +101,7 @@ Usage: use it when an existing page is the source of truth and you want a reusab
 		mcp.WithTitleAnnotation("List registry templates"),
 		mcp.WithDescription(`List every template in the local registry, grouped into layouts, color_schemes, typography and narratology; each entry shows its ID and human-readable name.
 
-Behavior: a pure read of the registry directory - no file is written, nothing is mutated, no network access, and the call is cheap to repeat. There is no pagination and no filtering, and the order of the category blocks is not guaranteed.
+Behavior: a pure read of the registry directory, cheap to repeat. There is no pagination and no filtering, and the order of the category blocks is not guaranteed.
 
 Returns: plain text, one block per category. These IDs are exactly the values compose_template accepts for layout/color/font, and the narratology IDs are what narrate accepts as its model.
 
@@ -116,7 +116,7 @@ Usage: call this first whenever a template ID is unknown. Use compose_template t
 		mcp.WithTitleAnnotation("Trace image to SVG"),
 		mcp.WithDescription(`Vectorise a raster image - typically a photo or scan of handwriting/calligraphy - into an SVG.
 
-Side effects (the only tool here that writes to disk): VTracer writes an SVG next to the input as <input>.svg when 'output' is omitted, or moves it to the exact 'output' path when given, overwriting any existing file at that path. On first use it also downloads the VTracer binary (about 1 MB) from its GitHub release into .via54/bin/ under the current working directory, so a cold start needs network access; later calls reuse the cached binary. Nothing else is created or deleted.
+Side effects (the only tool here that writes to disk): VTracer writes an SVG next to the input as <input>.svg when 'output' is omitted; when 'output' is given the generated file is moved there rather than copied, so no <input>.svg is left behind and any existing file at that path is replaced. Because the default path derives from the input path, images with the same stem in different directories do not collide. On first use it also downloads the VTracer binary (about 1 MB) from its GitHub release into .via54/bin/ under the current working directory, so a cold start needs network access; later calls reuse the cached binary. Nothing else is created or deleted.
 
 Returns: a success line with the final SVG path plus the first ~2000 characters of the SVG source. The file on disk holds the complete document, so read it when you need the full payload.
 
@@ -133,7 +133,7 @@ Usage: only for raster-to-vector conversion of artwork; there is no alternative 
 		mcp.WithTitleAnnotation("Generate narrative scaffold"),
 		mcp.WithDescription(`Turn a one-sentence story seed into a narrative scaffold using a narratology model from the local registry.
 
-Parameters: 'seed' is the single sentence the story grows from. 'model' is a narratology template ID (default 'three-act'); the registry ships three-act, heros-journey, problem-solution, cognitive-arc and cinematic-epic, and list_templates returns the authoritative list. 'duration' is the target video length in seconds (default 30; zero or negative falls back to 30) and only scales the per-beat time budget.
+Parameters: 'seed' is the single sentence the story grows from. 'model' is a narratology template ID (default 'three-act'); the registry ships three-act, heros-journey, problem-solution, cognitive-arc and cinematic-epic, and list_templates returns the authoritative list. 'duration' only scales the per-beat time budget rather than adding or removing beats.
 
 Behavior: pure computation over the YAML model - no file, image or asset is written, nothing is overwritten, and the same arguments always return the same scaffold.
 
