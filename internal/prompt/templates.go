@@ -31,6 +31,26 @@ var NegativeBank = map[string][]string{
 		"watermark, text, signature",
 		"overexposed, noise, artifacts",
 	},
+	"flux2": {
+		"blurry, low resolution, jpeg artifacts, watermark, signature",
+		"deformed hands, extra fingers, distorted anatomy, bad typography",
+		"oversaturated, plastic skin, unnatural lighting",
+	},
+	"wan22": {
+		"flickering, jittery motion, frame tearing, morphing artifacts",
+		"blurry, low quality, distorted face, extra limbs",
+		"watermark, subtitle overlay, logo, static freeze",
+	},
+	"qwen_image": {
+		"garbled text, misspelled letters, broken typography, messy layout",
+		"blurry, low quality, jpeg artifacts, watermark, signature",
+		"distorted anatomy, extra fingers, oversaturated",
+	},
+	"ltx2": {
+		"audio-video desync, jittery camera, frame tearing, flickering",
+		"blurry, low resolution, morphing artifacts, distorted face",
+		"watermark, subtitle overlay, logo, static freeze",
+	},
 }
 
 func loadTemplate(platform, baseDir string) *PromptTemplate {
