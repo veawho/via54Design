@@ -59,6 +59,75 @@
 
 ---
 
+## 📦 安装与 MCP 客户端配置 / Install & MCP Client Setup
+
+### 1. 安装（当前为源码构建）
+
+GitHub Releases 的近期版本（`v1.0.0`、`v1.1.0-beta`）**没有附带二进制附件**，所以「下载预编译包」这条路当前不可用，只能自行构建（需要 Go 1.26+，见 `go.mod`）：
+
+```bash
+git clone https://github.com/veawho/via54Design.git
+cd via54Design
+make build        # 产出 via54（CLI）
+make build-mcp    # 产出 via54-mcp（MCP Server）
+
+# 也可以 go install；注意 cmd/mcp-server 的产物名是 mcp-server，
+# 要保持 via54-mcp 这个名字就用上面的 make build-mcp
+go install github.com/veawho/via54Design/cmd/via54@latest
+go install github.com/veawho/via54Design/cmd/mcp-server@latest
+```
+
+### 2. Claude Code
+
+```bash
+# 指向仓库内构建出的二进制（绝对路径）
+claude mcp add via54design -- /absolute/path/via54Design/via54-mcp
+
+# 已加入 PATH 时可直接用命令名
+claude mcp add via54design -- via54-mcp
+```
+
+`via54 serve` 同样以 stdio 启动 MCP Server，与 `via54-mcp` 等价，按习惯任选。
+
+### 3. Cursor / 通用客户端（`mcpServers`）
+
+```json
+{
+  "mcpServers": {
+    "via54design": {
+      "command": "via54-mcp",
+      "args": [],
+      "env": { "VIA54_BASE_DIR": "/absolute/path/via54Design" }
+    }
+  }
+}
+```
+
+`VIA54_BASE_DIR` 指向仓库根（含 `templates/`）。把二进制装到仓库外（如 `/usr/local/bin`）时**必须**设置，否则模板与配色主题定位不到。
+
+### 4. VS Code（GitHub Copilot）
+
+写进 `~/.copilot/mcp-config.json` 或工作区根目录的 `.mcp.json`（用 `mcpServers`）：
+
+```json
+{
+  "mcpServers": {
+    "via54design": {
+      "command": "D:/work/via54Design/via54-mcp.exe",
+      "args": [],
+      "env": { "VIA54_BASE_DIR": "D:/work/via54Design" }
+    }
+  }
+}
+```
+
+### 5. 能力与权限
+
+- **文件系统**：读取仓库内 `templates/`（配色 / 字体 / 布局 / ComfyUI 工作流）与调用方传入的 HTML、scaffold JSON；6 个 MCP 工具中只有 `trace_image` 会落盘，写 `<output>`（省略时按输入路径派生同名 `.svg`），`compose_template` 只返回 HTML 文本、不写文件。
+- **网络**：MCP 工具面不联网；CLI 侧的 `img` / `reimagine` / `ai` 会调用 mmx / ComfyUI / LLM 端点，不属于 MCP 范围。
+- **凭据**：MCP 工具面不需要凭据；CLI 的生图与 LLM 能力按各自参数提供 key。
+- **默认写入位置**：`trace_image` 的 `output`；其余工具无写入。
+
 ### 🚀 v1.0 完整 Pipeline (v1.0 Complete Pipeline)
 
 via54Design 提供了从人类灵感 Seed 出发，全自动/半自动流转到最终高保真视觉与多媒体交付的完整 Pipeline 工作流：
@@ -262,6 +331,8 @@ via54 narrate --seed "..." --format json | via54 prompt --from-scaffold /dev/std
 
 > **核心功能（提示词/叙事/设计/导出PPTX/JSON/SVG）100% 纯 Go，零外部依赖。**
 > PDF导出和视频渲染需 Node.js + Playwright + ffmpeg —— 可选功能，Web UI 不需要。
+>
+> 表中文件名为 `make cross` 的产物路径（`dist/via54-<os>-<arch>`），当前 Releases 并不附带这些附件，请从源码构建。
 
 **快速安装:**
 ```bash
@@ -271,12 +342,11 @@ bash hack/setup_macos.sh
 # Linux (apt/dnf/pacman 自动检测)
 bash hack/setup_linux.sh
 
-# Windows (下载二进制 + 安装 Node.js)
-# 下载: https://github.com/veawho/via54Design/releases
-# Node.js: https://nodejs.org
+# Windows
+# 需要 Go 1.26+ 自行编译；Node.js 仅导出 PDF/视频时用到: https://nodejs.org
 ```
 
-**手动编译 (需要 Go 1.21+):**
+**手动编译 (需要 Go 1.26+，见 `go.mod`):**
 ```bash
 make build          # 当前平台 CLI
 make build-mcp      # MCP Server
@@ -295,10 +365,10 @@ python test_20_rounds.py   # 全方位压力/冒烟/稳定性/可用性/易用�
 
 | 维度 | 状态 | 证据 |
 |------|------|------|
-| **代码简洁** | ✅ 良好 | 12,254 行 Go / 58 文件, 0 panic, 179 错误检查 |
-| **架构清晰** | ✅ 良好 | 双二进制 + 12 internal 包, 无环依赖 |
-| **功能完整** | ✅ 良好 | 16 CLI 子命令 + 26 API endpoint + 6 MCP 工具 + 17 平台 |
-| **产品质量** | ✅ 良好 | SPDX 100% (58/58), 0 FIXME, gofmt 100%, go vet 0 warnings |
+| **代码简洁** | ✅ 良好 | 17,938 行 Go / 73 文件, 0 panic, 179 错误检查 |
+| **架构清晰** | ✅ 良好 | 双二进制 + 13 internal 包, 无环依赖 |
+| **功能完整** | ✅ 良好 | 19 CLI 子命令 + 26 API endpoint + 6 MCP 工具 + 17 平台 |
+| **产品质量** | ✅ 良好 | SPDX 100% (73/73), 0 FIXME, gofmt 100%, go vet 0 warnings |
 | **构建测试** | ✅ 20/20 | Round 01-20 全通过 (详见 `test_20_rounds.py`) |
 | **确定性输出** | ✅ 通过 | 同一输入 3 次 md5 一致 (prompt/narrate/generate) |
 | **边界测试** | ✅ 通过 | 空输入/无效平台/超长字符串均优雅处理 |
@@ -430,9 +500,8 @@ disabled_services:
 ## 🚀 快速开始
 
 ```bash
-# 下载对应平台的二进制
-# macOS/Linux:
-curl -L https://github.com/veawho/via54Design/releases/latest/download/via54-$(uname -s | tr A-Z a-z)-$(uname -m | sed s/x86_64/amd64/ | sed s/aarch64/arm64/).zip -o via54.zip
+# Releases 暂未附带二进制附件，先按文首「安装与 MCP 客户端配置」从源码构建
+make build        # 产出 ./via54
 
 # 查看所有命令
 via54
