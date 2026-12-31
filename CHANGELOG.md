@@ -6,6 +6,40 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 
 
+## [1.0.1] - 2026-12-31
+
+版本号在此次发布中理顺：`v1.0.0` 与 `v1.1.0-beta` 曾在 2026-07-03 打标，随后
+`v0.8.0` 又被打在更晚的提交上（2026-07-04），导致数字顺序与提交历史相反。
+`1.0.1` 从当前 `main` 头部切出，重新建立向前递增的版本序列。
+
+Version numbers are reconciled after the 2026-07 tag sequence: `v1.0.0` and
+`v1.1.0-beta` were tagged on 2026-07-03, then `v0.8.0` was tagged on a later
+commit on 2026-07-04, so the numeric order no longer matched history. `1.0.1`
+is cut from the current `main` head to re-establish a forward-going series.
+
+### Changed
+
+- 许可：改为 MIT（默认）或 via54Lab SAL v1.0（Anti-Claude-Code 版）双授权，
+  各清单文件的许可元数据统一。
+- MCP 工具面：补充输出契约，澄清参数语义，删除复述 schema 的冗余描述，补充工具路由说明。
+- 文档：新增 `llms.txt`，双语 README 重写，补充可直接复制的安装与 MCP 客户端配置章节，
+  加入 via54.net 在线演示入口。
+- 品牌：图标与 favicon 升级至 VIS v7.0。
+
+### Added
+
+- CI：tag 与手动触发时发布 GHCR 容器镜像。
+- CI：产物保留期收紧为 build 1 天 / release 3 天。
+- 提示词库：新增 2026 SOTA 负向提示词（flux2、wan22、qwen_image、ltx2）。
+- 技能：内置 AAIF 规范的 `via54-prompt-generation` 技能。
+- 依赖：`mcp-go` 0.58.0 → 1.10.0，actions/checkout v7、upload-artifact v7、
+  setup-go v7、action-gh-release v3；Dependabot 改为月度分组 PR。
+
+### Fixed
+
+- CI：规避 macOS arm64 runner 的排队超时。
+- 引擎、提示词与模板的若干缺陷修复。
+
 ## [0.8.0] - 2026-06-29
 
 - Add integrations/ for OpenMontage (27K), diffusers (33K), Pixelle-Video (23K), KrillinAI (10K). Plan v6 pipeline release.
