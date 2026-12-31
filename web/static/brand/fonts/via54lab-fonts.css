@@ -1,0 +1,112 @@
+/*!
+ * via54Lab v7.1 Self-Hosted Variable Web Font System (SIL Open Font License 1.1)
+ * 4-Track Precision Typography:
+ *   1. Display:  via54 Space Grotesk (300–700) + CJK Variable (PingFang SC / HarmonyOS Sans SC / MiSans / Noto Sans SC)
+ *   2. UI Sans:  via54 Inter (100–900) + CJK Variable (PingFang SC / HarmonyOS Sans SC / MiSans / Noto Sans SC)
+ *   3. Editorial: Noto Serif SC / Source Han Serif SC (manifestos & academic quotes)
+ *   4. Telemetry: via54 JetBrains Mono (100–800) with slashed zero + ligatures + tabular-nums
+ *
+ * Zero external CDN dependencies (zero Google Fonts latency in China & offline LAN NAS).
+ * Metric overrides calibrated to eliminate CJK/Latin baseline shift & CLS.
+ */
+
+@font-face {
+  font-family: "via54 Inter";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("./inter-latin-wght-normal.woff2") format("woff2-variations"),
+       url("./inter-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+                 U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122,
+                 U+2190-21FF, U+2212, U+2215, U+FEFF, U+FFFD;
+  ascent-override: 94%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+  size-adjust: 100%;
+}
+
+@font-face {
+  font-family: "via54 Inter";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("./inter-latin-ext-wght-normal.woff2") format("woff2-variations"),
+       url("./inter-latin-ext-wght-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
+                 U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF,
+                 U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  ascent-override: 94%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+  size-adjust: 100%;
+}
+
+@font-face {
+  font-family: "via54 Space Grotesk";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300 700;
+  src: url("./space-grotesk-latin-wght-normal.woff2") format("woff2-variations"),
+       url("./space-grotesk-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+                 U+02DC, U+2000-206F, U+20AC, U+2122, U+2190-21FF, U+2212, U+2215;
+  ascent-override: 94%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+  size-adjust: 99%;
+}
+
+@font-face {
+  font-family: "via54 JetBrains Mono";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 800;
+  src: url("./jetbrains-mono-latin-wght-normal.woff2") format("woff2-variations"),
+       url("./jetbrains-mono-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+                 U+02DC, U+2000-206F, U+20AC, U+2122, U+2190-21FF, U+2212, U+2215,
+                 U+2500-257F;
+  ascent-override: 96%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+  size-adjust: 96%;
+}
+
+/* Global v7.1 Optical Typography Calibration */
+html {
+  font-optical-sizing: auto;
+  font-synthesis: none;
+  text-autospace: normal;
+  line-break: strict;
+  hanging-punctuation: first allow-end;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body,
+.v54-ui-sans {
+  font-family: var(--v54-font-sans, "via54 Inter", "PingFang SC", "HarmonyOS Sans SC", "MiSans", "Noto Sans SC", "Source Han Sans SC", "Hiragino Sans GB", "Microsoft YaHei UI", sans-serif);
+  font-feature-settings: "cv02" 1, "cv03" 1, "cv04" 1, "cv11" 1, "ss01" 1;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--v54-font-display, "via54 Space Grotesk", "via54 Inter", "PingFang SC", "HarmonyOS Sans SC", "MiSans", "Noto Sans SC", "Source Han Sans SC", "Hiragino Sans GB", "Microsoft YaHei UI", sans-serif);
+  text-wrap: balance;
+}
+
+p, li {
+  text-wrap: pretty;
+}
+
+code, pre, kbd, samp, .mono {
+  font-family: var(--v54-font-mono, "via54 JetBrains Mono", "Maple Mono", "JetBrains Mono", "SF Mono", "Cascadia Code", "Noto Sans SC", ui-monospace, Consolas, monospace);
+  font-feature-settings: "liga" 1, "calt" 1, "zero" 1;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.v54-editorial-quote {
+  font-family: var(--v54-font-serif, "Noto Serif SC", "Source Han Serif SC", "Songti SC", Georgia, serif);
+  font-optical-sizing: auto;
+}

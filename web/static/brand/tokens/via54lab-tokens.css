@@ -112,10 +112,20 @@
   --v54-fam-ops: #ff9500;
   --v54-fam-notes: #0ea5e9;
 
-  /* === Typography System (Anyway.Fonts × TDesign CJK Pairing) === */
-  --v54-font-display: "SF Pro Display", "Segoe UI Variable Display", "Space Grotesk", "Inter", "PingFang SC", "Microsoft YaHei UI", sans-serif;
-  --v54-font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "PingFang SC", "Microsoft YaHei UI", "Segoe UI", sans-serif;
-  --v54-font-mono: "SF Mono", "JetBrains Mono", "Cascadia Code", ui-monospace, Consolas, monospace;
+  /* === v7.1 4-Track Precision Typography System (Self-Hosted Variable WOFF2 × Variable CJK) === */
+  --v54-font-display: "via54 Space Grotesk", "via54 Inter", "PingFang SC", "HarmonyOS Sans SC", "MiSans", "Noto Sans SC", "Source Han Sans SC", "Hiragino Sans GB", "Microsoft YaHei UI", sans-serif;
+  --v54-font-sans: "via54 Inter", "PingFang SC", "HarmonyOS Sans SC", "MiSans", "Noto Sans SC", "Source Han Sans SC", "Hiragino Sans GB", "Microsoft YaHei UI", sans-serif;
+  --v54-font-serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", Georgia, serif;
+  --v54-font-mono: "via54 JetBrains Mono", "Maple Mono", "JetBrains Mono", "SF Mono", "Cascadia Code", "Noto Sans SC", ui-monospace, Consolas, monospace;
+
+  --v54-tracking-hero: -0.03em;
+  --v54-tracking-heading: -0.02em;
+  --v54-tracking-body: 0.005em;
+  --v54-tracking-label: 0.015em;
+  --v54-lh-display: 1.14;
+  --v54-lh-heading: 1.26;
+  --v54-lh-body: 1.65;
+  --v54-lh-ui: 1.48;
 
   --v54-text-display-lg: clamp(2.125rem, 4vw, 3.25rem);
   --v54-text-headline-lg: 1.5rem;
@@ -254,7 +264,29 @@
   --v54-focus-ring: 0 0 0 3px rgba(56, 189, 248, 0.38);
 }
 
-/* === Global v7.0 Accessibility & Telemetry Utilities === */
+/* === Global v7.1 Optical Typography, Accessibility & Telemetry Utilities === */
+html {
+  font-optical-sizing: auto;
+  font-synthesis: none;
+  text-autospace: normal;
+  line-break: strict;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--v54-font-display);
+  text-wrap: balance;
+}
+
+p, li {
+  text-wrap: pretty;
+}
+
+code, pre, kbd, samp, .mono {
+  font-family: var(--v54-font-mono);
+  font-feature-settings: "liga" 1, "calt" 1, "zero" 1;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
 :focus-visible {
   outline: 2px solid var(--v54-accent);
   outline-offset: 2px;

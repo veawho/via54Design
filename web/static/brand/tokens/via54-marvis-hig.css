@@ -91,10 +91,11 @@
   --v54-term-text: #EAECEF;
   --v54-term-muted: #8E97A8;
 
-  /* Typography Stacks */
-  --v54-font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "PingFang SC", "Hiragino Sans GB", "Segoe UI", sans-serif;
-  --v54-font-display: var(--v54-font-sans);
-  --v54-font-mono: "SF Mono", "JetBrains Mono", "Cascadia Code", ui-monospace, monospace;
+  /* Typography Stacks (v7.1 4-Track Variable WOFF2 × CJK Variable) */
+  --v54-font-display: "via54 Space Grotesk", "via54 Inter", "PingFang SC", "HarmonyOS Sans SC", "MiSans", "Noto Sans SC", "Source Han Sans SC", "Hiragino Sans GB", "Microsoft YaHei UI", sans-serif;
+  --v54-font-sans: "via54 Inter", "PingFang SC", "HarmonyOS Sans SC", "MiSans", "Noto Sans SC", "Source Han Sans SC", "Hiragino Sans GB", "Microsoft YaHei UI", sans-serif;
+  --v54-font-serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", Georgia, serif;
+  --v54-font-mono: "via54 JetBrains Mono", "Maple Mono", "JetBrains Mono", "SF Mono", "Cascadia Code", "Noto Sans SC", ui-monospace, Consolas, monospace;
 
   /* Type Scale */
   --v54-text-xs: 0.75rem;      /* 12px */

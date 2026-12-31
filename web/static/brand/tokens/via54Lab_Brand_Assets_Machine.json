@@ -121,6 +121,8 @@
     "forbiddenEn": ["revolutionary", "cutting-edge magic", "synergy", "next-gen disruption"]
   },
   "deliverables": {
+    "fontsCss": "fonts/via54lab-fonts.css",
+    "fontsCssUrl": "http://10.0.0.197:5000/portal/assets/tokens/fonts/via54lab-fonts.css",
     "humanPdf": "docs/via54Lab_Brand_UIX_Standard_v7_Human.pdf",
     "humanPdfUrl": "http://10.0.0.197:5000/portal/assets/tokens/via54Lab_Brand_UIX_Standard_v7_Human.pdf",
     "humanMd": "docs/via54Lab_UIX_Design_Standard_v7_Human.md",

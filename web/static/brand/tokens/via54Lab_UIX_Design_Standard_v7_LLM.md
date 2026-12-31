@@ -64,10 +64,13 @@ standards_synthesized: [GitHub Primer, HuggingFace Hub, Figma UI3, W3C DTCG 2025
 - `ai`: `#22D3EE → #0891B2 → #164E63` (fold `#A5F3FC`)
 - `portal`: `#1E3A8A → #0F1E4A → #050B1E` (fold `#38BDF8`)
 
-### 2.4 Typography, Grid, Concentric Radii & Motion
-- **Sans**: `-apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "PingFang SC", "Microsoft YaHei UI", "Hiragino Sans GB", "Segoe UI", sans-serif`
-- **Display**: `"SF Pro Display", "Segoe UI Variable Display", "Space Grotesk", "Inter", "PingFang SC", "Microsoft YaHei UI", sans-serif`
-- **Mono**: `"SF Mono", "JetBrains Mono", "Cascadia Code", ui-monospace, Consolas, monospace`
+### 2.4 Typography, Grid, Concentric Radii & Motion (v7.1 Self-Hosted Variable WOFF2)
+- **Self-Hosted Fonts CSS**: `fonts/via54lab-fonts.css` (`http://10.0.0.197:5000/portal/assets/tokens/fonts/via54lab-fonts.css` — bundles `via54 Inter`, `via54 Space Grotesk`, `via54 JetBrains Mono` SIL-OFL variable WOFF2, zero Google Fonts dependency).
+- **Display**: `"via54 Space Grotesk", "via54 Inter", "PingFang SC", "HarmonyOS Sans SC", "MiSans", "Noto Sans SC", "Source Han Sans SC", "Hiragino Sans GB", "Microsoft YaHei UI", sans-serif` (`text-wrap: balance`)
+- **Sans**: `"via54 Inter", "PingFang SC", "HarmonyOS Sans SC", "MiSans", "Noto Sans SC", "Source Han Sans SC", "Hiragino Sans GB", "Microsoft YaHei UI", sans-serif` (`font-feature-settings: "cv02" 1, "cv03" 1, "cv04" 1, "cv11" 1, "ss01" 1`)
+- **Editorial Serif**: `"Noto Serif SC", "Source Han Serif SC", "Songti SC", Georgia, serif` (manifestos/quotes only)
+- **Mono**: `"via54 JetBrains Mono", "Maple Mono", "JetBrains Mono", "SF Mono", "Cascadia Code", "Noto Sans SC", ui-monospace, Consolas, monospace` (`font-feature-settings: "liga" 1, "calt" 1, "zero" 1; font-variant-numeric: tabular-nums lining-nums;`)
+- **Global Rules**: `font-optical-sizing: auto; font-synthesis: none; text-autospace: normal; line-break: strict;` — NEVER place `Microsoft YaHei UI` before `Noto Sans SC` / `HarmonyOS Sans SC` / `PingFang SC`, and NEVER load Google Fonts from China/LAN surfaces.
 - **Scale**: Hero `clamp(2.125rem,4vw,3.25rem)` · H1 `32px` · H2 `24px` · H3 `20px` · Title `17px` · Body `15px (lh 1.58–1.65)` · SM `13px` · Label `12px` · Micro mono `10.5–11px` (charts/badges only).
 - **Spacing (8pt/4px)**: `4, 8, 12, 16, 20, 24, 32, 40, 48, 64 px`. Container max `1280px`. Navbar height `60px` (logo `28–30px`). Min touch target `44px`.
 - **Concentric Radii (`R_outer = R_inner + padding`)**: Shell/Modal `24px` · Card Lg `20px` · Card `16px` · Control `12px` · Input `10px` · SM `8px` · Pill `9999px`.
