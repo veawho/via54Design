@@ -1,18 +1,19 @@
 ---
 id: via54lab-uix-design-standard-llm
-version: 7.0.0
+version: 7.2.0
 status: canonical
 audience: [llm, ai-agent, code-generator, skill, ide-copilot]
 visual_anchor: via54.net (Marvis Porcelain Daylight x Apple Liquid Glass x Signal Blue #0866FF)
 dtcg_tokens: ../tokens/via54lab-design-system.dtcg.json
 brand_manifest: ./via54Lab_Brand_Assets_Machine.json
+apple_copy_styleguide: ./via54Lab_Apple_Copy_Styleguide.json
 human_edition: ./via54Lab_UIX_Design_Standard_v7_Human.md
 human_pdf: ./via54Lab_Brand_UIX_Standard_v7_Human.pdf
 lan_ssot_url: http://10.0.0.197:5000/portal/assets/tokens/via54Lab_UIX_Design_Standard_v7_LLM.md
 standards_synthesized: [GitHub Primer, HuggingFace Hub, Figma UI3, W3C DTCG 2025.10, Tencent TDesign, Marvis HIG, Apple HIG]
 ---
 
-# via54Lab UI/UIX & Brand Specification v7.0 (LLM / Agent Executable Contract)
+# via54Lab UI/UIX & Brand Specification v7.2 (LLM / Agent Executable Contract)
 
 > **Purpose**: Load this document into ANY LLM, coding agent, or system prompt when building, refactoring, or auditing ANY via54Lab web app, NAS portal, desktop GUI, OS theme, browser extension, or CLI/TUI.
 > **Normative terms**: `MUST`, `MUST NOT`, `SHOULD` follow RFC-2119.
@@ -79,7 +80,7 @@ standards_synthesized: [GitHub Primer, HuggingFace Hub, Figma UI3, W3C DTCG 2025
 
 ---
 
-## 3. Hard Invariants (R1–R12 — MUST NOT Violate)
+## 3. Hard Invariants (R1–R13 — MUST NOT Violate)
 
 - **R1 (Dual Theme)**: MUST expose explicit UI toggle for Light and Dark themes (never rely solely on `prefers-color-scheme`).
 - **R2 (3-State Mode)**: MUST support `light | dark | system`.
@@ -98,6 +99,7 @@ standards_synthesized: [GitHub Primer, HuggingFace Hub, Figma UI3, W3C DTCG 2025
 - **R10 (Glass Chrome Only)**: `backdrop-filter: blur(24px) saturate(180%)` is ONLY allowed on sticky headers, floating docks, modals, and popovers. Reading cards, data tables, and chart tooltips MUST have opaque solid backgrounds.
 - **R11 (Data & Charts)**: Numeric KPIs, ports, latencies, and currency MUST use `font-variant-numeric: tabular-nums`. Prefer lightweight inline SVG charts with solid tooltips, real colored legend dots (never all-grey), and `<clipPath>` rounded segmented bars.
 - **R12 (Motion & Native Primitives)**: MUST honor `@media (prefers-reduced-motion: reduce)`. Modals SHOULD use native `<dialog closedby="any">`. Interactive elements MUST define all 8 states (`default`, `hover`, `active`, `focus-visible`, `disabled`, `loading`, `empty`, `error`). Minimum touch target `44px`.
+- **R13 (Apple Human-Language Copy Gate — 说人话)**: UI titles, subtitles, navigation items, KPI labels, and buttons MUST speak directly to the user in plain, outcome-first language (see `./via54Lab_Apple_Copy_Styleguide.json`). MUST NOT expose internal implementation jargon (`AES-256-GCM`, `?mode=ro + AST`, `Basic Auth`, `归一化`, `耗散代谢`, `双核闭环`, `FTS5`, `LiteLLM`) in user-facing headings/subtitles. MUST NOT use red error badges (`X`) for intentionally unconfigured or standby items — use calm neutral muted badges (`待命` / `Standby`). MUST NOT mix untranslated English table headers into Chinese UI.
 
 ---
 
@@ -114,11 +116,20 @@ standards_synthesized: [GitHub Primer, HuggingFace Hub, Figma UI3, W3C DTCG 2025
 
 ---
 
-## 5. Brand Voice & UX Copywriting Contract
+## 5. Brand Voice & UX Copywriting Contract ("说人话" — Apple Style)
 
-- **Tone**: Calm, precise, user-centric, evidence-grounded (Apple-style restraint). Say what it solves in plain words.
-- **DO**: `"数据留本机，机密不外泄，重活也能稳稳接住。"` / `"Runs on your machines. Keeps your secrets. Ships real work."` / `"31/31 online · P50 4ms"`
-- **MUST NOT**: Superlative hype (`"颠覆性"`, `"业界领先"`, `"革命性"`, `"revolutionary"`, `"next-gen magic"`), fake metrics, or cluttered walls of text.
+- **Tone**: Calm, precise, user-centric, outcome-first, evidence-grounded (Apple-style restraint). Say what it solves in plain words.
+- **Machine Lexicon**: `./via54Lab_Apple_Copy_Styleguide.json` (6 principles, forbidden buzzwords, 30+ jargon→human rewrite pairs, microcopy templates).
+- **DO (ZH)**: `"把五台设备，理成一台顺手的机器。"` / `"数据留本机，机密不外泄，重活也能稳稳接住。"` / `"默认思考深度"` / `"只读数据查询"` / `"待命"` (neutral gray)
+- **DO (EN)**: `"Five machines. One calm control room."` / `"Runs on your machines. Keeps your secrets. Ships real work."` / `"Default Reasoning Depth"` / `"Read-Only Data Query"`
+- **MUST NOT**:
+  - Superlative hype (`"颠覆性"`, `"业界领先"`, `"极致体验"`, `"赋能"`, `"闭环"`, `"抓手"`, `"revolutionary"`, `"next-gen magic"`, `"synergy"`).
+  - Parenthetical internal jargon in titles (`"在线大模型 API（AES-256-GCM 加密金库）"`, `"严格只读 SQL 查询台（引擎级 ?mode=ro + AST 拦截）"`, `"系统级遥测控制面（Basic Auth）"`).
+  - Alarming red `X` error icons for intentionally disabled/standby items.
+  - English-only table headers inside Chinese UI mode.
+- **Canonical Footer Tagline**:
+  - ZH: `"是客人，是伙伴，也是好友。我们把复杂的算法，打磨成趁手、踏实、真正为你省时间的好工具。"`
+  - EN: `"Guests, partners, and friends. We turn heavy algorithms into calm, dependable tools that give you your time back."`
 - **Locked Emblem**: **D4 Arch-Cut Master** (`/// via` + `54` optical ribbon + architectural `LAB`). NEVER use legacy v5 `A1` plain-54 construction grid.
 - **Mascot IP (`Oracle v2` ONLY)**: Use `mascot/oracle_v2/{crystal_aurora,jade_velvet,flocked_plush,obsidian_gold}/{front,front_blink,happy,magic,crystal,sleep}.webp` or `mascot/oracle_v2/fab/oracle-fab-{light,dark}[-hover]-hd.png`. Legacy v1 `mascot/png/` & Dec 15 `mascot/3d/renders/` are archived — MUST NOT use in new deliverables. MUST NOT clutter dense data tables or alert logs.
 
@@ -154,3 +165,4 @@ Before declaring ANY UI task complete, verify:
 6. `[ ]` Numeric columns use `tabular-nums`; chart legends have colored dots.
 7. `[ ]` Contrast `≥ 4.5:1`, `:focus-visible` ring visible, `prefers-reduced-motion` respected.
 8. `[ ]` Copy is concise, plain-language, free of marketing fluff.
+9. `[ ]` R13 Apple Human-Language Copy verified (zero internal jargon, zero hype, localized Chinese table headers, calm neutral standby badges).

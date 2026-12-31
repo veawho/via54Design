@@ -4,7 +4,7 @@
   "brand": {
     "name": { "$type": "string", "$value": "via54Lab" },
     "subtitle": { "$type": "string", "$value": "Scalable Automation Lab" },
-    "version": { "$type": "string", "$value": "7.1.0" },
+    "version": { "$type": "string", "$value": "7.2.0" },
     "coreNumber": { "$type": "string", "$value": "54" },
     "dualRead": { "$type": "string", "$value": "54 <-> SA" }
   },

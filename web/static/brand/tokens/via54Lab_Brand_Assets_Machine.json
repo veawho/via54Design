@@ -1,5 +1,6 @@
 {
-  "schema": "via54lab.brand-assets-manifest/v7.0",
+  "schema": "via54lab.brand-assets-manifest/v7.2",
+  "version": "7.2.0",
   "updated": "2027-01-01",
   "brand": {
     "name": "via54Lab",
@@ -116,13 +117,19 @@
     ]
   },
   "voice": {
-    "style": "Apple-grade restrained, user-first, plain-language, evidence-grounded",
-    "forbiddenZh": ["颠覆性", "业界领先", "极致体验", "一触即发", "黑科技赋能"],
-    "forbiddenEn": ["revolutionary", "cutting-edge magic", "synergy", "next-gen disruption"]
+    "style": "Apple-grade restrained, user-first, plain-language, evidence-grounded (说人话)",
+    "styleguideJson": "docs/via54Lab_Apple_Copy_Styleguide.json",
+    "principles": ["Speak to You", "Outcome First", "Short Breathable Lines", "Zero Internal Jargon", "Honest Evidence", "Restraint Over Hype"],
+    "forbiddenZh": ["颠覆性", "业界领先", "极致体验", "一触即发", "黑科技赋能", "赋能", "闭环", "抓手", "全栈主权控制终端", "跨提供商归一化", "耗散代谢治理", "4×4 气象矩阵"],
+    "forbiddenEn": ["revolutionary", "cutting-edge magic", "synergy", "next-gen disruption", "normalized across providers"],
+    "footerTaglineZh": "是客人，是伙伴，也是好友。我们把复杂的算法，打磨成趁手、踏实、真正为你省时间的好工具。",
+    "footerTaglineEn": "Guests, partners, and friends. We turn heavy algorithms into calm, dependable tools that give you your time back."
   },
   "deliverables": {
     "fontsCss": "fonts/via54lab-fonts.css",
     "fontsCssUrl": "http://10.0.0.197:5000/portal/assets/tokens/fonts/via54lab-fonts.css",
+    "appleCopyStyleguide": "docs/via54Lab_Apple_Copy_Styleguide.json",
+    "appleCopyStyleguideUrl": "http://10.0.0.197:5000/portal/assets/tokens/via54Lab_Apple_Copy_Styleguide.json",
     "humanPdf": "docs/via54Lab_Brand_UIX_Standard_v7_Human.pdf",
     "humanPdfUrl": "http://10.0.0.197:5000/portal/assets/tokens/via54Lab_Brand_UIX_Standard_v7_Human.pdf",
     "humanMd": "docs/via54Lab_UIX_Design_Standard_v7_Human.md",

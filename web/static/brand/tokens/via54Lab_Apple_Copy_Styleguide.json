@@ -1,0 +1,140 @@
+{
+  "schema": "via54lab.apple-copy-styleguide/v7.2",
+  "version": "7.2.0",
+  "updated": "2027-01-01",
+  "sourceReference": "via54Lab_官网与开源全量文案_Apple风格版.md (v102)",
+  "audience": ["human-designer", "copywriter", "llm", "ai-agent", "ui-engineer"],
+  "tone": {
+    "zh": "沉稳、克制、用户主体视角、结论先行、说人话、讲证据",
+    "en": "Calm, restrained, user-first, outcome-led, plain-spoken, evidence-grounded"
+  },
+  "principles": [
+    {
+      "id": "P1",
+      "zhTitle": "对着「你」说话",
+      "enTitle": "Speak to You",
+      "zhRule": "从用户正在做什么、能省多少时间出发，少谈架构自嗨。",
+      "enRule": "Start with what the user gets done and the time saved, not internal architecture."
+    },
+    {
+      "id": "P2",
+      "zhTitle": "先说结果，再说做法",
+      "enTitle": "Outcome First",
+      "zhRule": "标题一句话说清价值，副标题补上关键条件；实现细节收进详情或帮助气泡。",
+      "enRule": "Let the headline state the outcome and the subheadline set context. Keep mechanics out of sight until asked."
+    },
+    {
+      "id": "P3",
+      "zhTitle": "短句留白",
+      "enTitle": "Short, Breathable Lines",
+      "zhRule": "一句话只讲一件事，善用句号停顿，拒绝长定语和括号堆砌。",
+      "enRule": "One clear thought per sentence. Use crisp periods instead of chained clauses and parenthetical dumps."
+    },
+    {
+      "id": "P4",
+      "zhTitle": "零内部黑话",
+      "enTitle": "Zero Internal Jargon",
+      "zhRule": "标题、导航、按钮与卡片正文不得裸露 AES-256-GCM、?mode=ro + AST、Basic Auth、归一化、耗散代谢、双核闭环等实现术语。",
+      "enRule": "Never leak implementation jargon like AES-256-GCM, ?mode=ro + AST, Basic Auth, normalized across providers, or dual-core loop into UI titles or CTAs."
+    },
+    {
+      "id": "P5",
+      "zhTitle": "实话实说，有据可查",
+      "enTitle": "Honest Evidence",
+      "zhRule": "用真实数字、范围与边界说话（如 110ms、96.7 万份档案、P10/P50/P90），不编造完美指标。",
+      "enRule": "Ground claims in real numbers and honest limits (110ms, 967K docs, P10/P50/P90). Never invent stats."
+    },
+    {
+      "id": "P6",
+      "zhTitle": "克制自信，不喊口号",
+      "enTitle": "Restraint Over Hype",
+      "zhRule": "禁用颠覆性、赋能、极致、革命性等营销空词；未启用的待命项用平静中性灰，红色只留给真正故障。",
+      "enRule": "Cut hype words like revolutionary, cutting-edge, or synergy. Use calm neutral badges for standby items; reserve red strictly for real failures."
+    }
+  ],
+  "forbiddenBuzzwords": {
+    "zh": [
+      "颠覆性",
+      "业界领先",
+      "极致体验",
+      "一触即发",
+      "黑科技",
+      "赋能",
+      "闭环",
+      "抓手",
+      "全栈主权控制终端",
+      "跨提供商归一化",
+      "耗散代谢治理",
+      "4×4 气象矩阵",
+      "遥测控制面",
+      "前算后存双核架构",
+      "引擎级拦截"
+    ],
+    "en": [
+      "revolutionary",
+      "cutting-edge",
+      "next-gen magic",
+      "synergy",
+      "disruptive",
+      "leverage",
+      "hyper-scale",
+      "normalized across providers",
+      "game-changing",
+      "best-in-class"
+    ]
+  },
+  "jargonToHuman": [
+    { "context": "Brand Hero", "avoidZh": "本地优先分布式主权智能体基础设施", "useZh": "把 AI 装回你手里。", "avoidEn": "Local-first distributed sovereign agent infrastructure", "useEn": "AI that answers to you." },
+    { "context": "Brand Hero Sub", "avoidZh": "支持多节点拓扑协同与零泄密隔离", "useZh": "数据留本机，机密不外泄，重活也能稳稳接住。", "avoidEn": "Multi-node orchestration with zero-exfiltration isolation", "useEn": "Runs on your machines. Keeps your secrets. Ships real work." },
+    { "context": "Portal Kicker", "avoidZh": "SOVEREIGN ARCHITECTURE · v5.0 · NATS + HYBRID KB", "useZh": "via54Lab · 私有算力与记忆中枢", "avoidEn": "SOVEREIGN ARCHITECTURE · v5.0 · NATS + HYBRID KB", "useEn": "via54Lab · Local-First Command Center" },
+    { "context": "Portal Hero H1", "avoidZh": "via54Lab · 全网主权中枢", "useZh": "把五台设备，理成一台顺手的机器。", "avoidEn": "via54Lab · Sovereign Mesh Hub", "useEn": "Five machines. One calm control room." },
+    { "context": "Portal Hero Sub", "avoidZh": "五节点全面互联的私有 AI 与工程基础设施", "useZh": "NAS 24 小时守着你的档案与代码，电脑和显卡按需顶上。数据留在本机，打开网页就能管全局。", "avoidEn": "Five-node interconnected private AI & engineering mesh", "useEn": "Your NAS keeps files and code online around the clock, while your PC and GPU step in on demand. Everything stays local." },
+    { "context": "Portal Flagship", "avoidZh": "系统级遥测控制面（Basic Auth）", "useZh": "看清每台设备的健康状态与备份进度。", "avoidEn": "System telemetry control plane (Basic Auth)", "useEn": "Live health, storage, and backup status in one place." },
+    { "context": "Portal Flagship", "avoidZh": "直连 RTX 3050 Ti 与 LiteLLM", "useZh": "常驻显卡节点的代码助手，需要算力时随叫随到。", "avoidEn": "Direct RTX 3050 Ti and LiteLLM backend", "useEn": "Your always-ready GPU coding assistant when heavy work hits." },
+    { "context": "Portal Nav", "avoidZh": "节点拓扑 / 路由与总线 / 治理矩阵", "useZh": "设备拓扑 / 模型与工具 / 健康巡检", "avoidEn": "Nodes / Routing & Bus / Governance Matrix", "useEn": "Devices / Models & Tools / Health" },
+    { "context": "Governance Card", "avoidZh": "全域耗散代谢治理 v4.0 · 4×4 气象矩阵", "useZh": "系统健康巡检与按需工具池", "avoidEn": "Global dissipative metabolism governance v4.0", "useEn": "System Health & On-Demand Tools" },
+    { "context": "Governance Dim", "avoidZh": "L / C / M / R", "useZh": "负载 / 一致 / 清理 / 容灾", "avoidEn": "L / C / M / R", "useEn": "Load / Sync / Tidy / Backup" },
+    { "context": "Brand Center H1", "avoidZh": "D4「54」折带徽标、四材质「灵巫」IP 与重构版 v7 矢量图标体系", "useZh": "一枚标识，一整套克制的秩序。", "avoidEn": "D4 54 optical ribbon logo, 4-material Oracle IP & v7 vector icon system", "useEn": "One mark. A calm, unified system." },
+    { "context": "via54OS H1", "avoidZh": "via54OS 统一主权控制面板", "useZh": "via54OS · 系统运行看板", "avoidEn": "via54OS Unified Sovereign Control Panel", "useEn": "via54OS · System Overview" },
+    { "context": "via54OS Sub", "avoidZh": "前算后存双核架构：NAS 存储池、云端 9 路由、5 平面漂移实时闭环", "useZh": "一台面板，看清家里每一台设备、每一份档案和每一把密钥的实时状态。", "avoidEn": "Compute-front/NAS-back dual-core telemetry loop", "useEn": "One calm panel for your hardware, archives, backups, and sealed keys." },
+    { "context": "via54OS Panel", "avoidZh": "5 平面变更检测与双端存储对齐", "useZh": "代码与数据同步", "avoidEn": "5-Plane Change Detector & Storage Parity", "useEn": "Code & Data Sync" },
+    { "context": "via54OS Panel", "avoidZh": "4 级模型路由策略与 11 客户端网格", "useZh": "模型分工与客户端", "avoidEn": "4-Tier Model Routing & 11-Client Mesh", "useEn": "Models & Clients" },
+    { "context": "via54Nexus Sub", "avoidZh": "单机 + 局域网全栈 AI 主权控制终端", "useZh": "一台面板，管好本机和局域网里的所有 AI", "avoidEn": "Single-PC & LAN Sovereign AI Command Deck", "useEn": "One calm control room for all your local and LAN AI." },
+    { "context": "via54Nexus LLM", "avoidZh": "全局推理深度控制（跨提供商归一化）", "useZh": "默认思考深度", "avoidEn": "Global Reasoning Depth Control (Normalized)", "useEn": "Default Reasoning Depth" },
+    { "context": "via54Nexus API", "avoidZh": "在线大模型 API（AES-256-GCM 加密金库）", "useZh": "在线模型接口", "avoidEn": "Cloud API Providers (AES-256-GCM Vault)", "useEn": "Online Model APIs" },
+    { "context": "via54Nexus SQL", "avoidZh": "严格只读 SQL 查询台（引擎级 ?mode=ro + AST 拦截）", "useZh": "只读数据查询", "avoidEn": "Strict Read-Only SQL Workbench (?mode=ro + AST Guard)", "useEn": "Read-Only Data Query" },
+    { "context": "via54Nexus Audit", "avoidZh": "不可变审计日志 (audit.jsonl)", "useZh": "操作记录", "avoidEn": "Append-Only Audit Ledger (audit.jsonl)", "useEn": "Activity Log" },
+    { "context": "via54Nexus Status", "avoidZh": "Proxy: 0.0.0.0:8561 · CC-Switch RO: 0 logs / 0 prices", "useZh": "代理端口 :8561 · 本地加密保存", "avoidEn": "Proxy: 0.0.0.0:8561 · CC-Switch RO: 0 logs", "useEn": "Proxy :8561 · Encrypted locally" },
+    { "context": "via54KB Hero", "avoidZh": "全库检索 · 小说与笔记无缝直编", "useZh": "想找什么，一搜就到。", "avoidEn": "Full-library search · edit novels and notes in place", "useEn": "Find anything in your library, instantly." },
+    { "context": "via54KB Sub", "avoidZh": "双轨架构：15.9 GB FTS5 索引 + via54MindNote 可编辑知识库", "useZh": "电脑关机也能随时查资料、改笔记", "avoidEn": "Dual-track architecture: 15.9 GB FTS5 index + editable KB", "useEn": "Search and edit your notes even when your PC is off" },
+    { "context": "via54KB Stat", "avoidZh": "全库索引体量", "useZh": "档案总容量", "avoidEn": "Full-library index size", "useEn": "Library size" },
+    { "context": "via54KB Tab", "avoidZh": "可编辑文档 (小说·笔记)", "useZh": "小说与笔记", "avoidEn": "Editable docs (novels, notes)", "useEn": "Novels & Notes" },
+    { "context": "via54hub Desc", "avoidZh": "本地聚合桥 / 轮询 + 状态跃迁追踪", "useZh": "一键控制家里设备 / 每 2 秒自动同步状态", "avoidEn": "Local IPC bridge / Polling + transition tracking", "useEn": "Control home devices / Syncs every 2s" },
+    { "context": "via54hub Tab", "avoidZh": "能力边界", "useZh": "已验证支持的功能", "avoidEn": "Capability boundaries", "useEn": "Verified Features" },
+    { "context": "Status Badge", "avoidZh": "⊗ OFF（未配置项用红色叉）", "useZh": "待命 / 未启用（平静中性灰）", "avoidEn": "⊗ OFF (red X for unconfigured)", "useEn": "Standby / Off (calm neutral)" },
+    { "context": "Primary Button", "avoidZh": "保存 / 更新提供商", "useZh": "保存接口配置", "avoidEn": "Save / Update Provider", "useEn": "Save Provider" },
+    { "context": "Primary Button", "avoidZh": "执行只读查询", "useZh": "运行查询", "avoidEn": "Run RO Query", "useEn": "Run Query" },
+    { "context": "Primary Button", "avoidZh": "接入统一 /mcp", "useZh": "接入统一工具", "avoidEn": "Attach /mcp", "useEn": "Connect Tools" },
+    { "context": "Empty State", "avoidZh": "暂无匹配记录", "useZh": "没有找到匹配内容，换个关键词或清空筛选试试。", "avoidEn": "No records found", "useEn": "Nothing matches yet. Try another keyword or clear filters." },
+    { "context": "Error State", "avoidZh": "Connection failed: 502", "useZh": "暂时连不上 NAS，请确认网络后点此重试。", "avoidEn": "Connection failed: 502", "useEn": "Could not reach NAS. Check your connection and retry." },
+    { "context": "Footer Tagline", "avoidZh": "via54Lab · Sovereign Architecture Hub v9.0", "useZh": "是客人，是伙伴，也是好友。我们把复杂的算法，打磨成趁手、踏实、真正为你省时间的好工具。", "avoidEn": "via54Lab · Sovereign Architecture Hub v9.0", "useEn": "Guests, partners, and friends. We turn heavy algorithms into calm, dependable tools that give you your time back." }
+  ],
+  "microcopyTemplates": {
+    "heroHeadline": { "maxCharsZh": 18, "maxWordsEn": 8, "pattern": "动词 + 用户所得（句号收尾）" },
+    "heroSubtitle": { "maxCharsZh": 54, "maxWordsEn": 24, "pattern": "一到两句大白话，说清场景和安心边界。" },
+    "navItem": { "maxCharsZh": 5, "maxWordsEn": 2, "pattern": "简短名词，不用缩写或版本号。" },
+    "kpiLabel": { "maxCharsZh": 6, "maxWordsEn": 3, "pattern": "直白数量词，如「在线设备」「可用工具」「已收录档案」。" },
+    "primaryCta": { "maxCharsZh": 6, "maxWordsEn": 3, "pattern": "动词 + 对象，使用 Marvis 深墨胶囊 (#111318 / #F5F7FA)。" },
+    "statusBadges": {
+      "online": { "zh": "在线", "en": "Online", "tone": "green" },
+      "ondemand": { "zh": "按需启动", "en": "On-Demand", "tone": "blue" },
+      "standby": { "zh": "待命", "en": "Standby", "tone": "neutral" },
+      "warning": { "zh": "需留意", "en": "Attention", "tone": "amber" },
+      "error": { "zh": "离线异常", "en": "Issue", "tone": "red" }
+    },
+    "footerTagline": {
+      "zh": "是客人，是伙伴，也是好友。我们把复杂的算法，打磨成趁手、踏实、真正为你省时间的好工具。",
+      "en": "Guests, partners, and friends. We turn heavy algorithms into calm, dependable tools that give you your time back."
+    }
+  }
+}
