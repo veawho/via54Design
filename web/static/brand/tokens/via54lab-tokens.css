@@ -1,10 +1,14 @@
-/* via54Lab v5.0 Enterprise Design System Tokens
- * Architecture: Google Material 3 Expressive x Tencent TDesign x Meta Blueprint x Apple Liquid Glass
- * Locked Emblem: S1 Optical Ribbon (54 <-> SA) | Wordmark: L-a Calibrated Segoe Variable | Subtitle: Scalable Automation Lab
+/* via54Lab v7.0 Unified Brand & UI/UIX Design System Tokens
+ * Canonical Palette: Porcelain Daylight (default Light) / Carbon Dark / Cosmic NOC
+ * Fusion: via54.net × Marvis HIG × Apple Liquid Glass × GitHub Primer × W3C DTCG 2025.10 × TDesign
+ * Locked Emblem: D4 Arch-Cut 54 / S1 Optical Ribbon | Subtitle: Scalable Automation Lab
+ * 100% backward-compatible with all existing --v54-* token names.
  */
 :root,
 [data-theme="light"] {
-  /* === Core Brand Primitives & 10-Step Tonal Ramp (50 - 950) === */
+  color-scheme: light;
+
+  /* === Core Brand Primitives & 11-Step Signal Blue Tonal Ramp (50 - 950) === */
   --v54-blue-50:  #eef5ff;
   --v54-blue-100: #d9e8ff;
   --v54-blue-200: #b8d4ff;
@@ -29,70 +33,97 @@
 
   /* === Neutral Gray Tonal Scale === */
   --v54-slate-50:  #f8fafc;
-  --v54-slate-100: #f2f6fd;
-  --v54-slate-200: #e2e8f5;
+  --v54-slate-100: #f5f6f8;
+  --v54-slate-200: #eef0f4;
   --v54-slate-300: #cbd5e1;
   --v54-slate-400: #94a3b8;
-  --v54-slate-500: #64748b;
-  --v54-slate-600: #475569;
+  --v54-slate-500: #647084;
+  --v54-slate-600: #4b5565;
   --v54-slate-700: #334155;
-  --v54-slate-800: #1e293b;
-  --v54-slate-900: #0f172a;
+  --v54-slate-800: #1d1e22;
+  --v54-slate-900: #111318;
 
-  /* === Surface 0..3 Hierarchy (Light Mode) === */
-  --v54-surface-0: #f2f6fd;
+  /* === Surface 0..3 Hierarchy (v7.0 Porcelain Daylight) === */
+  --v54-bg: #f5f6f8;
+  --v54-card: #ffffff;
+  --v54-subtle: #eef0f4;
+  --v54-subtle-hover: #e5e8ee;
+  --v54-surface-0: #f5f6f8;
   --v54-surface-1: #ffffff;
-  --v54-surface-2: #f8fafd;
+  --v54-surface-2: #eef0f4;
   --v54-surface-3: #e8f0fc;
   --v54-bg-canvas: var(--v54-surface-0);
   --v54-bg-surface: var(--v54-surface-1);
   --v54-bg-subtle: var(--v54-surface-2);
 
-  /* === Text & Border Semantics (WCAG AA/AAA >= 4.5:1) === */
-  --v54-text-primary: #071842;
-  --v54-text-secondary: #334873;
-  --v54-text-muted: #5b6e91;
-  --v54-border: rgba(7, 24, 66, 0.10);
-  --v54-border-strong: rgba(8, 102, 255, 0.28);
+  /* === Text & Hairline Border Semantics (WCAG 2.2 AA/AAA >= 4.5:1) === */
+  --v54-text: #111318;
+  --v54-text-primary: #111318;
+  --v54-text-secondary: #4b5565;
+  --v54-text-muted: #647084;
+  --v54-border: rgba(0, 0, 0, 0.07);
+  --v54-border-strong: rgba(0, 0, 0, 0.12);
 
-  /* === Semantic Status === */
-  --v54-success: #059669;
-  --v54-success-soft: rgba(16, 185, 129, 0.12);
-  --v54-warning: #d97706;
-  --v54-warning-soft: rgba(245, 158, 11, 0.14);
-  --v54-danger: #dc2626;
-  --v54-danger-soft: rgba(239, 68, 68, 0.12);
+  /* === Primary Accent & High-Contrast Pill Ink === */
+  --v54-accent: #0866ff;
+  --v54-accent-hover: #0047d6;
+  --v54-accent-soft: rgba(8, 102, 255, 0.10);
+  --v54-accent-border: rgba(8, 102, 255, 0.24);
+  --v54-pill-ink: #111318;
+  --v54-pill-ink-hover: #262a34;
+  --v54-pill-ink-text: #ffffff;
+
+  /* === Apple HIG Semantic Status (Accessible Light Pairings) === */
+  --v54-green: #34c759;
+  --v54-success: #167934;
+  --v54-success-soft: rgba(52, 199, 89, 0.13);
+  --v54-amber: #ff9500;
+  --v54-warning: #9a5500;
+  --v54-warning-soft: rgba(255, 149, 0, 0.14);
+  --v54-red: #ff3b30;
+  --v54-danger: #b42318;
+  --v54-danger-soft: rgba(255, 59, 48, 0.12);
+  --v54-purple: #af52de;
+  --v54-purple-ink: #7d2ba8;
+  --v54-purple-soft: rgba(175, 82, 222, 0.12);
   --v54-info: #0866ff;
   --v54-info-soft: rgba(8, 102, 255, 0.10);
 
-  /* === Liquid Glass Materials === */
-  --v54-glass-bg: rgba(255, 255, 255, 0.78);
-  --v54-glass-border: rgba(255, 255, 255, 0.72);
-  --v54-glass-shadow: 0 12px 32px rgba(8, 102, 255, 0.08), 0 2px 6px rgba(7, 24, 66, 0.05);
-  --v54-shadow-sm: 0 2px 8px rgba(7, 24, 66, 0.05);
-  --v54-shadow-md: 0 8px 24px rgba(8, 102, 255, 0.09), 0 2px 6px rgba(7, 24, 66, 0.04);
-  --v54-shadow-lg: 0 20px 48px rgba(7, 24, 66, 0.12), 0 4px 12px rgba(8, 102, 255, 0.08);
+  /* === Liquid Glass Materials (Chrome/Header/Overlay ONLY) & Soft Elevation === */
+  --v54-glass-bg: rgba(255, 255, 255, 0.76);
+  --v54-glass: rgba(255, 255, 255, 0.76);
+  --v54-glass-blur: blur(24px) saturate(180%);
+  --v54-glass-border: rgba(0, 0, 0, 0.07);
+  --v54-glass-shadow: 0 8px 28px rgba(0, 0, 0, 0.06), 0 2px 6px rgba(0, 0, 0, 0.03);
+  --v54-shadow-xs: 0 1px 3px rgba(0, 0, 0, 0.03);
+  --v54-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
+  --v54-shadow-md: 0 12px 32px rgba(0, 0, 0, 0.06);
+  --v54-shadow-lg: 0 20px 48px rgba(0, 0, 0, 0.09);
+  --v54-focus-ring: 0 0 0 3px rgba(8, 102, 255, 0.28);
 
-  /* === Product Suite Family Accents === */
-  --v54-fam-core: #38bdf8;
+  /* === Product Suite Family Accents (tool_registry.json v7.0) === */
+  --v54-fam-core: #0866ff;
+  --v54-fam-productivity: #0ea5e9;
   --v54-fam-science: #14b8a6;
-  --v54-fam-creative: #8b5cf6;
-  --v54-fam-agent: #06b6d4;
-  --v54-fam-ops: #f59e0b;
-  --v54-fam-notes: #3b82f6;
+  --v54-fam-creative: #7c3aed;
+  --v54-fam-ai: #0891b2;
+  --v54-fam-agent: #0891b2;
+  --v54-fam-portal: #1e3a8a;
+  --v54-fam-ops: #ff9500;
+  --v54-fam-notes: #0ea5e9;
 
-  /* === Typography System === */
-  --v54-font-display: "Segoe UI Variable Display", "Inter", "Microsoft YaHei UI", "PingFang SC", sans-serif;
-  --v54-font-sans: "Inter", "Segoe UI", "Microsoft YaHei UI", "PingFang SC", -apple-system, sans-serif;
-  --v54-font-mono: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+  /* === Typography System (Anyway.Fonts × TDesign CJK Pairing) === */
+  --v54-font-display: "SF Pro Display", "Segoe UI Variable Display", "Space Grotesk", "Inter", "PingFang SC", "Microsoft YaHei UI", sans-serif;
+  --v54-font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "PingFang SC", "Microsoft YaHei UI", "Segoe UI", sans-serif;
+  --v54-font-mono: "SF Mono", "JetBrains Mono", "Cascadia Code", ui-monospace, Consolas, monospace;
 
-  --v54-text-display-lg: clamp(2.25rem, 4vw, 3.25rem);
-  --v54-text-headline-lg: 1.75rem;
-  --v54-text-title-md: 1.125rem;
+  --v54-text-display-lg: clamp(2.125rem, 4vw, 3.25rem);
+  --v54-text-headline-lg: 1.5rem;
+  --v54-text-title-md: 1.0625rem;
   --v54-text-body-md: 0.9375rem;
   --v54-text-label-sm: 0.75rem;
 
-  /* === 8pt Spatial Scale & Shape Radius === */
+  /* === 8pt/4px Spatial Scale & Concentric Radius === */
   --v54-space-1: 4px;
   --v54-space-2: 8px;
   --v54-space-3: 12px;
@@ -103,24 +134,90 @@
   --v54-space-10: 64px;
 
   --v54-radius-sm: 8px;
-  --v54-radius-md: 14px;
+  --v54-radius-input: 10px;
+  --v54-radius-ctrl: 12px;
+  --v54-radius-md: 16px;
   --v54-radius-lg: 20px;
-  --v54-radius-xl: 28px;
+  --v54-radius-xl: 24px;
   --v54-radius-pill: 9999px;
 
-  /* === Navbar Contract (Fixes Squeeze Bug) === */
+  /* === Navbar Contract === */
   --v54-navbar-height: 60px;
   --v54-navbar-brand-height: 30px;
 
   /* === Expressive Spring Motion === */
-  --v54-ease-spring: cubic-bezier(0.22, 1.24, 0.36, 1);
-  --v54-ease-effect: cubic-bezier(0.2, 0.9, 0.3, 1);
-  --v54-dur-fast: 160ms;
-  --v54-dur-std: 260ms;
-  --v54-dur-slow: 420ms;
+  --v54-ease-spring: cubic-bezier(0.22, 1.18, 0.36, 1);
+  --v54-ease-effect: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --v54-dur-fast: 150ms;
+  --v54-dur-std: 240ms;
+  --v54-dur-slow: 380ms;
 }
 
 [data-theme="dark"] {
+  color-scheme: dark;
+
+  /* === Surface 0..3 Hierarchy (v7.0 Carbon Dark) === */
+  --v54-bg: #111215;
+  --v54-card: #1d1e22;
+  --v54-subtle: #25272d;
+  --v54-subtle-hover: #2c2e35;
+  --v54-surface-0: #111215;
+  --v54-surface-1: #1d1e22;
+  --v54-surface-2: #25272d;
+  --v54-surface-3: #2c2e35;
+  --v54-bg-canvas: var(--v54-surface-0);
+  --v54-bg-surface: var(--v54-surface-1);
+  --v54-bg-subtle: var(--v54-surface-2);
+
+  --v54-text: #f5f7fa;
+  --v54-text-primary: #f5f7fa;
+  --v54-text-secondary: #a8b0be;
+  --v54-text-muted: #768092;
+  --v54-border: rgba(255, 255, 255, 0.08);
+  --v54-border-strong: rgba(255, 255, 255, 0.14);
+
+  --v54-accent: #0a84ff;
+  --v54-accent-hover: #409cff;
+  --v54-accent-soft: rgba(10, 132, 255, 0.16);
+  --v54-accent-border: rgba(10, 132, 255, 0.34);
+  --v54-pill-ink: #f5f7fa;
+  --v54-pill-ink-hover: #ffffff;
+  --v54-pill-ink-text: #111215;
+
+  --v54-green: #30d158;
+  --v54-success: #6ce48a;
+  --v54-success-soft: rgba(48, 209, 88, 0.16);
+  --v54-amber: #ff9f0a;
+  --v54-warning: #ffc057;
+  --v54-warning-soft: rgba(255, 159, 10, 0.16);
+  --v54-red: #ff453a;
+  --v54-danger: #ff827a;
+  --v54-danger-soft: rgba(255, 69, 58, 0.16);
+  --v54-purple: #bf5af2;
+  --v54-purple-ink: #da98fb;
+  --v54-purple-soft: rgba(191, 90, 242, 0.16);
+  --v54-info: #0a84ff;
+  --v54-info-soft: rgba(10, 132, 255, 0.16);
+
+  --v54-glass-bg: rgba(29, 30, 34, 0.78);
+  --v54-glass: rgba(29, 30, 34, 0.78);
+  --v54-glass-border: rgba(255, 255, 255, 0.09);
+  --v54-glass-shadow: 0 18px 44px rgba(0, 0, 0, 0.48), 0 0 0 1px rgba(255, 255, 255, 0.06);
+  --v54-shadow-xs: 0 1px 3px rgba(0, 0, 0, 0.24);
+  --v54-shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.30);
+  --v54-shadow-md: 0 12px 32px rgba(0, 0, 0, 0.42);
+  --v54-shadow-lg: 0 22px 52px rgba(0, 0, 0, 0.56);
+  --v54-focus-ring: 0 0 0 3px rgba(10, 132, 255, 0.36);
+}
+
+/* Optional Cosmic NOC Mode (Dark Telemetry Screens / Hero / Brand Covers ONLY) */
+[data-theme="cosmic"] {
+  color-scheme: dark;
+
+  --v54-bg: #040d24;
+  --v54-card: #091536;
+  --v54-subtle: #0f204b;
+  --v54-subtle-hover: #162b61;
   --v54-surface-0: #040d24;
   --v54-surface-1: #091536;
   --v54-surface-2: #0f204b;
@@ -129,18 +226,49 @@
   --v54-bg-surface: var(--v54-surface-1);
   --v54-bg-subtle: var(--v54-surface-2);
 
+  --v54-text: #f4f8ff;
   --v54-text-primary: #f4f8ff;
   --v54-text-secondary: #cbd9f2;
   --v54-text-muted: #8ea6d0;
   --v54-border: rgba(56, 189, 248, 0.16);
   --v54-border-strong: rgba(56, 189, 248, 0.38);
 
-  --v54-success: #34d399;
-  --v54-warning: #fbbf24;
-  --v54-danger: #f87171;
-  --v54-info: #4da3ff;
+  --v54-accent: #38bdf8;
+  --v54-accent-hover: #7dd3fc;
+  --v54-accent-soft: rgba(56, 189, 248, 0.16);
+  --v54-pill-ink: #0866ff;
+  --v54-pill-ink-text: #ffffff;
+
+  --v54-green: #34d399;
+  --v54-success: #6ce48a;
+  --v54-amber: #fbbf24;
+  --v54-warning: #ffc057;
+  --v54-red: #f87171;
+  --v54-danger: #ff827a;
+  --v54-info: #38bdf8;
 
   --v54-glass-bg: rgba(9, 21, 54, 0.80);
+  --v54-glass: rgba(9, 21, 54, 0.80);
   --v54-glass-border: rgba(56, 189, 248, 0.24);
   --v54-glass-shadow: 0 18px 44px rgba(0, 0, 0, 0.52), 0 0 0 1px rgba(8, 102, 255, 0.22);
+  --v54-focus-ring: 0 0 0 3px rgba(56, 189, 248, 0.38);
+}
+
+/* === Global v7.0 Accessibility & Telemetry Utilities === */
+:focus-visible {
+  outline: 2px solid var(--v54-accent);
+  outline-offset: 2px;
+}
+
+.v54-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

@@ -1,4 +1,4 @@
-/* via54Lab v5.0 Shared Enterprise Component CSS (M3 Expressive x TDesign x Meta x Liquid Glass) */
+/* via54Lab v7.0 Shared Enterprise Component CSS (Porcelain Daylight × Carbon Dark × Liquid Glass) */
 
 .v54-navbar {
   position: sticky;
@@ -112,4 +112,30 @@
   font-size: 12px;
   font-weight: 600;
   white-space: nowrap;
+}
+
+/* === v7.0 Solid Tooltip, Focus-Visible & Reduced Motion === */
+.v54-tooltip {
+  background: var(--v54-surface-1, #ffffff);
+  color: var(--v54-text-primary, #111318);
+  border: 1px solid var(--v54-border-strong, rgba(0, 0, 0, 0.12));
+  border-radius: var(--v54-radius-input, 10px);
+  box-shadow: var(--v54-shadow-md, 0 12px 32px rgba(0, 0, 0, 0.06));
+  padding: 6px 10px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.v54-btn:focus-visible,
+.v54-navbar-links a:focus-visible {
+  outline: none;
+  box-shadow: var(--v54-focus-ring, 0 0 0 3px rgba(8, 102, 255, 0.28));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v54-card,
+  .v54-btn,
+  .v54-navbar-links a {
+    transition: none !important;
+  }
 }

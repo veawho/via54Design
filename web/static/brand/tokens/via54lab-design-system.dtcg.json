@@ -1,0 +1,261 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "$description": "via54Lab v7.0 Canonical W3C DTCG Design Tokens — via54.net Marvis Porcelain × Apple Liquid Glass × GitHub Primer × HuggingFace × Figma UI3 × Tencent TDesign",
+  "brand": {
+    "name": { "$type": "string", "$value": "via54Lab" },
+    "subtitle": { "$type": "string", "$value": "Scalable Automation Lab" },
+    "version": { "$type": "string", "$value": "7.0.0" },
+    "coreNumber": { "$type": "string", "$value": "54" },
+    "dualRead": { "$type": "string", "$value": "54 <-> SA" }
+  },
+  "color": {
+    "primitive": {
+      "blue": {
+        "50":  { "$type": "color", "$value": "#EEF5FF" },
+        "100": { "$type": "color", "$value": "#D9E8FF" },
+        "200": { "$type": "color", "$value": "#B8D4FF" },
+        "300": { "$type": "color", "$value": "#85B8FF" },
+        "400": { "$type": "color", "$value": "#4D97FF" },
+        "500": { "$type": "color", "$value": "#1E88FF" },
+        "600": { "$type": "color", "$value": "#0866FF", "$description": "Signal Blue primary anchor" },
+        "700": { "$type": "color", "$value": "#0047D6" },
+        "800": { "$type": "color", "$value": "#003EC4" },
+        "900": { "$type": "color", "$value": "#071842", "$description": "Midnight Navy ink" },
+        "950": { "$type": "color", "$value": "#040D24", "$description": "Cosmic Dark anchor" }
+      },
+      "cyan": {
+        "400": { "$type": "color", "$value": "#38BDF8" },
+        "500": { "$type": "color", "$value": "#0EA5E9" },
+        "600": { "$type": "color", "$value": "#0284C7" }
+      },
+      "porcelain": {
+        "0": { "$type": "color", "$value": "#FFFFFF" },
+        "50": { "$type": "color", "$value": "#F5F6F8", "$description": "via54.net daylight canvas" },
+        "100": { "$type": "color", "$value": "#EEF0F4" },
+        "200": { "$type": "color", "$value": "#E8F0FC" },
+        "900": { "$type": "color", "$value": "#111318", "$description": "Marvis primary ink & pill CTA" }
+      },
+      "carbon": {
+        "950": { "$type": "color", "$value": "#111215" },
+        "900": { "$type": "color", "$value": "#1D1E22" },
+        "850": { "$type": "color", "$value": "#25272D" },
+        "800": { "$type": "color", "$value": "#2C2E35" },
+        "50":  { "$type": "color", "$value": "#F5F7FA" }
+      },
+      "cosmic": {
+        "950": { "$type": "color", "$value": "#040D24" },
+        "900": { "$type": "color", "$value": "#091536" },
+        "850": { "$type": "color", "$value": "#0F204B" },
+        "800": { "$type": "color", "$value": "#162B61" },
+        "50":  { "$type": "color", "$value": "#F4F8FF" }
+      }
+    },
+    "semantic": {
+      "light": {
+        "surface0":      { "$type": "color", "$value": "{color.primitive.porcelain.50}" },
+        "surface1":      { "$type": "color", "$value": "{color.primitive.porcelain.0}" },
+        "surface2":      { "$type": "color", "$value": "{color.primitive.porcelain.100}" },
+        "surface3":      { "$type": "color", "$value": "{color.primitive.porcelain.200}" },
+        "border":        { "$type": "color", "$value": "rgba(0, 0, 0, 0.07)" },
+        "borderStrong":  { "$type": "color", "$value": "rgba(0, 0, 0, 0.12)" },
+        "textPrimary":   { "$type": "color", "$value": "{color.primitive.porcelain.900}" },
+        "textSecondary": { "$type": "color", "$value": "#4B5565" },
+        "textMuted":     { "$type": "color", "$value": "#7A8496" },
+        "accent":        { "$type": "color", "$value": "{color.primitive.blue.600}" },
+        "accentHover":   { "$type": "color", "$value": "#0052D9" },
+        "accentSoft":    { "$type": "color", "$value": "rgba(8, 102, 255, 0.10)" },
+        "pillInk":       { "$type": "color", "$value": "{color.primitive.porcelain.900}" },
+        "pillText":      { "$type": "color", "$value": "{color.primitive.porcelain.0}" },
+        "success":       { "$type": "color", "$value": "#34C759" },
+        "successInk":    { "$type": "color", "$value": "#167934" },
+        "warning":       { "$type": "color", "$value": "#FF9500" },
+        "warningInk":    { "$type": "color", "$value": "#9A5500" },
+        "danger":        { "$type": "color", "$value": "#FF3B30" },
+        "dangerInk":     { "$type": "color", "$value": "#B42318" },
+        "purple":        { "$type": "color", "$value": "#AF52DE" },
+        "purpleInk":     { "$type": "color", "$value": "#7D2BA8" },
+        "glass":         { "$type": "color", "$value": "rgba(255, 255, 255, 0.76)" }
+      },
+      "dark": {
+        "surface0":      { "$type": "color", "$value": "{color.primitive.carbon.950}" },
+        "surface1":      { "$type": "color", "$value": "{color.primitive.carbon.900}" },
+        "surface2":      { "$type": "color", "$value": "{color.primitive.carbon.850}" },
+        "surface3":      { "$type": "color", "$value": "{color.primitive.carbon.800}" },
+        "border":        { "$type": "color", "$value": "rgba(255, 255, 255, 0.08)" },
+        "borderStrong":  { "$type": "color", "$value": "rgba(255, 255, 255, 0.14)" },
+        "textPrimary":   { "$type": "color", "$value": "{color.primitive.carbon.50}" },
+        "textSecondary": { "$type": "color", "$value": "#A8B0BE" },
+        "textMuted":     { "$type": "color", "$value": "#768092" },
+        "accent":        { "$type": "color", "$value": "#0A84FF" },
+        "accentHover":   { "$type": "color", "$value": "#409CFF" },
+        "accentSoft":    { "$type": "color", "$value": "rgba(10, 132, 255, 0.16)" },
+        "pillInk":       { "$type": "color", "$value": "{color.primitive.carbon.50}" },
+        "pillText":      { "$type": "color", "$value": "{color.primitive.carbon.950}" },
+        "success":       { "$type": "color", "$value": "#30D158" },
+        "successInk":    { "$type": "color", "$value": "#6CE48A" },
+        "warning":       { "$type": "color", "$value": "#FF9F0A" },
+        "warningInk":    { "$type": "color", "$value": "#FFC057" },
+        "danger":        { "$type": "color", "$value": "#FF453A" },
+        "dangerInk":     { "$type": "color", "$value": "#FF827A" },
+        "purple":        { "$type": "color", "$value": "#BF5AF2" },
+        "purpleInk":     { "$type": "color", "$value": "#DA98FB" },
+        "glass":         { "$type": "color", "$value": "rgba(28, 29, 34, 0.76)" }
+      },
+      "cosmic": {
+        "surface0":      { "$type": "color", "$value": "{color.primitive.cosmic.950}" },
+        "surface1":      { "$type": "color", "$value": "{color.primitive.cosmic.900}" },
+        "surface2":      { "$type": "color", "$value": "{color.primitive.cosmic.850}" },
+        "surface3":      { "$type": "color", "$value": "{color.primitive.cosmic.800}" },
+        "border":        { "$type": "color", "$value": "rgba(56, 189, 248, 0.16)" },
+        "borderStrong":  { "$type": "color", "$value": "rgba(56, 189, 248, 0.38)" },
+        "textPrimary":   { "$type": "color", "$value": "{color.primitive.cosmic.50}" },
+        "textSecondary": { "$type": "color", "$value": "#CBD9F2" },
+        "textMuted":     { "$type": "color", "$value": "#8EA6D0" },
+        "accent":        { "$type": "color", "$value": "{color.primitive.cyan.400}" },
+        "pillInk":       { "$type": "color", "$value": "{color.primitive.blue.600}" },
+        "pillText":      { "$type": "color", "$value": "{color.primitive.porcelain.0}" },
+        "glass":         { "$type": "color", "$value": "rgba(9, 21, 54, 0.80)" }
+      }
+    },
+    "family": {
+      "core": {
+        "gradFrom":   { "$type": "color", "$value": "#0A84FF" },
+        "gradMid":    { "$type": "color", "$value": "#0866FF" },
+        "gradTo":     { "$type": "color", "$value": "#0B2A7A" },
+        "foldAccent": { "$type": "color", "$value": "#7DD3FC" }
+      },
+      "productivity": {
+        "gradFrom":   { "$type": "color", "$value": "#38BDF8" },
+        "gradMid":    { "$type": "color", "$value": "#0EA5E9" },
+        "gradTo":     { "$type": "color", "$value": "#1D4ED8" },
+        "foldAccent": { "$type": "color", "$value": "#BAE6FD" }
+      },
+      "science": {
+        "gradFrom":   { "$type": "color", "$value": "#2DD4BF" },
+        "gradMid":    { "$type": "color", "$value": "#14B8A6" },
+        "gradTo":     { "$type": "color", "$value": "#0F5E59" },
+        "foldAccent": { "$type": "color", "$value": "#99F6E4" }
+      },
+      "creative": {
+        "gradFrom":   { "$type": "color", "$value": "#A78BFA" },
+        "gradMid":    { "$type": "color", "$value": "#7C3AED" },
+        "gradTo":     { "$type": "color", "$value": "#4C1D95" },
+        "foldAccent": { "$type": "color", "$value": "#DDD6FE" }
+      },
+      "ai": {
+        "gradFrom":   { "$type": "color", "$value": "#22D3EE" },
+        "gradMid":    { "$type": "color", "$value": "#0891B2" },
+        "gradTo":     { "$type": "color", "$value": "#164E63" },
+        "foldAccent": { "$type": "color", "$value": "#A5F3FC" }
+      },
+      "portal": {
+        "gradFrom":   { "$type": "color", "$value": "#1E3A8A" },
+        "gradMid":    { "$type": "color", "$value": "#0F1E4A" },
+        "gradTo":     { "$type": "color", "$value": "#050B1E" },
+        "foldAccent": { "$type": "color", "$value": "#38BDF8" }
+      }
+    }
+  },
+  "typography": {
+    "fontFamily": {
+      "sans":    { "$type": "fontFamily", "$value": ["-apple-system", "BlinkMacSystemFont", "SF Pro Text", "Inter", "PingFang SC", "Microsoft YaHei UI", "Hiragino Sans GB", "Segoe UI", "sans-serif"] },
+      "display": { "$type": "fontFamily", "$value": ["SF Pro Display", "Segoe UI Variable Display", "Space Grotesk", "Inter", "PingFang SC", "Microsoft YaHei UI", "sans-serif"] },
+      "mono":    { "$type": "fontFamily", "$value": ["SF Mono", "JetBrains Mono", "Cascadia Code", "ui-monospace", "Consolas", "monospace"] }
+    },
+    "fontSize": {
+      "xs":    { "$type": "dimension", "$value": "12px" },
+      "sm":    { "$type": "dimension", "$value": "13px" },
+      "base":  { "$type": "dimension", "$value": "15px" },
+      "md":    { "$type": "dimension", "$value": "17px" },
+      "lg":    { "$type": "dimension", "$value": "20px" },
+      "xl":    { "$type": "dimension", "$value": "24px" },
+      "2xl":   { "$type": "dimension", "$value": "32px" },
+      "hero":  { "$type": "dimension", "$value": "52px", "$description": "Fluid web uses clamp(2.125rem, 4vw, 3.25rem)" }
+    },
+    "fontWeight": {
+      "regular":  { "$type": "fontWeight", "$value": 400 },
+      "medium":   { "$type": "fontWeight", "$value": 500 },
+      "semibold": { "$type": "fontWeight", "$value": 600 },
+      "bold":     { "$type": "fontWeight", "$value": 700 }
+    },
+    "lineHeight": {
+      "tight":   { "$type": "number", "$value": 1.2 },
+      "normal":  { "$type": "number", "$value": 1.55 },
+      "relaxed": { "$type": "number", "$value": 1.65 }
+    }
+  },
+  "dimension": {
+    "spacing": {
+      "1":  { "$type": "dimension", "$value": "4px" },
+      "2":  { "$type": "dimension", "$value": "8px" },
+      "3":  { "$type": "dimension", "$value": "12px" },
+      "4":  { "$type": "dimension", "$value": "16px" },
+      "5":  { "$type": "dimension", "$value": "20px" },
+      "6":  { "$type": "dimension", "$value": "24px" },
+      "8":  { "$type": "dimension", "$value": "32px" },
+      "10": { "$type": "dimension", "$value": "40px" },
+      "12": { "$type": "dimension", "$value": "48px" },
+      "16": { "$type": "dimension", "$value": "64px" }
+    },
+    "radius": {
+      "sm":      { "$type": "dimension", "$value": "8px" },
+      "input":   { "$type": "dimension", "$value": "10px" },
+      "control": { "$type": "dimension", "$value": "12px" },
+      "card":    { "$type": "dimension", "$value": "16px" },
+      "cardLg":  { "$type": "dimension", "$value": "20px" },
+      "shell":   { "$type": "dimension", "$value": "24px" },
+      "pill":    { "$type": "dimension", "$value": "9999px" }
+    },
+    "layout": {
+      "containerMax":      { "$type": "dimension", "$value": "1280px" },
+      "navbarHeight":      { "$type": "dimension", "$value": "60px" },
+      "navbarBrandHeight": { "$type": "dimension", "$value": "28px" },
+      "sidebarWidth":      { "$type": "dimension", "$value": "260px" },
+      "inspectorWidth":    { "$type": "dimension", "$value": "300px" },
+      "touchMin":          { "$type": "dimension", "$value": "44px" }
+    }
+  },
+  "shadow": {
+    "light": {
+      "xs":    { "$type": "shadow", "$value": "0 1px 3px rgba(0, 0, 0, 0.03)" },
+      "sm":    { "$type": "shadow", "$value": "0 2px 8px rgba(0, 0, 0, 0.04)" },
+      "md":    { "$type": "shadow", "$value": "0 12px 32px rgba(0, 0, 0, 0.06)" },
+      "lg":    { "$type": "shadow", "$value": "0 20px 48px rgba(0, 0, 0, 0.09)" },
+      "glass": { "$type": "shadow", "$value": "0 8px 28px rgba(0, 0, 0, 0.06), 0 2px 6px rgba(0, 0, 0, 0.03)" }
+    },
+    "dark": {
+      "xs":    { "$type": "shadow", "$value": "0 1px 4px rgba(0, 0, 0, 0.24)" },
+      "sm":    { "$type": "shadow", "$value": "0 2px 10px rgba(0, 0, 0, 0.30)" },
+      "md":    { "$type": "shadow", "$value": "0 12px 34px rgba(0, 0, 0, 0.44)" },
+      "lg":    { "$type": "shadow", "$value": "0 24px 56px rgba(0, 0, 0, 0.58)" },
+      "glass": { "$type": "shadow", "$value": "0 12px 36px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.04)" }
+    }
+  },
+  "motion": {
+    "easing": {
+      "spring": { "$type": "cubicBezier", "$value": [0.22, 1.18, 0.36, 1] },
+      "apple":  { "$type": "cubicBezier", "$value": [0.25, 0.1, 0.25, 1] },
+      "out":    { "$type": "cubicBezier", "$value": [0.2, 0.9, 0.3, 1] }
+    },
+    "duration": {
+      "fast":     { "$type": "duration", "$value": "150ms" },
+      "standard": { "$type": "duration", "$value": "240ms" },
+      "slow":     { "$type": "duration", "$value": "380ms" }
+    }
+  },
+  "$extensions": {
+    "via54": {
+      "themePersistence": { "webStorageKey": "via54_theme", "langStorageKey": "via54_lang", "envTheme": "VIA54_THEME", "envLang": "VIA54_LANG" },
+      "glassPolicy": { "filter": "blur(24px) saturate(180%)", "allowedSurfaces": ["navbar", "floating-dock", "modal", "popover"], "forbiddenSurfaces": ["reading-card", "data-table", "chart-tooltip"] },
+      "platforms": {
+        "web":               { "cssEntry": "tokens/via54-marvis-hig.css", "tailwindBridge": "tokens/via54-tailwind-bridge.css", "runtime": ["ui/via54-theme.js", "ui/via54-i18n.js"] },
+        "nas_dsm":           { "mode": "light-default-low-overhead", "disableBlur": true, "gzipStatic": true, "lanTokensUrl": "http://10.0.0.197:5000/portal/assets/tokens/" },
+        "windows":           { "palette": "tokens/via54-desktop-palette.json", "terminalPreset": "themes/windows-terminal-via54lab.json", "material": "MicaAlt", "sansFont": "Microsoft YaHei UI", "monoFont": "Cascadia Code", "hiddenRunner": "via54-run.exe" },
+        "linux":             { "gtk4Preset": "themes/linux-gtk4-via54lab.css", "sansFont": "Inter", "cjkFont": "Noto Sans CJK SC", "monoFont": "JetBrains Mono", "windowRadiusPx": 12 },
+        "macos":             { "swiftuiPreset": "themes/macos-swiftui-via54lab.json", "material": "ultraThinMaterial (chrome only)", "sansFont": "SF Pro Text", "cjkFont": "PingFang SC", "monoFont": "SF Mono" },
+        "cli_tui":           { "flags": ["--theme light|dark", "--lang zh|en"], "ansi": { "primary": "#0866FF", "success": "#34C759", "warning": "#FF9500", "danger": "#FF3B30", "muted": "#7A8496" } },
+        "browser_extension": { "popupWidthPx": 390, "panelWidthPx": 520, "overflowX": "hidden", "logoTier": "tier2Navbar_or_tier4Micro" }
+      }
+    }
+  }
+}

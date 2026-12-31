@@ -1,5 +1,5 @@
 /*!
- * via54Lab UI v8.2 · Canonical Shell & Brand Placement Contract (L1 / L2 / L3)
+ * via54Lab UI v7.0 · Canonical Shell & Brand Placement Contract (L1 / L2 / L3)
  * Rules:
  *   Topbars / Navbars / Sidebar Tops: ONLY standalone D4 "54" mark (34–38px), NEVER a side-by-side combination lockup.
  *   Footers / Page Bottoms: Horizontal combination lockup (via54lab-lockup-footer*.webp / horizontal*.svg) ONLY.
@@ -11,10 +11,10 @@
 
 :root,
 [data-theme="light"] {
-  --v54-surface-0: var(--v54-bg, #FFFFFF);
+  --v54-surface-0: var(--v54-bg, #F5F6F8);
   --v54-surface-1: var(--v54-card, #FFFFFF);
-  --v54-surface-2: var(--v54-subtle, #F7F8FA);
-  --v54-surface-3: var(--v54-subtle-hover, #EEF1F6);
+  --v54-surface-2: var(--v54-subtle, #EEF0F4);
+  --v54-surface-3: var(--v54-subtle-hover, #E5E8EE);
   --v54-info-soft: var(--v54-accent-soft, rgba(8, 102, 255, 0.10));
   --v54-success: var(--v54-green, #34C759);
   --v54-warning: var(--v54-amber, #FF9500);
@@ -24,10 +24,10 @@
 }
 
 [data-theme="dark"] {
-  --v54-surface-0: var(--v54-bg, #090C12);
-  --v54-surface-1: var(--v54-card, #111622);
-  --v54-surface-2: var(--v54-subtle, #161C2B);
-  --v54-surface-3: var(--v54-subtle-hover, #1E2638);
+  --v54-surface-0: var(--v54-bg, #111215);
+  --v54-surface-1: var(--v54-card, #1D1E22);
+  --v54-surface-2: var(--v54-subtle, #25272D);
+  --v54-surface-3: var(--v54-subtle-hover, #2C2E35);
   --v54-info-soft: var(--v54-accent-soft, rgba(10, 132, 255, 0.16));
   --v54-success: var(--v54-green, #30D158);
   --v54-warning: var(--v54-amber, #FF9F0A);

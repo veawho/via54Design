@@ -3,14 +3,14 @@
   "brand": {
     "name": "via54Lab",
     "subtitle": "Scalable Automation Lab",
-    "version": "5.0.0",
+    "version": "7.0.0",
     "coreNumber": "54",
     "dualRead": "54 <-> SA",
-    "lockedEmblem": "S1 Optical Ribbon (54 <-> SA)",
-    "lockedWordmark": "Segoe UI Variable Display (Cleaned Circular i-Dot, Fixed L-a Spacing)",
-    "lockedMascot": "2D V1 Circle Oracle (C1/C2/C3) + 3D Porcelain Cosmic Oracle",
+    "lockedEmblem": "D4 Arch-Cut 54 / S1 Optical Ribbon (54 <-> SA)",
+    "lockedWordmark": "Segoe UI Variable Display / Space Grotesk (Cleaned Circular i-Dot, Fixed L-a Spacing)",
+    "lockedMascot": "2D V1 Circle Oracle (C1/C2/C3) + Oracle v2 (4 Materials × 6 Poses) + 3D Porcelain Cosmic Oracle",
     "tagline": "Scalable Automation Lab · Sovereign AI & Productivity Systems",
-    "taglineZh": "工具如水，知识永存；超越平台更迭的个人主权智能系统"
+    "taglineZh": "工具如水，知识永存；把 AI 装回你手里"
   },
   "responsiveLogo": {
     "tier1Hero": { "asset": "via54lab-lockup-horizontal", "minHeightPx": 64, "hasSubtitle": true },
@@ -33,40 +33,43 @@
       "950": "#040D24"
     },
     "surface": {
-      "light": { "0": "#F2F6FD", "1": "#FFFFFF", "2": "#F8FAFD", "3": "#E8F0FC" },
-      "dark": { "0": "#040D24", "1": "#091536", "2": "#0F204B", "3": "#162B61" }
+      "light": { "0": "#F5F6F8", "1": "#FFFFFF", "2": "#EEF0F4", "3": "#E8F0FC" },
+      "dark": { "0": "#111215", "1": "#1D1E22", "2": "#25272D", "3": "#2C2E35" },
+      "cosmic": { "0": "#040D24", "1": "#091536", "2": "#0F204B", "3": "#162B61" }
     },
     "semantic": {
-      "success": { "$value": "#059669", "dark": "#34D399" },
-      "warning": { "$value": "#D97706", "dark": "#FBBF24" },
-      "danger": { "$value": "#DC2626", "dark": "#F87171" },
-      "info": { "$value": "#0866FF", "dark": "#4DA3FF" }
+      "success": { "$value": "#167934", "dot": "#34C759", "dark": "#6CE48A", "darkDot": "#30D158" },
+      "warning": { "$value": "#9A5500", "dot": "#FF9500", "dark": "#FFC057", "darkDot": "#FF9F0A" },
+      "danger": { "$value": "#B42318", "dot": "#FF3B30", "dark": "#FF827A", "darkDot": "#FF453A" },
+      "info": { "$value": "#0866FF", "dark": "#0A84FF", "cosmic": "#38BDF8" }
     },
     "family": {
-      "core": { "accent": "#38BDF8", "soft": "#E0F2FE" },
+      "core": { "accent": "#0866FF", "soft": "#E0F2FE" },
+      "productivity": { "accent": "#0EA5E9", "soft": "#E0F2FE" },
       "science": { "accent": "#14B8A6", "soft": "#CCFBF1" },
-      "creative": { "accent": "#8B5CF6", "soft": "#EDE9FE" },
-      "agent": { "accent": "#06B6D4", "soft": "#CFFAFE" },
-      "ops": { "accent": "#F59E0B", "soft": "#FEF3C7" },
-      "notes": { "accent": "#3B82F6", "soft": "#EFF6FF" }
+      "creative": { "accent": "#7C3AED", "soft": "#EDE9FE" },
+      "ai": { "accent": "#0891B2", "soft": "#CFFAFE" },
+      "portal": { "accent": "#1E3A8A", "soft": "#DBEAFE" }
     }
   },
-  "spacingPt": [4, 8, 12, 16, 24, 32, 48, 64],
+  "spacingPt": [4, 8, 12, 16, 20, 24, 32, 40, 48, 64],
   "shape": {
     "squircleRatio": 0.223,
     "safeMarginRatio": 0.0625,
     "radiusSm": "8px",
-    "radiusMd": "14px",
+    "radiusInput": "10px",
+    "radiusControl": "12px",
+    "radiusMd": "16px",
     "radiusLg": "20px",
-    "radiusXl": "28px",
+    "radiusXl": "24px",
     "radiusPill": "9999px"
   },
   "motion": {
-    "spatial": "cubic-bezier(0.22, 1.24, 0.36, 1)",
-    "effects": "cubic-bezier(0.2, 0.9, 0.3, 1)",
-    "fastMs": 160,
-    "standardMs": 260,
-    "emphasizedMs": 420
+    "spatial": "cubic-bezier(0.22, 1.18, 0.36, 1)",
+    "effects": "cubic-bezier(0.25, 0.1, 0.25, 1)",
+    "fastMs": 150,
+    "standardMs": 240,
+    "emphasizedMs": 380
   },
   "bisPillars": ["CIS_MI", "VI_VIS", "BI_BIS", "SI_SIS", "AI_AIS", "EI_EIS", "PI_PIS"]
 }

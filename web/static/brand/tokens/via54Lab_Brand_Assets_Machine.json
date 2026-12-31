@@ -1,0 +1,150 @@
+{
+  "schema": "via54lab.brand-assets-manifest/v7.0",
+  "updated": "2027-01-01",
+  "brand": {
+    "name": "via54Lab",
+    "subtitle": "Scalable Automation Lab",
+    "coreNumber": "54",
+    "dualRead": "54 <-> SA",
+    "lockedEmblem": "S1 Optical Ribbon (54 <-> SA)",
+    "taglineZh": "工具如水，知识永存；把 AI 装回你手里",
+    "taglineEn": "Runs on your machines. Keeps your secrets. Ships real work.",
+    "doNotTranslate": [
+      "via54", "via54Lab", "via54OS", "via54Nexus", "via54Brand", "via54Design",
+      "via54SciForge", "via54MedSlide", "via54Medit", "via54ScholaBot",
+      "via54Helm", "via54SocialROI", "via54SocialROIPro", "via54ImgBed",
+      "via54MindNote", "via54MindDeck", "via54Download", "via54KB", "via54hub",
+      "via54Askpass", "via54Pet", "via54Skills", "via54algo", "via54Agy", "via54Hermes"
+    ]
+  },
+  "pillars": {
+    "MI": "Mind Identity — Local-First Sovereignty, Deterministic Core, Evidence-Grounded, Crafted Restraint",
+    "VI_VIS": "Visual Identity — S1 Optical Ribbon, 4-Tier Responsive Lockups, Porcelain/Carbon/Cosmic palettes, 12 Do/Don't guards",
+    "BI_BIS": "Behavior Identity — via54<PascalCase> naming, bilingual README/UI, zero telemetry, pre-push secret scan, e2e verification",
+    "SI_SIS": "Spatial Identity — Dual-core physical lab (PC Main + Synology DS418play via54Lab) + via54.net / Portal / Desktop",
+    "AI_AIS": "Auditory & AI Identity — <280ms 4-tone cues + Oracle collaborator persona grounded in facts and code citations",
+    "EI_EIS": "Environment & Experience Identity — Daylight Porcelain / Carbon Dark / Cosmic NOC skeletons with restrained Liquid Glass",
+    "PI_PIS": "Product Identity — 6 product suite families on 1024px rx=224 squircle icons + physical merch specs"
+  },
+  "responsiveLogos": {
+    "tier1Hero": {
+      "trigger": "height >= 64px",
+      "hasSubtitle": true,
+      "light": "logos/svg/via54lab-lockup-horizontal.svg",
+      "dark": "logos/svg/via54lab-lockup-horizontal-dark.svg"
+    },
+    "tier2Navbar": {
+      "trigger": "24px <= height <= 48px",
+      "hasSubtitle": false,
+      "light": "logos/svg/via54lab-lockup-navbar.svg",
+      "dark": "logos/svg/via54lab-lockup-navbar-dark.svg"
+    },
+    "tier3Vertical": {
+      "trigger": "height >= 160px (square/splash/badge)",
+      "hasSubtitle": true,
+      "light": "logos/svg/via54lab-lockup-vertical.svg",
+      "dark": "logos/svg/via54lab-lockup-vertical-dark.svg"
+    },
+    "tier4Micro": {
+      "trigger": "height <= 28px (favicon/tray/mono)",
+      "hasSubtitle": false,
+      "light": "logos/svg/via54lab-mark.svg",
+      "squircle": "logos/svg/via54lab-mark-squircle.svg",
+      "dark": "logos/svg/via54lab-mark-dark.svg",
+      "monoBlack": "logos/svg/via54lab-mark-mono-black.svg",
+      "monoWhite": "logos/svg/via54lab-mark-mono-white.svg"
+    }
+  },
+  "dosDonts": [
+    { "id": "DO-01", "severity": "must", "rule": "Use Tier 2 navbar lockup (no subtitle) in headers 24-48px tall" },
+    { "id": "DO-02", "severity": "must", "rule": "Maintain >= 0.25X clear space around any logo lockup" },
+    { "id": "DO-03", "severity": "must", "rule": "Switch to -dark logo variants on dark/cosmic backgrounds" },
+    { "id": "DO-04", "severity": "must", "rule": "Use flat 1-ink (#071842 or #FFFFFF) for monochrome print/etching" },
+    { "id": "DO-05", "severity": "must", "rule": "Use mark-only SVG at 16-32px sizes" },
+    { "id": "DO-06", "severity": "must", "rule": "Place app icons inside 1024px squircle canvas with rx=224 (22.3%)" },
+    { "id": "DONT-07", "severity": "must_not", "rule": "Never put dual-line subtitle Hero lockup inside <=48px navbars" },
+    { "id": "DONT-08", "severity": "must_not", "rule": "Never stretch, compress, or distort logo aspect ratio" },
+    { "id": "DONT-09", "severity": "must_not", "rule": "Never place dark-navy text lockups on dark backgrounds" },
+    { "id": "DONT-10", "severity": "must_not", "rule": "Never overlay logo onto high-saturation noisy patterns" },
+    { "id": "DONT-11", "severity": "must_not", "rule": "Never rotate, skew, or italicize the S1 optical ribbon" },
+    { "id": "DONT-12", "severity": "must_not", "rule": "Never substitute serif wordmarks or break calibrated L-a kerning" }
+  ],
+  "ipMascot": {
+    "name": "Porcelain Cosmic Oracle (灵巫 Oracle)",
+    "twoD": {
+      "crops": {
+        "C1": "Half-body circular frame (>48px default onboarding/details)",
+        "C2": "Close-up portrait circle (16-48px chat avatar/favicon)",
+        "C3": "Full-robe circular seal (empty states/stickers/merch)"
+      },
+      "states": ["color", "bw", "bw_knockout", "line", "line_white"]
+    },
+    "threeD": {
+      "poses": ["front", "happy", "magic", "crystal", "sleep", "turnaround"],
+      "apps": ["via54Pet.exe", "animated-avatars", "lively-wallpaper"]
+    },
+    "oracleV2": {
+      "root": "mascot/oracle_v2/",
+      "materials": ["crystal_aurora", "flocked_plush", "jade_velvet", "obsidian_gold"],
+      "poses": ["front", "front_blink", "happy", "magic", "crystal", "sleep"]
+    },
+    "restraintRule": "Never clutter dense data tables, financial charts, or alert logs with mascot artwork."
+  },
+  "iconsV7": {
+    "count": 61,
+    "manifest": "icons/v7/manifest.json",
+    "svgDir": "icons/v7/svg/",
+    "pngDir": "icons/v7/png/",
+    "icoDir": "icons/v7/ico/",
+    "appleDir": "icons/v7/apple/"
+  },
+  "iconSpec": {
+    "canvasPx": 1024,
+    "squircleRx": 224,
+    "safeMarginRatio": 0.0625,
+    "maxSvgBytes": 15360,
+    "registryPath": "registry/tool_registry.json",
+    "families": ["core", "productivity", "science", "creative", "ai", "portal"]
+  },
+  "auditory": {
+    "maxDurationMs": 280,
+    "cues": [
+      { "event": "task_complete", "notes": "C6 -> G6", "durationMs": 220 },
+      { "event": "agent_trigger", "notes": "E6 pulse", "durationMs": 90 },
+      { "event": "telemetry_pulse", "notes": "A4 tap", "durationMs": 60 },
+      { "event": "guard_warning", "notes": "F4 -> D4", "durationMs": 240 }
+    ]
+  },
+  "voice": {
+    "style": "Apple-grade restrained, user-first, plain-language, evidence-grounded",
+    "forbiddenZh": ["颠覆性", "业界领先", "极致体验", "一触即发", "黑科技赋能"],
+    "forbiddenEn": ["revolutionary", "cutting-edge magic", "synergy", "next-gen disruption"]
+  },
+  "deliverables": {
+    "humanPdf": "docs/via54Lab_Brand_UIX_Standard_v7_Human.pdf",
+    "humanPdfUrl": "http://10.0.0.197:5000/portal/assets/tokens/via54Lab_Brand_UIX_Standard_v7_Human.pdf",
+    "humanMd": "docs/via54Lab_UIX_Design_Standard_v7_Human.md",
+    "humanMdUrl": "http://10.0.0.197:5000/portal/assets/tokens/via54Lab_UIX_Design_Standard_v7_Human.md",
+    "llmMd": "docs/via54Lab_UIX_Design_Standard_v7_LLM.md",
+    "llmMdUrl": "http://10.0.0.197:5000/portal/assets/tokens/via54Lab_UIX_Design_Standard_v7_LLM.md",
+    "machineJson": "docs/via54Lab_Brand_Assets_Machine.json",
+    "machineJsonUrl": "http://10.0.0.197:5000/portal/assets/tokens/via54Lab_Brand_Assets_Machine.json",
+    "dtcgJson": "tokens/via54lab-design-system.dtcg.json",
+    "dtcgJsonUrl": "http://10.0.0.197:5000/portal/assets/tokens/via54lab-design-system.dtcg.json",
+    "osThemes": {
+      "windowsTerminal": "themes/windows-terminal-via54lab.json",
+      "linuxGtk4": "themes/linux-gtk4-via54lab.css",
+      "macosSwiftui": "themes/macos-swiftui-via54lab.json"
+    }
+  },
+  "platforms": {
+    "web": "tokens/via54-marvis-hig.css + tokens/via54-tailwind-bridge.css + ui/via54-theme.js + ui/via54-i18n.js",
+    "nas_dsm": "http://10.0.0.197:5000/portal/assets/tokens/ (blur disabled for 2-core efficiency)",
+    "windows": "tokens/via54-desktop-palette.json + themes/windows-terminal-via54lab.json",
+    "linux": "themes/linux-gtk4-via54lab.css",
+    "macos": "themes/macos-swiftui-via54lab.json",
+    "dtcgTokens": "tokens/via54lab-design-system.dtcg.json",
+    "llmStandard": "docs/via54Lab_UIX_Design_Standard_v7_LLM.md",
+    "humanStandard": "docs/via54Lab_UIX_Design_Standard_v7_Human.md"
+  }
+}
