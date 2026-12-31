@@ -6,9 +6,9 @@
     "version": "7.1.0",
     "coreNumber": "54",
     "dualRead": "54 <-> SA",
-    "lockedEmblem": "D4 Arch-Cut 54 / S1 Optical Ribbon (54 <-> SA)",
-    "lockedWordmark": "Segoe UI Variable Display / Space Grotesk (Cleaned Circular i-Dot, Fixed L-a Spacing)",
-    "lockedMascot": "2D V1 Circle Oracle (C1/C2/C3) + Oracle v2 (4 Materials × 6 Poses) + 3D Porcelain Cosmic Oracle",
+    "lockedEmblem": "D4 Arch-Cut Master (/// via + 54 Optical Ribbon + Architectural LAB)",
+    "lockedWordmark": "via54 Space Grotesk / Inter (Cleaned Circular i-Dot, Fixed L-a Spacing)",
+    "lockedMascot": "Oracle v2 (4 Materials × 6 Poses: crystal_aurora, jade_velvet, flocked_plush, obsidian_gold) + Web FAB HD Companion",
     "tagline": "Scalable Automation Lab · Sovereign AI & Productivity Systems",
     "taglineZh": "工具如水，知识永存；把 AI 装回你手里"
   },

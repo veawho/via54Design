@@ -119,7 +119,8 @@ standards_synthesized: [GitHub Primer, HuggingFace Hub, Figma UI3, W3C DTCG 2025
 - **Tone**: Calm, precise, user-centric, evidence-grounded (Apple-style restraint). Say what it solves in plain words.
 - **DO**: `"数据留本机，机密不外泄，重活也能稳稳接住。"` / `"Runs on your machines. Keeps your secrets. Ships real work."` / `"31/31 online · P50 4ms"`
 - **MUST NOT**: Superlative hype (`"颠覆性"`, `"业界领先"`, `"革命性"`, `"revolutionary"`, `"next-gen magic"`), fake metrics, or cluttered walls of text.
-- **Mascot IP (`Oracle`)**: Use 2D `C1` (`>48px` onboarding), `C2` (`16–48px` avatar), `C3` (empty states/badges), or 3D Porcelain (`via54Pet`/splash). MUST NOT clutter dense data tables or alert logs.
+- **Locked Emblem**: **D4 Arch-Cut Master** (`/// via` + `54` optical ribbon + architectural `LAB`). NEVER use legacy v5 `A1` plain-54 construction grid.
+- **Mascot IP (`Oracle v2` ONLY)**: Use `mascot/oracle_v2/{crystal_aurora,jade_velvet,flocked_plush,obsidian_gold}/{front,front_blink,happy,magic,crystal,sleep}.webp` or `mascot/oracle_v2/fab/oracle-fab-{light,dark}[-hover]-hd.png`. Legacy v1 `mascot/png/` & Dec 15 `mascot/3d/renders/` are archived — MUST NOT use in new deliverables. MUST NOT clutter dense data tables or alert logs.
 
 ---
 

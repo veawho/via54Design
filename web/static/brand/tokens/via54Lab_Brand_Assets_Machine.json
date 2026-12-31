@@ -6,7 +6,7 @@
     "subtitle": "Scalable Automation Lab",
     "coreNumber": "54",
     "dualRead": "54 <-> SA",
-    "lockedEmblem": "S1 Optical Ribbon (54 <-> SA)",
+    "lockedEmblem": "D4 Arch-Cut Master (/// via + 54 Optical Ribbon + Architectural LAB)",
     "taglineZh": "工具如水，知识永存；把 AI 装回你手里",
     "taglineEn": "Runs on your machines. Keeps your secrets. Ships real work.",
     "doNotTranslate": [
@@ -19,7 +19,7 @@
   },
   "pillars": {
     "MI": "Mind Identity — Local-First Sovereignty, Deterministic Core, Evidence-Grounded, Crafted Restraint",
-    "VI_VIS": "Visual Identity — S1 Optical Ribbon, 4-Tier Responsive Lockups, Porcelain/Carbon/Cosmic palettes, 12 Do/Don't guards",
+    "VI_VIS": "Visual Identity — D4 Arch-Cut Master (/// via · 54 · LAB), 4-Tier Responsive Lockups, Porcelain/Carbon/Cosmic palettes, 12 Do/Don't guards",
     "BI_BIS": "Behavior Identity — via54<PascalCase> naming, bilingual README/UI, zero telemetry, pre-push secret scan, e2e verification",
     "SI_SIS": "Spatial Identity — Dual-core physical lab (PC Main + Synology DS418play via54Lab) + via54.net / Portal / Desktop",
     "AI_AIS": "Auditory & AI Identity — <280ms 4-tone cues + Oracle collaborator persona grounded in facts and code citations",
@@ -70,23 +70,23 @@
     { "id": "DONT-12", "severity": "must_not", "rule": "Never substitute serif wordmarks or break calibrated L-a kerning" }
   ],
   "ipMascot": {
-    "name": "Porcelain Cosmic Oracle (灵巫 Oracle)",
-    "twoD": {
-      "crops": {
-        "C1": "Half-body circular frame (>48px default onboarding/details)",
-        "C2": "Close-up portrait circle (16-48px chat avatar/favicon)",
-        "C3": "Full-robe circular seal (empty states/stickers/merch)"
-      },
-      "states": ["color", "bw", "bw_knockout", "line", "line_white"]
-    },
-    "threeD": {
-      "poses": ["front", "happy", "magic", "crystal", "sleep", "turnaround"],
-      "apps": ["via54Pet.exe", "animated-avatars", "lively-wallpaper"]
-    },
+    "name": "Oracle v2 (灵巫 Oracle · 4 Materials × 6 Poses + Web FAB HD)",
     "oracleV2": {
       "root": "mascot/oracle_v2/",
-      "materials": ["crystal_aurora", "flocked_plush", "jade_velvet", "obsidian_gold"],
-      "poses": ["front", "front_blink", "happy", "magic", "crystal", "sleep"]
+      "materials": ["crystal_aurora", "jade_velvet", "flocked_plush", "obsidian_gold"],
+      "poses": ["front", "front_blink", "happy", "magic", "crystal", "sleep"],
+      "fabCompanion": {
+        "root": "mascot/oracle_v2/fab/",
+        "light": "oracle-fab-light-hd.png",
+        "lightHover": "oracle-fab-light-hover-hd.png",
+        "dark": "oracle-fab-dark-hd.png",
+        "darkHover": "oracle-fab-dark-hover-hd.png"
+      }
+    },
+    "archived_legacy": {
+      "note": "Historical v1/v5 assets kept for archive reference only; do NOT use in new deliverables.",
+      "twoD_v1": "mascot/png/ (C1/C2/C3 × 5 states)",
+      "threeD_v5_blue_hood": "mascot/3d/renders/ (Dec 15 renders)"
     },
     "restraintRule": "Never clutter dense data tables, financial charts, or alert logs with mascot artwork."
   },
